@@ -388,11 +388,17 @@
     // Never substitute unregistered candidate text for absent accepted evidence.
     if (!accepted.has('PRE-20260130-CENTCOM-NAVIGATION-WARNING') ||
         !accepted.has('PRE-20260217-HORMUZ-RESTRICTION-ANNOUNCEMENT')) return;
-    if (article.querySelector('#how-the-war-started')) return;
-    const s = section(article, 'How the war started',
-      'Follow the documented events before the opening strikes: nuclear safeguards disputes, maritime security warnings, negotiations and the decision to begin military operations.');
-    s.id = 'how-the-war-started';
+    if (article.querySelector('[data-road-to-war]')) return;
+    // Extend the existing opening section instead of creating a competing one.
+    const existing = context.route?.key === 'start.overview'
+      ? findSection(article, /^How the conflict opened$/i) : null;
+    const s = existing || section(article, 'How the war started');
+    if (existing) {
+      markGuideSection(s, 'conflict-opening', null, 'How the war started');
+      s.id = 'conflict-opening';
+    } else s.id = 'how-the-war-started';
     s.dataset.roadToWar = 'accepted-chronology';
+    add(s, 'p', 'lead-copy', 'Follow the documented events before the opening strikes: nuclear safeguards disputes, maritime security warnings, negotiations and the decision to begin military operations.');
     add(s, 'p', 'section-note', 'Events before February 28 are prewar context, not war days. The sequence establishes what preceded the war; it does not by itself establish sole causation, legal necessity or an imminent attack.');
     const chain = add(s, 'ol', 'road-to-war-chain');
     for (const phase of ROAD_TO_WAR) {
@@ -414,7 +420,12 @@
         add(entry, 'p', '', body);
         const ids = [...new Set([...(row.source_ids || []), ...(ev.source_ids || []),
           ...(row.source_references || []).map(ref => ref.source_id)].filter(Boolean))];
-        evidence(entry, context, {source_ids: ids}, 'Read the evidence and communications');
+        if (ids.length && base.EvidenceDrawer?.create) {
+          const drawer = base.EvidenceDrawer.create(context, row);
+          const label = drawer.querySelector('summary');
+          if (label) label.textContent = 'Read the evidence and communications';
+          entry.append(drawer);
+        }
       }
     }
     routeLink(s, 'timeline.chronology', 'Explore the full chronology');
@@ -1206,6 +1217,12 @@
     if(k==='evidence.claims')claimChecks(article); if(k==='evidence.information')information(stage,article,route); if(k==='evidence.web_of_lies')webOfLiesCollection(article,route); if(k==='evidence.sources')sourceLibrary(article); if(k==='evidence.archive')archive(article);
     addRecentAcceptedEvidence(article,context,k);
     addRecentFuturesComparison(article,context,k);
+    // Keep the opening sequence at the start while preserving the established section link.
+    if (k === 'start.overview') {
+      const opening = article.querySelector('[data-road-to-war]');
+      const introduction = article.querySelector('.page-intro');
+      if (opening && introduction) introduction.after(opening);
+    }
     connectMappedCards(article,k);
   }
 
