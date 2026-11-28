@@ -11,12 +11,12 @@
       "source_id": "SRC-202611280001",
       "outlet": "CENTCOM",
       "published_date": "2026-01-30",
-      "url": "https://www.dvidshub.net/news/557229/centcom-urges-irgc-avoid-escalatory-behavior-sea",
+      "url": "https://www.centcom.mil/MEDIA/PUBLIC-RELEASES/Article/4394542/centcom-urges-irgc-to-avoid-escalatory-behavior-at-sea/",
       "source_role": "PRIMARY_OFFICIAL_STATEMENT"
     },
     {
       "source_id": "SRC-202611280002",
-      "outlet": "ISW/CTP",
+      "outlet": "ISW",
       "published_date": "2026-01-31",
       "url": "https://understandingwar.org/research/middle-east/iran-update-january-31-2026/",
       "source_role": "ATTRIBUTED_IRANIAN_RESPONSE"
@@ -24,15 +24,15 @@
     {
       "source_id": "SRC-202611280003",
       "outlet": "The Maritime Executive",
-      "published_date": "2026-02-18",
-      "url": "https://maritime-executive.com/article/reports-of-closure-in-the-straits-of-hormuz-overstated",
+      "published_date": "2026-02-16",
+      "url": "https://maritime-executive.com/article/iran-s-irgc-prompts-false-alarm-in-strait-of-hormuz",
       "source_role": "SPECIALIST_MARITIME_ANALYSIS"
     },
     {
       "source_id": "SRC-202611280004",
-      "outlet": "Reuters via Investing.com",
+      "outlet": "CBS/AFP",
       "published_date": "2026-02-03",
-      "url": "https://www.investing.com/news/commodities-news/iranian-boats-approach-usflagged-tanker-in-strait-of-hormuz-maritime-sources-say-4482628",
+      "url": "https://www.cbsnews.com/news/us-tanker-stena-imperative-approached-iran-gunboats-strait-of-hormuz/",
       "source_role": "MARITIME_REPORT"
     },
     {
@@ -65,23 +65,23 @@
     },
     {
       "source_id": "SRC-202611280009",
-      "outlet": "Reuters",
+      "outlet": "Reuters via StreetInsider",
       "published_date": "2026-02-19",
-      "url": "https://www.reuters.com/world/middle-east/russia-warns-escalating-iran-tensions-amid-us-military-build-up-2026-02-19/",
+      "url": "https://www.streetinsider.com/Reuters/Trump%2Bpresses%2BIran%2Bto%2Bmake%2Bmeaningful%2Bdeal%2C%2Bappears%2Bto%2Bset%2B10-day%2Bdeadline/26026497.html",
       "source_role": "US_PUBLIC_WARNING_CARRIER"
     },
     {
       "source_id": "SRC-202611280010",
-      "outlet": "Reuters via Investing.com",
-      "published_date": "2026-02-26",
-      "url": "https://www.investing.com/news/world-news/usiran-nuclear-talks-to-resume-in-geneva-against-backdrop-of-military-threat-4526351",
+      "outlet": "Oman Foreign Ministry",
+      "published_date": "2026-02-06",
+      "url": "https://www.fm.gov.om/en/36657/",
       "source_role": "NEGOTIATION_REPORT"
     },
     {
       "source_id": "SRC-202611280011",
-      "outlet": "Washington Post",
+      "outlet": "Oman Foreign Ministry",
       "published_date": "2026-02-26",
-      "url": "https://www.washingtonpost.com/world/2026/02/26/iran-nuclear-talks-trump-strikes-geneva-oman/",
+      "url": "https://www.fm.gov.om/en/37995/",
       "source_role": "MEDIATOR_AND_NEGOTIATION_REPORT"
     },
     {
@@ -95,7 +95,7 @@
       "source_id": "SRC-202611280013",
       "outlet": "CBS News",
       "published_date": "2026-02-27",
-      "url": "https://www.cbsnews.com/news/full-transcript-omani-foreign-minister-badr-albusaidi/",
+      "url": "https://www.cbsnews.com/news/full-transcript-omani-foreign-minister-badr-albusaidi/?intcid=CNM-00-10abd1h",
       "source_role": "PRIMARY_MEDIATOR_INTERVIEW"
     },
     {
@@ -167,6 +167,62 @@
       "published_date": "2026-11-22",
       "url": "https://www.iranintl.com/en/202611211549",
       "source_role": "SPECIALIST_TRACKING_CORRECTION_CARRIER"
+    },
+    {
+      "source_id": "SRC-202611280024",
+      "outlet": "U.S. State Department",
+      "published_date": "2018-05-08",
+      "url": "https://2017-2021.state.gov/on-president-trumps-decision-to-withdraw-from-the-jcpoa/",
+      "source_role": "SOURCE_OF_HISTORICAL_CONTEXT"
+    },
+    {
+      "source_id": "SRC-202611280025",
+      "outlet": "U.S. Navy",
+      "published_date": "2023-04-27",
+      "url": "https://www.navy.mil/Press-Office/News-Stories/display-news/Article/3376704/merchant-vessel-seized-by-iran-in-gulf-of-oman/",
+      "source_role": "SOURCE_OF_HISTORICAL_CONTEXT"
+    },
+    {
+      "source_id": "SRC-202611280026",
+      "outlet": "U.S. Navy",
+      "published_date": "2024-01-11",
+      "url": "https://www.navy.mil/Press-Office/News-Stories/Article/3645350/iran-attacks-and-seizes-merchant-shipping-vessel/",
+      "source_role": "SOURCE_OF_HISTORICAL_CONTEXT"
+    },
+    {
+      "source_id": "SRC-202611280027",
+      "outlet": "IAEA",
+      "published_date": "2024-11-21",
+      "url": "https://www.iaea.org/sites/default/files/24/11/gov2024-68.pdf",
+      "source_role": "SOURCE_OF_HISTORICAL_CONTEXT"
+    },
+    {
+      "source_id": "SRC-202611280028",
+      "outlet": "Reuters (IAEA resolution text)",
+      "published_date": "2025-06-12",
+      "url": "https://www.reuters.com/world/china/iaea-board-resolution-declaring-iran-breach-non-proliferation-duties-2025-06-12/",
+      "source_role": "SOURCE_OF_HISTORICAL_CONTEXT"
+    },
+    {
+      "source_id": "SRC-202611280029",
+      "outlet": "PBS (presidential address transcript)",
+      "published_date": "2026-02-28",
+      "url": "https://www.pbs.org/newshour/world/read-trumps-full-statement-on-iran-attack",
+      "source_role": "PRESIDENTIAL_RETROSPECTIVE_STATEMENT"
+    },
+    {
+      "source_id": "SRC-202611280030",
+      "outlet": "Oman Foreign Ministry",
+      "published_date": "2026-02-17",
+      "url": "https://www.fm.gov.om/en/37523/",
+      "source_role": "SOURCE_OF_HISTORICAL_CONTEXT"
+    },
+    {
+      "source_id": "SRC-202611280031",
+      "outlet": "Congressional Research Service",
+      "published_date": "2026-03-01",
+      "url": "https://www.everycrsreport.com/reports/IN12662.html",
+      "source_role": "CONGRESSIONAL_ANALYSIS"
     }
   ],
   "event_candidates": [
@@ -180,7 +236,8 @@
       "source_ids": [
         "SRC-202611280001"
       ],
-      "game_knowledge_time": "2026-11-28T15:25:00Z"
+      "game_knowledge_time": "2026-11-28T15:25:00Z",
+      "record_class": "PRE-WAR CONTEXT"
     },
     {
       "event_id": "PRE-20260130-CENTCOM-NAVIGATION-WARNING",
@@ -192,7 +249,8 @@
       "source_ids": [
         "SRC-202611280001"
       ],
-      "game_knowledge_time": "2026-11-28T15:25:00Z"
+      "game_knowledge_time": "2026-11-28T15:25:00Z",
+      "record_class": "PRE-WAR CONTEXT"
     },
     {
       "event_id": "PRE-20260131-ARAGHCHI-NAVIGATION-RESPONSE",
@@ -205,19 +263,8 @@
         "SRC-202611280002",
         "SRC-202611280003"
       ],
-      "game_knowledge_time": "2026-11-28T15:25:00Z"
-    },
-    {
-      "event_id": "PRE-20260202-IRAN-IAEA-SAFEGUARDS-OBJECTION",
-      "event_date": "2026-02-02",
-      "event_time_precision": "DATE_ONLY",
-      "event_class": "RELATED_THEATER_CONTEXT",
-      "strike_countable": false,
-      "summary": "Iran told the IAEA that ordinary safeguards implementation was legally untenable and materially impracticable under prevailing threats, according to the agency report carried by AP. Distinguish this from negotiating participation.",
-      "source_ids": [
-        "SRC-202611280012"
-      ],
-      "game_knowledge_time": "2026-11-28T15:25:00Z"
+      "game_knowledge_time": "2026-11-28T15:25:00Z",
+      "record_class": "PRE-WAR CONTEXT"
     },
     {
       "event_id": "PRE-20260203-IRGC-STENA-IMPERATIVE-THREAT",
@@ -228,22 +275,10 @@
       "summary": "Iranian forces threatened to board and seize the US-flagged Stena Imperative. The tanker continued under US military assistance. No boarding, seizure, or physical damage established in this incident; distinct from the March 2 attack.",
       "source_ids": [
         "SRC-202611280004",
-        "SRC-202611280005"
+        "SRC-202611280003"
       ],
-      "game_knowledge_time": "2026-11-28T15:25:00Z"
-    },
-    {
-      "event_id": "PRE-20260204-IRAN-NEGOTIATING-SCOPE-DISPUTE",
-      "event_date": "2026-02-04",
-      "event_time_precision": "DATE_ONLY",
-      "event_class": "RELATED_THEATER_CONTEXT",
-      "strike_countable": false,
-      "summary": "Iran sought nuclear-only talks in Oman rather than broader discussions in Turkey; the US sought to address missiles and regional proxies as well. Talks were confirmed after venue and scope disputes.",
-      "source_ids": [
-        "SRC-202611280006",
-        "SRC-202611280007"
-      ],
-      "game_knowledge_time": "2026-11-28T15:25:00Z"
+      "game_knowledge_time": "2026-11-28T15:25:00Z",
+      "record_class": "PRE-WAR CONTEXT"
     },
     {
       "event_id": "PRE-20260206-OMAN-NUCLEAR-TALKS",
@@ -253,10 +288,10 @@
       "strike_countable": false,
       "summary": "Indirect nuclear talks resumed in Oman without a final binding agreement.",
       "source_ids": [
-        "SRC-202611280010",
-        "SRC-202611280012"
+        "SRC-202611280010"
       ],
-      "game_knowledge_time": "2026-11-28T15:25:00Z"
+      "game_knowledge_time": "2026-11-28T15:25:00Z",
+      "record_class": "PRE-WAR CONTEXT"
     },
     {
       "event_id": "PRE-20260217-HORMUZ-RESTRICTION-ANNOUNCEMENT",
@@ -269,7 +304,8 @@
         "SRC-202611280003",
         "SRC-202611280008"
       ],
-      "game_knowledge_time": "2026-11-28T15:25:00Z"
+      "game_knowledge_time": "2026-11-28T15:25:00Z",
+      "record_class": "PRE-WAR CONTEXT"
     },
     {
       "event_id": "PRE-20260219-US-NEGOTIATION-WINDOW",
@@ -279,10 +315,10 @@
       "strike_countable": false,
       "summary": "Trump publicly stated a 10–15-day window for a meaningful deal and warned of consequences. The February 28 operation began nine days later, before that stated window had fully elapsed.",
       "source_ids": [
-        "SRC-202611280009",
-        "SRC-202611280010"
+        "SRC-202611280009"
       ],
-      "game_knowledge_time": "2026-11-28T15:25:00Z"
+      "game_knowledge_time": "2026-11-28T15:25:00Z",
+      "record_class": "PRE-WAR CONTEXT"
     },
     {
       "event_id": "PRE-20260227-IAEA-VERIFICATION-GAPS",
@@ -294,7 +330,8 @@
       "source_ids": [
         "SRC-202611280012"
       ],
-      "game_knowledge_time": "2026-11-28T15:25:00Z"
+      "game_knowledge_time": "2026-11-28T15:25:00Z",
+      "record_class": "PRE-WAR CONTEXT"
     },
     {
       "event_id": "PRE-20260227-OMAN-REPORTED-IRANIAN-OFFER",
@@ -306,7 +343,8 @@
       "source_ids": [
         "SRC-202611280013"
       ],
-      "game_knowledge_time": "2026-11-28T15:25:00Z"
+      "game_knowledge_time": "2026-11-28T15:25:00Z",
+      "record_class": "PRE-WAR CONTEXT"
     },
     {
       "event_id": "EVT-20261126-PACIFIC-ARCHER-BLOCKADE-INTERDICTION",
@@ -381,6 +419,110 @@
       "summary": "Financial Times reported repeated attacks on at least six ships during the prior two months, alongside continued commercial transits. Reconcile vessel-level records before adding any totals.",
       "source_ids": [
         "SRC-202611280020"
+      ],
+      "game_knowledge_time": "2026-11-28T15:25:00Z"
+    },
+    {
+      "event_id": "PRE-20180508-US-JCPOA-WITHDRAWAL",
+      "event_date": "2018-05-08",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "RELATED_THEATER_CONTEXT",
+      "record_class": "PRE-WAR CONTEXT",
+      "strike_countable": false,
+      "summary": "The United States withdrew from the 2015 nuclear agreement and moved to reimpose sanctions, changing the diplomatic framework for subsequent nuclear negotiations.",
+      "source_ids": [
+        "SRC-202611280024"
+      ],
+      "game_knowledge_time": "2026-11-28T15:25:00Z"
+    },
+    {
+      "event_id": "PRE-20230427-ADVANTAGE-SWEET-SEIZURE",
+      "event_date": "2023-04-27",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "RELATED_THEATER_CONTEXT",
+      "record_class": "PRE-WAR CONTEXT",
+      "strike_countable": false,
+      "summary": "The U.S. Navy reported that Iran seized the oil tanker Advantage Sweet in international waters in the Gulf of Oman and warned of interference with regional navigation.",
+      "source_ids": [
+        "SRC-202611280025"
+      ],
+      "game_knowledge_time": "2026-11-28T15:25:00Z"
+    },
+    {
+      "event_id": "PRE-20240111-ST-NIKOLAS-SEIZURE",
+      "event_date": "2024-01-11",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "RELATED_THEATER_CONTEXT",
+      "record_class": "PRE-WAR CONTEXT",
+      "strike_countable": false,
+      "summary": "The U.S. Navy reported Iran seized St. Nikolas in the Gulf of Oman, describing it as a threat to maritime security. This is an antecedent to the 2026 tanker threat, not evidence of a direct order to begin war.",
+      "source_ids": [
+        "SRC-202611280026"
+      ],
+      "game_knowledge_time": "2026-11-28T15:25:00Z"
+    },
+    {
+      "event_id": "PRE-20241121-IAEA-SAFEGUARDS-RESOLUTION",
+      "event_date": "2024-11-21",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "RELATED_THEATER_CONTEXT",
+      "record_class": "PRE-WAR CONTEXT",
+      "strike_countable": false,
+      "summary": "The IAEA Board adopted a safeguards resolution calling for cooperation with its investigation into outstanding nuclear material and activities; unresolved safeguards issues predated 2026.",
+      "source_ids": [
+        "SRC-202611280027"
+      ],
+      "game_knowledge_time": "2026-11-28T15:25:00Z"
+    },
+    {
+      "event_id": "PRE-20250612-IAEA-NONCOMPLIANCE",
+      "event_date": "2025-06-12",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "RELATED_THEATER_CONTEXT",
+      "record_class": "PRE-WAR CONTEXT",
+      "strike_countable": false,
+      "summary": "The IAEA Board found Iran in noncompliance with its safeguards obligations because of repeated failures to cooperate fully concerning undeclared nuclear material and activities. This finding does not itself establish a decision to build a weapon.",
+      "source_ids": [
+        "SRC-202611280028"
+      ],
+      "game_knowledge_time": "2026-11-28T15:25:00Z"
+    },
+    {
+      "event_id": "PRE-20250622-MIDNIGHT-HAMMER-ANTECEDENT",
+      "event_date": "2025-06-22",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "RELATED_THEATER_CONTEXT",
+      "record_class": "PRE-WAR CONTEXT",
+      "strike_countable": false,
+      "summary": "The U.S. struck Iranian nuclear facilities in June 2025. President Trump specifically cited that operation and unsuccessful subsequent diplomacy in his February 28, 2026 announcement of renewed military operations.",
+      "source_ids": [
+        "SRC-202611280029"
+      ],
+      "game_knowledge_time": "2026-11-28T15:25:00Z"
+    },
+    {
+      "event_id": "PRE-20260217-GENEVA-TALKS",
+      "event_date": "2026-02-17",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "RELATED_THEATER_CONTEXT",
+      "record_class": "PRE-WAR CONTEXT",
+      "strike_countable": false,
+      "summary": "Oman reported tangible progress in the second round of US–Iran talks in Geneva, held the same day as Iran announced maritime exercise restrictions. No final agreement was announced.",
+      "source_ids": [
+        "SRC-202611280030"
+      ],
+      "game_knowledge_time": "2026-11-28T15:25:00Z"
+    },
+    {
+      "event_id": "CTX-20260228-US-STATED-WAR-OBJECTIVES",
+      "event_date": "2026-02-28",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "RELATED_THEATER_CONTEXT",
+      "record_class": "RELATED_THEATER_CONTEXT",
+      "strike_countable": false,
+      "summary": "In announcing the operation, the US president cited threats from Iran's nuclear and missile programs, navy and regional proxies. These are the stated objectives, not independent proof of imminence or legal necessity.",
+      "source_ids": [
+        "SRC-202611280031"
       ],
       "game_knowledge_time": "2026-11-28T15:25:00Z"
     }
@@ -510,6 +652,15 @@
       "source_path": "data/integration-v1.2/events.json",
       "status": "EXISTING_PREWAR_RECORD",
       "finding": "February 26 talks ended with reported progress and no final agreement; retain existing record and link additional sources if necessary."
+    },
+    {
+      "event_id": "PRE-20260227-001",
+      "finding": "Existing record challenges asserted imminent long-range missile threat; retain as distinct from IAEA safeguards and Omani proposal."
+    },
+    {
+      "event_id": "EV-20260228-001",
+      "finding": "Existing war start event; no duplicate Day 1 operational event."
     }
-  ]
+  ],
+  "historical_scope_note": "2018 US policy change, Biden-era maritime seizures and safeguards resolution, 2025 noncompliance and military escalation, immediate 2026 warnings and negotiations. Include only evidence-linked antecedents; distinguish US rationale, mediator reports and evidence limitations."
 }
