@@ -1,0 +1,395 @@
+{
+  "schema_version": "2.0",
+  "status": "DRAFT",
+  "packet_id": "UPD-20261128-PREWAR-HORMUZ-CURRENT-REVIEW",
+  "known_at": "2026-11-28T15:25:00Z",
+  "evidence_cutoff": "2026-11-12T13:00:00+00:00",
+  "summary": "Draft historical backfill and selective current evidence. Prewar context does not change conflict Day 1; no full-window qualification or global cutoff advance.",
+  "sources": [
+    {
+      "source_id": "SRC-202611280001",
+      "outlet": "CENTCOM",
+      "published_date": "2026-01-30",
+      "url": "https://www.dvidshub.net/news/557229/centcom-urges-irgc-avoid-escalatory-behavior-sea",
+      "source_role": "PRIMARY_OFFICIAL_STATEMENT"
+    },
+    {
+      "source_id": "SRC-202611280002",
+      "outlet": "ISW/CTP",
+      "published_date": "2026-01-31",
+      "url": "https://understandingwar.org/research/middle-east/iran-update-january-31-2026/",
+      "source_role": "ATTRIBUTED_IRANIAN_RESPONSE"
+    },
+    {
+      "source_id": "SRC-202611280003",
+      "outlet": "The Maritime Executive",
+      "published_date": "2026-02-18",
+      "url": "https://maritime-executive.com/article/reports-of-closure-in-the-straits-of-hormuz-overstated",
+      "source_role": "SPECIALIST_MARITIME_ANALYSIS"
+    },
+    {
+      "source_id": "SRC-202611280004",
+      "outlet": "Reuters via Investing.com",
+      "published_date": "2026-02-03",
+      "url": "https://www.investing.com/news/commodities-news/iranian-boats-approach-usflagged-tanker-in-strait-of-hormuz-maritime-sources-say-4482628",
+      "source_role": "MARITIME_REPORT"
+    },
+    {
+      "source_id": "SRC-202611280005",
+      "outlet": "Lloyd's List",
+      "published_date": "2026-02-03",
+      "url": "https://www.lloydslist.com/LL1156253/Tensions-flare-as-Iranian-gunboats-threaten-to-board-US-flagged-tanker",
+      "source_role": "CENTCOM_STATEMENT_CARRIER"
+    },
+    {
+      "source_id": "SRC-202611280006",
+      "outlet": "Reuters via Investing.com",
+      "published_date": "2026-02-04",
+      "url": "https://www.investing.com/news/commodities-news/us-and-iran-to-hold-nuclear-talks-in-oman-amid-heightened-tensions-diplomat-says-4483779",
+      "source_role": "NEGOTIATION_REPORT"
+    },
+    {
+      "source_id": "SRC-202611280007",
+      "outlet": "Associated Press",
+      "published_date": "2026-02-04",
+      "url": "https://apnews.com/article/2556ffcb5731de2753ffa044a6e2175b",
+      "source_role": "NEGOTIATION_REPORT"
+    },
+    {
+      "source_id": "SRC-202611280008",
+      "outlet": "Associated Press",
+      "published_date": "2026-02-17",
+      "url": "https://apnews.com/article/dbed41b78ce2ddabc8a04349e72abeba",
+      "source_role": "IRANIAN_ANNOUNCEMENT_CARRIER"
+    },
+    {
+      "source_id": "SRC-202611280009",
+      "outlet": "Reuters",
+      "published_date": "2026-02-19",
+      "url": "https://www.reuters.com/world/middle-east/russia-warns-escalating-iran-tensions-amid-us-military-build-up-2026-02-19/",
+      "source_role": "US_PUBLIC_WARNING_CARRIER"
+    },
+    {
+      "source_id": "SRC-202611280010",
+      "outlet": "Reuters via Investing.com",
+      "published_date": "2026-02-26",
+      "url": "https://www.investing.com/news/world-news/usiran-nuclear-talks-to-resume-in-geneva-against-backdrop-of-military-threat-4526351",
+      "source_role": "NEGOTIATION_REPORT"
+    },
+    {
+      "source_id": "SRC-202611280011",
+      "outlet": "Washington Post",
+      "published_date": "2026-02-26",
+      "url": "https://www.washingtonpost.com/world/2026/02/26/iran-nuclear-talks-trump-strikes-geneva-oman/",
+      "source_role": "MEDIATOR_AND_NEGOTIATION_REPORT"
+    },
+    {
+      "source_id": "SRC-202611280012",
+      "outlet": "PBS/AP",
+      "published_date": "2026-02-27",
+      "url": "https://www.pbs.org/newshour/world/un-nuclear-watchdog-says-its-unable-to-verify-whether-iran-has-suspended-all-uranium-enrichment",
+      "source_role": "IAEA_REPORT_CARRIER"
+    },
+    {
+      "source_id": "SRC-202611280013",
+      "outlet": "CBS News",
+      "published_date": "2026-02-27",
+      "url": "https://www.cbsnews.com/news/full-transcript-omani-foreign-minister-badr-albusaidi/",
+      "source_role": "PRIMARY_MEDIATOR_INTERVIEW"
+    },
+    {
+      "source_id": "SRC-202611280014",
+      "outlet": "Reuters",
+      "published_date": "2026-11-27",
+      "url": "https://www.reuters.com/world/middle-east/us-disables-ship-trying-leave-iran-tehran-vows-confront-blockade-2026-11-27/",
+      "source_role": "CENTCOM_AND_IRANIAN_STATEMENT_CARRIER"
+    },
+    {
+      "source_id": "SRC-202611280015",
+      "outlet": "Italy Ministry of Foreign Affairs",
+      "published_date": "2026-11-26",
+      "url": "https://www.esteri.it/en/sala_stampa/archivionotizie/comunicati/2026/11/attacco-con-droni-in-kuwait-due-cittadini-italiani-deceduti/",
+      "source_role": "PRIMARY_OFFICIAL_STATEMENT"
+    },
+    {
+      "source_id": "SRC-202611280016",
+      "outlet": "Reuters",
+      "published_date": "2026-11-26",
+      "url": "https://www.reuters.com/world/asia-pacific/two-italians-killed-iranian-drone-attack-kuwait-italy-says-2026-11-26/",
+      "source_role": "ATTRIBUTION_AND_DENIAL"
+    },
+    {
+      "source_id": "SRC-202611280017",
+      "outlet": "Anadolu",
+      "published_date": "2026-11-27",
+      "url": "https://www.aa.com.tr/en/middle-east/iran-claims-it-recovered-2-oil-tankers-seized-by-us-military/4140200",
+      "source_role": "IRANIAN_COMMANDER_STATEMENT_CARRIER"
+    },
+    {
+      "source_id": "SRC-202611280018",
+      "outlet": "Iran International",
+      "published_date": "2026-11-28",
+      "url": "https://www.iranintl.com/en/202611280197",
+      "source_role": "CENTCOM_REBUTTAL_CARRIER"
+    },
+    {
+      "source_id": "SRC-202611280019",
+      "outlet": "Reuters",
+      "published_date": "2026-11-25",
+      "url": "https://www.reuters.com/world/iran-says-ships-hit-mines-hormuz-warns-vessels-coordinate-passage-2026-11-25/",
+      "source_role": "IRGC_STATEMENT_CARRIER"
+    },
+    {
+      "source_id": "SRC-202611280020",
+      "outlet": "Financial Times",
+      "published_date": "2026-11-28",
+      "url": "https://www.ft.com/content/f9c4da80-cc2c-4b0b-b083-b7acd0337790",
+      "source_role": "MARITIME_TRACKING_REPORT"
+    },
+    {
+      "source_id": "SRC-202611280021",
+      "outlet": "Critical Threats",
+      "published_date": "2026-11-27",
+      "url": "https://www.criticalthreats.org/analysis/iran-update-november-27-2026",
+      "source_role": "CROSS_DOMAIN_ANALYSIS"
+    }
+  ],
+  "events": [
+    {
+      "event_id": "PRE-20260129-IRGC-HORMUZ-EXERCISE-ANNOUNCEMENT",
+      "event_date": "2026-01-29",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "RELATED_THEATER_CONTEXT",
+      "strike_countable": false,
+      "summary": "Iran announced planned IRGC live-fire naval exercises in Hormuz beginning February 1.",
+      "source_ids": [
+        "SRC-202611280001"
+      ],
+      "game_knowledge_time": "2026-11-28T15:25:00Z"
+    },
+    {
+      "event_id": "PRE-20260130-CENTCOM-NAVIGATION-WARNING",
+      "event_date": "2026-01-30",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "RELATED_THEATER_CONTEXT",
+      "strike_countable": false,
+      "summary": "CENTCOM urged the IRGC to conduct its announced drills safely and avoid unnecessary risks to international maritime navigation.",
+      "source_ids": [
+        "SRC-202611280001"
+      ],
+      "game_knowledge_time": "2026-11-28T15:25:00Z"
+    },
+    {
+      "event_id": "PRE-20260131-ARAGHCHI-NAVIGATION-RESPONSE",
+      "event_date": "2026-01-31",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "RELATED_THEATER_CONTEXT",
+      "strike_countable": false,
+      "summary": "Abbas Araghchi affirmed the importance of free and safe commercial navigation while attributing escalation to outside forces. Specialist maritime reporting subsequently said the planned exercise was canceled.",
+      "source_ids": [
+        "SRC-202611280002",
+        "SRC-202611280003"
+      ],
+      "game_knowledge_time": "2026-11-28T15:25:00Z"
+    },
+    {
+      "event_id": "PRE-20260202-IRAN-IAEA-SAFEGUARDS-OBJECTION",
+      "event_date": "2026-02-02",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "RELATED_THEATER_CONTEXT",
+      "strike_countable": false,
+      "summary": "Iran told the IAEA that ordinary safeguards implementation was legally untenable and materially impracticable under prevailing threats, according to the agency report carried by AP. Distinguish this from negotiating participation.",
+      "source_ids": [
+        "SRC-202611280012"
+      ],
+      "game_knowledge_time": "2026-11-28T15:25:00Z"
+    },
+    {
+      "event_id": "PRE-20260203-IRGC-STENA-IMPERATIVE-THREAT",
+      "event_date": "2026-02-03",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "RELATED_THEATER_CONTEXT",
+      "strike_countable": false,
+      "summary": "Iranian forces threatened to board and seize the US-flagged Stena Imperative. The tanker continued under US military assistance. No boarding, seizure, or physical damage established in this incident; distinct from the March 2 attack.",
+      "source_ids": [
+        "SRC-202611280004",
+        "SRC-202611280005"
+      ],
+      "game_knowledge_time": "2026-11-28T15:25:00Z"
+    },
+    {
+      "event_id": "PRE-20260204-IRAN-NEGOTIATING-SCOPE-DISPUTE",
+      "event_date": "2026-02-04",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "RELATED_THEATER_CONTEXT",
+      "strike_countable": false,
+      "summary": "Iran sought nuclear-only talks in Oman rather than broader discussions in Turkey; the US sought to address missiles and regional proxies as well. Talks were confirmed after venue and scope disputes.",
+      "source_ids": [
+        "SRC-202611280006",
+        "SRC-202611280007"
+      ],
+      "game_knowledge_time": "2026-11-28T15:25:00Z"
+    },
+    {
+      "event_id": "PRE-20260206-OMAN-NUCLEAR-TALKS",
+      "event_date": "2026-02-06",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "RELATED_THEATER_CONTEXT",
+      "strike_countable": false,
+      "summary": "Indirect nuclear talks resumed in Oman without a final binding agreement.",
+      "source_ids": [
+        "SRC-202611280010",
+        "SRC-202611280012"
+      ],
+      "game_knowledge_time": "2026-11-28T15:25:00Z"
+    },
+    {
+      "event_id": "PRE-20260217-HORMUZ-RESTRICTION-ANNOUNCEMENT",
+      "event_date": "2026-02-17",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "RELATED_THEATER_CONTEXT",
+      "strike_countable": false,
+      "summary": "Iran announced temporary restrictions on parts of Hormuz during live-fire exercises coinciding with Geneva talks. Specialist reporting cautioned that claims of a full closure overstated actual effects. No total cessation of traffic established.",
+      "source_ids": [
+        "SRC-202611280003",
+        "SRC-202611280008"
+      ],
+      "game_knowledge_time": "2026-11-28T15:25:00Z"
+    },
+    {
+      "event_id": "PRE-20260219-US-NEGOTIATION-WINDOW",
+      "event_date": "2026-02-19",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "RELATED_THEATER_CONTEXT",
+      "strike_countable": false,
+      "summary": "Trump publicly stated a 10–15-day window for a meaningful deal and warned of consequences. The February 28 operation began nine days later, before that stated window had fully elapsed.",
+      "source_ids": [
+        "SRC-202611280009",
+        "SRC-202611280010"
+      ],
+      "game_knowledge_time": "2026-11-28T15:25:00Z"
+    },
+    {
+      "event_id": "PRE-20260226-GENEVA-TALKS-NO-FINAL-DEAL",
+      "event_date": "2026-02-26",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "RELATED_THEATER_CONTEXT",
+      "strike_countable": false,
+      "summary": "Third round of indirect talks ended without a final deal. Oman's mediator reported progress and planned further technical discussions.",
+      "source_ids": [
+        "SRC-202611280010",
+        "SRC-202611280011"
+      ],
+      "game_knowledge_time": "2026-11-28T15:25:00Z"
+    },
+    {
+      "event_id": "PRE-20260227-IAEA-VERIFICATION-GAPS",
+      "event_date": "2026-02-27",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "RELATED_THEATER_CONTEXT",
+      "strike_countable": false,
+      "summary": "IAEA was unable to verify the current enriched uranium stockpile or whether all enrichment had ceased because of access limitations.",
+      "source_ids": [
+        "SRC-202611280012"
+      ],
+      "game_knowledge_time": "2026-11-28T15:25:00Z"
+    },
+    {
+      "event_id": "PRE-20260227-OMAN-REPORTED-IRANIAN-OFFER",
+      "event_date": "2026-02-27",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "RELATED_THEATER_CONTEXT",
+      "strike_countable": false,
+      "summary": "Omani mediator reported Iranian willingness to accept zero accumulation of enriched material and comprehensive verification as proposed terms. This was a negotiating offer, not an executed or verified agreement.",
+      "source_ids": [
+        "SRC-202611280013"
+      ],
+      "game_knowledge_time": "2026-11-28T15:25:00Z"
+    },
+    {
+      "event_id": "EVT-20261126-PACIFIC-ARCHER-BLOCKADE-INTERDICTION",
+      "event_date": "2026-11-26",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "RELATED_THEATER_CONTEXT",
+      "strike_countable": false,
+      "summary": "CENTCOM reported disabling the propulsion of Palau-flagged merchant vessel Pacific Archer following an attempted breach of the blockade. Civilian crew reportedly unharmed.",
+      "source_ids": [
+        "SRC-202611280014",
+        "SRC-202611280021"
+      ],
+      "game_knowledge_time": "2026-11-28T15:25:00Z"
+    },
+    {
+      "event_id": "EVT-20261126-KUWAIT-DRONE-ATTACK-ITALIAN-TECHNICIANS",
+      "event_date": "2026-11-26",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "RELATED_THEATER_CONTEXT",
+      "strike_countable": false,
+      "summary": "Italy confirmed two technicians died after a drone attack in Kuwait. Kuwait and Italy attributed the attack to Iran; Tehran denied responsibility.",
+      "source_ids": [
+        "SRC-202611280015",
+        "SRC-202611280016",
+        "SRC-202611280021"
+      ],
+      "game_knowledge_time": "2026-11-28T15:25:00Z"
+    },
+    {
+      "event_id": "EVT-20261127-IRANI-TANKER-RECOVERY-CLAIM",
+      "event_date": "2026-11-27",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "STATE_SNAPSHOT",
+      "strike_countable": false,
+      "summary": "Iranian navy commander Shahram Irani claimed recovery of two Iranian tankers from US forces. CENTCOM subsequently rejected the allegation. Vessel identities and independent confirmation remain unavailable.",
+      "source_ids": [
+        "SRC-202611280017",
+        "SRC-202611280018"
+      ],
+      "game_knowledge_time": "2026-11-28T15:25:00Z"
+    },
+    {
+      "event_id": "EVT-20261128-CENTCOM-IRANI-CLAIM-REBUTTAL",
+      "event_date": "2026-11-28",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "STATE_SNAPSHOT",
+      "strike_countable": false,
+      "summary": "CENTCOM denied Iranian claims of a two-tanker recovery, a strike on USS Abraham Lincoln on conflict Day 1, and a US $2.5 million transit toll. Record as official rebuttal, not independent corroboration.",
+      "source_ids": [
+        "SRC-202611280018"
+      ],
+      "game_knowledge_time": "2026-11-28T15:25:00Z"
+    },
+    {
+      "event_id": "EVT-20261125-IRGC-MINE-STRIKE-ALLEGATION",
+      "event_date": "2026-11-25",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "STATE_SNAPSHOT",
+      "strike_countable": false,
+      "summary": "IRGC claimed two tankers struck mines. Independent confirmation of the alleged mechanism and vessel identities remains outstanding; no loss or strike counted from claim alone.",
+      "source_ids": [
+        "SRC-202611280019"
+      ],
+      "game_knowledge_time": "2026-11-28T15:25:00Z"
+    },
+    {
+      "event_id": "EVT-20261128-REPEAT-SHIPPING-ATTACKS-REPORT",
+      "event_date": "2026-11-28",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "STATE_SNAPSHOT",
+      "strike_countable": false,
+      "summary": "Financial Times reported repeated attacks on at least six ships during the prior two months, alongside continued commercial transits. Reconcile vessel-level records before adding any totals.",
+      "source_ids": [
+        "SRC-202611280020"
+      ],
+      "game_knowledge_time": "2026-11-28T15:25:00Z"
+    }
+  ],
+  "entities": [],
+  "narrative_claims": [],
+  "upstream_provenance": {
+    "locker_artifacts": [
+      "data/evidence-integration/rook-source-review-addendum-20261128-prewar-and-current.noncanonical.json"
+    ],
+    "scope": "SELECTIVE_DRAFT_REVIEW",
+    "notes": "Source IDs provisional; deduplicate against complete accepted source registry, replace with existing IDs or governed IDs before registration. Current events may overlap recovery PR #395. Verify full source texts, event classification, historical chronology and public consumers before acceptance. No physical counts inferred from claims."
+  }
+}
