@@ -270,19 +270,6 @@
       "game_knowledge_time": "2026-11-28T15:25:00Z"
     },
     {
-      "event_id": "PRE-20260226-GENEVA-TALKS-NO-FINAL-DEAL",
-      "event_date": "2026-02-26",
-      "event_time_precision": "DATE_ONLY",
-      "event_class": "RELATED_THEATER_CONTEXT",
-      "strike_countable": false,
-      "summary": "Third round of indirect talks ended without a final deal. Oman's mediator reported progress and planned further technical discussions.",
-      "source_ids": [
-        "SRC-202611280010",
-        "SRC-202611280011"
-      ],
-      "game_knowledge_time": "2026-11-28T15:25:00Z"
-    },
-    {
       "event_id": "PRE-20260227-IAEA-VERIFICATION-GAPS",
       "event_date": "2026-02-27",
       "event_time_precision": "DATE_ONLY",
@@ -390,6 +377,6 @@
       "data/evidence-integration/rook-source-review-addendum-20261128-prewar-and-current.noncanonical.json"
     ],
     "scope": "SELECTIVE_DRAFT_REVIEW",
-    "notes": "Source IDs provisional; deduplicate against complete accepted source registry, replace with existing IDs or governed IDs before registration. Current events may overlap recovery PR #395. Verify full source texts, event classification, historical chronology and public consumers before acceptance. No physical counts inferred from claims."
+    "notes": "Source IDs provisional; deduplicate against complete accepted source registry, replace with existing IDs or governed IDs before registration. Current events may overlap recovery PR #395. Verify full source texts, event classification, historical chronology and public consumers before acceptance. No physical counts inferred from claims. February 26 talks already represented by PRE-20260226-001; no duplicate event added."
   }
 }
