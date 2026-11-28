@@ -1,0 +1,71 @@
+name: Atlas durable recovery inventory
+
+on:
+  schedule:
+    - cron: '35 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/atlas_recovery_queue.py'
+      - '.github/workflows/atlas-recovery-inventory.yml'
+
+permissions:
+  contents: read
+  actions: read
+  issues: write
+  pull-requests: read
+
+concurrency:
+  group: atlas-recovery-inventory
+  cancel-in-progress: false
+
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Test queue semantics
+        run: python tests/test_atlas_recovery_queue.py
+      - name: Retrieve durable handoffs and actual release attestations
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          def gh(path):
+              return json.loads(subprocess.check_output(["gh","api","--paginate","--slurp",path],text=True))
+          def flat(path):
+              return [row for page in gh(path) for row in page]
+          refs=flat("repos/ejronin/ISR/git/matching-refs/heads/rook/rook-source-registry-delta-")
+          prs=flat("repos/ejronin/ISR/pulls?state=open&per_page=100")
+          issues=flat("repos/ejronin/ISR/issues?state=open&per_page=100")
+          runs=gh("repos/ejronin/ISR/actions/workflows/pages.yml/runs?per_page=20")[0]["workflow_runs"]
+          pages=[]
+          for r in runs[:20]:
+              if r["conclusion"]!="success": continue
+              jobs=gh(f"repos/ejronin/ISR/actions/runs/{r['id']}/jobs?per_page=100")[0]["jobs"]
+              if not any(j["name"]=="attest live deployment" and j["conclusion"]=="success" for j in jobs): continue
+              # Compare the accepted manifest at deployed SHA, not commit ancestry alone.
+              deployed=json.loads(subprocess.check_output(["git","show",r["head_sha"]+":data/canonical-ledger/manifest-v2.json"],text=True))
+              current=json.load(open("data/canonical-ledger/manifest-v2.json"))
+              pages.append({"sha":r["head_sha"],"run_id":r["id"],"attested":True,"contains_tip":deployed["accepted_updates"]==current["accepted_updates"]})
+              break
+          json.dump({"refs":[r["ref"].removeprefix("refs/heads/") for r in refs],"prs":prs,"issues":issues,"pages":pages},open("recovery-snapshot.json","w"))
+          PY
+      - name: Derive restartable queue
+        run: python scripts/atlas_recovery_queue.py --github-snapshot recovery-snapshot.json --output recovery-queue.json
+      - name: Persist queue even when incomplete
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atlas-recovery-queue
+          path: recovery-queue.json
+          if-no-files-found: error
+          retention-days: 90
