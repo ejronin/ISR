@@ -285,19 +285,6 @@
       "game_knowledge_time": "2026-11-28T15:25:00Z"
     },
     {
-      "event_id": "PRE-20260226-GENEVA-TALKS-NO-FINAL-DEAL",
-      "event_date": "2026-02-26",
-      "event_time_precision": "DATE_ONLY",
-      "event_class": "RELATED_THEATER_CONTEXT",
-      "strike_countable": false,
-      "summary": "Third round of indirect talks ended without a final deal. Oman's mediator reported progress and planned further technical discussions.",
-      "source_ids": [
-        "SRC-202611280010",
-        "SRC-202611280011"
-      ],
-      "game_knowledge_time": "2026-11-28T15:25:00Z"
-    },
-    {
       "event_id": "PRE-20260227-IAEA-VERIFICATION-GAPS",
       "event_date": "2026-02-27",
       "event_time_precision": "DATE_ONLY",
@@ -516,5 +503,13 @@
     "full_window_qualified": false,
     "canonical_registered": false,
     "publication_verified": false
-  }
+  },
+  "existing_event_crosswalk": [
+    {
+      "event_id": "PRE-20260226-001",
+      "source_path": "data/integration-v1.2/events.json",
+      "status": "EXISTING_PREWAR_RECORD",
+      "finding": "February 26 talks ended with reported progress and no final agreement; retain existing record and link additional sources if necessary."
+    }
+  ]
 }
