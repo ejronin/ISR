@@ -349,6 +349,77 @@
     return { goal, status, family, label, why, acceptedStatus: status, acceptedWhy: why };
   }
 
+  // Road to war: use only accepted chronology records and their evidence links.
+  // Ordered chronology is not a claim that every antecedent caused the war.
+  const ROAD_TO_WAR = [
+    { heading: 'Long-running disputes', period: '2018–2025', ids: [
+      'PRE-20180508-US-JCPOA-WITHDRAWAL',
+      'PRE-20230427-ADVANTAGE-SWEET-SEIZURE',
+      'PRE-20240111-ST-NIKOLAS-SEIZURE',
+      'PRE-20241121-IAEA-SAFEGUARDS-RESOLUTION',
+      'PRE-20250612-IAEA-NONCOMPLIANCE',
+      'PRE-20250622-MIDNIGHT-HAMMER-ANTECEDENT'
+    ] },
+    { heading: 'Maritime warnings and renewed talks', period: 'January 29–February 6, 2026', ids: [
+      'PRE-20260129-IRGC-HORMUZ-EXERCISE-ANNOUNCEMENT',
+      'PRE-20260130-CENTCOM-NAVIGATION-WARNING',
+      'PRE-20260131-ARAGHCHI-NAVIGATION-RESPONSE',
+      'PRE-20260203-IRGC-STENA-IMPERATIVE-THREAT',
+      'PRE-20260206-OMAN-NUCLEAR-TALKS'
+    ] },
+    { heading: 'Escalation alongside diplomacy', period: 'February 17–27, 2026', ids: [
+      'PRE-20260217-HORMUZ-RESTRICTION-ANNOUNCEMENT',
+      'PRE-20260217-GENEVA-TALKS',
+      'PRE-20260219-US-NEGOTIATION-WINDOW',
+      'PRE-20260226-001',
+      'PRE-20260227-IAEA-VERIFICATION-GAPS',
+      'PRE-20260227-OMAN-REPORTED-IRANIAN-OFFER',
+      'PRE-20260227-001'
+    ] },
+    { heading: 'Open war', period: 'February 28, 2026 · Day 1', ids: [
+      'EV-20260228-001',
+      'CTX-20260228-US-STATED-WAR-OBJECTIVES'
+    ] }
+  ];
+
+  function roadToWar(article, context) {
+    const chronology = Array.isArray(context.model?.chronology) ? context.model.chronology : [];
+    const accepted = new Map(chronology.map(row => [row.event_id || row.event?.event_id, row]));
+    // Never substitute unregistered candidate text for absent accepted evidence.
+    if (!accepted.has('PRE-20260130-CENTCOM-NAVIGATION-WARNING') ||
+        !accepted.has('PRE-20260217-HORMUZ-RESTRICTION-ANNOUNCEMENT')) return;
+    if (article.querySelector('#how-the-war-started')) return;
+    const s = section(article, 'How the war started',
+      'Follow the documented events before the opening strikes: nuclear safeguards disputes, maritime security warnings, negotiations and the decision to begin military operations.');
+    s.id = 'how-the-war-started';
+    s.dataset.roadToWar = 'accepted-chronology';
+    add(s, 'p', 'section-note', 'Events before February 28 are prewar context, not war days. The sequence establishes what preceded the war; it does not by itself establish sole causation, legal necessity or an imminent attack.');
+    const chain = add(s, 'ol', 'road-to-war-chain');
+    for (const phase of ROAD_TO_WAR) {
+      const rows = phase.ids.map(id => accepted.get(id)).filter(Boolean);
+      if (!rows.length) continue;
+      const item = add(chain, 'li', 'road-to-war-phase');
+      add(item, 'p', 'card-kicker', phase.period);
+      add(item, 'h3', '', phase.heading);
+      const list = add(item, 'ol', 'road-to-war-events');
+      for (const row of rows) {
+        const ev = row.event || row;
+        const date = txt(ev.event_date || row.date || row.timeline?.date);
+        const body = txt(ev.summary || row.summary || row.timeline?.summary);
+        if (!date || !body) continue;
+        const entry = add(list, 'li', 'road-to-war-event');
+        entry.dataset.eventId = row.event_id || ev.event_id;
+        const time = add(entry, 'time', '', date);
+        time.dateTime = date;
+        add(entry, 'p', '', body);
+        const ids = [...new Set([...(row.source_ids || []), ...(ev.source_ids || []),
+          ...(row.source_references || []).map(ref => ref.source_id)].filter(Boolean))];
+        evidence(entry, context, {source_ids: ids}, 'Read the evidence and communications');
+      }
+    }
+    routeLink(s, 'timeline.chronology', 'Explore the full chronology');
+  }
+
   function overview(article, context) {
     const acceptedCutoff=context.model?.release?.current_osint_cutoff_display||context.model?.release?.current_osint_cutoff||'the latest accepted evidence date';
     intro(article, `This public record contains evidence accepted through ${acceptedCutoff}. Shipping near Hormuz remains hazardous. Negotiations continue.`);
@@ -382,6 +453,7 @@
       c.querySelector('.record-status')?.remove();
       if (c.dataset.orientationDomain === 'hormuz' || c.dataset.orientationDomain === 'diplomacy') eventEvidence(c, ['G3-TRUMP-REJECTS-IRAN-PROPOSAL-20260926','G3-SAUDI-UNGA-NAVIGATION-NO-TOLLS-20260926','G3-OMAN-IRAN-HORMUZ-MEETING-20260926']);
     });
+    roadToWar(article, context);
   }
 
   function actors(article) {
@@ -417,6 +489,7 @@
     card(g,'Sustained strikes and mounting losses','Repeated strikes, interceptions and infrastructure damage accumulated through the spring and summer.','SPRING–SUMMER');
     card(g,'Hormuz coercion and interim bargain','Iran used maritime disruption as leverage; the June MOU temporarily structured behavior but did not become a final settlement.','JUNE–AUGUST');
     card(g,'Renewed pressure and regional spillover','By September, Hormuz remained badly disrupted, Yemen fighting intensified, Saudi energy infrastructure was hit and talks were unsettled.','SEPTEMBER');
+    roadToWar(article, context);
   }
 
   function chronology(article) {
