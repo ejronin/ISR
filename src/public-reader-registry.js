@@ -398,8 +398,8 @@
       s.id = 'conflict-opening';
     } else s.id = 'how-the-war-started';
     s.dataset.roadToWar = 'accepted-chronology';
-    add(s, 'p', 'lead-copy', 'Follow the documented events before the opening strikes: nuclear safeguards disputes, maritime security warnings, negotiations and the decision to begin military operations.');
-    add(s, 'p', 'section-note', 'Events before February 28 are prewar context, not war days. The sequence establishes what preceded the war; it does not by itself establish sole causation, legal necessity or an imminent attack.');
+    add(s, 'p', 'lead-copy', 'The road to war: nuclear safeguards disputes, Iranian maritime threats, diplomatic negotiations and the opening of military operations.');
+    add(s, 'p', 'section-note', 'Iranian threats to commercial navigation preceded the war. Nuclear safeguards disputes remained unresolved, negotiations produced no final agreement, and open warfare began on February 28.');
     const chain = add(s, 'ol', 'road-to-war-chain');
     for (const phase of ROAD_TO_WAR) {
       const rows = phase.ids.map(id => accepted.get(id)).filter(Boolean);
