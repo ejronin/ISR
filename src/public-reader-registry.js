@@ -1217,12 +1217,8 @@
     if(k==='evidence.claims')claimChecks(article); if(k==='evidence.information')information(stage,article,route); if(k==='evidence.web_of_lies')webOfLiesCollection(article,route); if(k==='evidence.sources')sourceLibrary(article); if(k==='evidence.archive')archive(article);
     addRecentAcceptedEvidence(article,context,k);
     addRecentFuturesComparison(article,context,k);
-    // Keep the opening sequence at the start while preserving the established section link.
-    if (k === 'start.overview') {
-      const opening = article.querySelector('[data-road-to-war]');
-      const introduction = article.querySelector('.page-intro');
-      if (opening && introduction) introduction.after(opening);
-    }
+    // Preserve the approved overview order: current state, opening context, latest evidence.
+    // The road-to-war graphic extends the original historical section in place.
     connectMappedCards(article,k);
   }
 
