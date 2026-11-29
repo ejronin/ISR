@@ -385,9 +385,9 @@
   function roadToWar(article, context) {
     const chronology = Array.isArray(context.model?.chronology) ? context.model.chronology : [];
     const accepted = new Map(chronology.map(row => [row.event_id || row.event?.event_id, row]));
-    // Never substitute unregistered candidate text for absent accepted evidence.
-    if (!accepted.has('PRE-20260130-CENTCOM-NAVIGATION-WARNING') ||
-        !accepted.has('PRE-20260217-HORMUZ-RESTRICTION-ANNOUNCEMENT')) return;
+    // Only render the full sequence when every required accepted record exists.
+    const requiredIds = ROAD_TO_WAR.flatMap(phase => phase.ids);
+    if (!requiredIds.every(id => accepted.has(id))) return;
     if (article.querySelector('[data-road-to-war]')) return;
     // Extend the existing opening section instead of creating a competing one.
     const existing = context.route?.key === 'start.overview'
@@ -418,10 +418,15 @@
         const time = add(entry, 'time', '', date);
         time.dateTime = date;
         add(entry, 'p', '', body);
-        const ids = [...new Set([...(row.source_ids || []), ...(ev.source_ids || []),
-          ...(row.source_references || []).map(ref => ref.source_id)].filter(Boolean))];
-        if (ids.length && base.EvidenceDrawer?.create) {
-          const drawer = base.EvidenceDrawer.create(context, row);
+        const refs = [row.source_references, row.source_refs, ev.source_references, ev.source_refs]
+          .flatMap(value => Array.isArray(value) ? value : [])
+          .map(ref => typeof ref === 'string' ? { source_id: ref } : ref)
+          .filter(ref => ref?.source_id);
+        const ids = [...new Set([row.source_ids, row.sources, ev.source_ids, ev.sources]
+          .flatMap(value => Array.isArray(value) ? value : [])
+          .filter(id => typeof id === 'string'))];
+        if ((ids.length || refs.length) && base.EvidenceDrawer?.create) {
+          const drawer = base.EvidenceDrawer.create(context, { ...row, source_ids: ids, source_references: refs });
           const label = drawer.querySelector('summary');
           if (label) label.textContent = 'Read the evidence and communications';
           entry.append(drawer);
