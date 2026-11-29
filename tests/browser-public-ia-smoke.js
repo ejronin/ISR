@@ -372,7 +372,8 @@ async function loadDirectRoute(cdp, route) {
         title: section.querySelector('h2')?.textContent,
         id: section.id,
         eventIds: [...section.querySelectorAll('.road-to-war-event')].map(row => row.dataset.eventId),
-        drawerCount: section.querySelectorAll('.road-to-war-event .evidence-drawer').length
+        drawerCount: section.querySelectorAll('.road-to-war-event .evidence-drawer').length,
+        missingSourceLinks: [...section.querySelectorAll('.road-to-war-event')].filter(row => !row.querySelector('.evidence-drawer .source-link-list a[href^="https://"], .evidence-drawer .source-link-list a[href^="http://"]')).map(row => row.dataset.eventId)
       } : null;
     })()`);
     assert(opening, 'registered road-to-war chronology must render on the overview');
@@ -382,6 +383,8 @@ async function loadDirectRoute(cdp, route) {
       assert(opening.eventIds.includes(id), 'road-to-war event missing: ' + id);
     }
     assert.equal(opening.drawerCount, opening.eventIds.length, 'each opening event must expose evidence');
+    assert.equal(opening.eventIds.length, 20, 'full road-to-war chronology must render');
+    assert.deepEqual(opening.missingSourceLinks, [], 'each event must contain a resolved external source link');
     assert.equal(new Set(opening.eventIds).size, opening.eventIds.length, 'opening chain contains a duplicate event');
     assert.match(overview.text, /Where things stand now/);
     assert.match(overview.text, /Where to go next/);
