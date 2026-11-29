@@ -2,9 +2,9 @@
   "schema_version": "2.0",
   "status": "ACCEPTED",
   "packet_id": "UPD-20261128-PREWAR-HORMUZ-SOURCE-QUALIFIED",
-  "known_at": "2026-11-28T18:46:00Z",
+  "known_at": "2026-11-29T13:04:00Z",
   "evidence_cutoff": "2026-11-12T13:00:00+00:00",
-  "summary": "Source-qualified historical and selective maritime/official-statement backfill. Existing February 26–28 records preserved. Global full-review cutoff unchanged.",
+  "summary": "Historical escalation, selective maritime evidence, official claims and corrections through November 28; global full-review cutoff unchanged.",
   "sources": [
     {
       "source_id": "SRC-202611280001",
@@ -180,6 +180,78 @@
       "outlet": "Anadolu",
       "published_date": "2026-11-27",
       "source_role": "IRANIAN_COMMANDER_STATEMENT_CARRIER"
+    },
+    {
+      "source_id": "SRC-202611280037",
+      "outlet": "Kpler",
+      "published_date": "2026-11-25",
+      "url": "https://www.kpler.com/blog/ais-suggests-a-breach-of-the-us-blockade-satellite-evidence-says-otherwise",
+      "source_role": "PRIMARY_SPECIALIST_SATELLITE_AND_AIS_ANALYSIS",
+      "title": "AIS suggests a breach of the US blockade. Satellite evidence says otherwise."
+    },
+    {
+      "source_id": "SRC-202611280038",
+      "outlet": "Iran International",
+      "published_date": "2026-11-24",
+      "url": "https://www.iranintl.com/en/202611235703",
+      "source_role": "IRANIAN_STATE_MEDIA_CORRECTION_CARRIER",
+      "title": "Iranian media walk back tanker convoy claims"
+    },
+    {
+      "source_id": "SRC-202611280039",
+      "outlet": "Joint Maritime Information Center",
+      "published_date": "2026-11-26",
+      "url": "https://www.ukmto.org/-/media/ukmto/products/jmic_advisory_update_117_26-nov.pdf",
+      "source_role": "PRIMARY_MARITIME_SECURITY_ADVISORY",
+      "title": "JMIC Update 117, 26 November"
+    },
+    {
+      "source_id": "SRC-202611280040",
+      "outlet": "Seyed Mohammad Marandi via archived social post",
+      "published_date": "2026-11-26",
+      "url": "https://teapaw.org/s_m_marandi/status/2125981692393374048",
+      "source_role": "ATTRIBUTED_SOCIAL_STATEMENT_ARCHIVED_COPY",
+      "title": "Marandi's November 26 Kuwait false-flag allegation"
+    },
+    {
+      "source_id": "SRC-202611280041",
+      "outlet": "Reuters via Times of Israel",
+      "published_date": "2026-11-28",
+      "url": "https://www.timesofisrael.com/iran-warns-iraq-not-to-be-tool-of-us-blockade-efforts-amid-oil-smuggling-crackdown/",
+      "source_role": "IRANIAN_NAVY_COMMANDER_STATEMENT_CARRIER",
+      "title": "Iran warns Iraq not to be tool of US blockade efforts"
+    },
+    {
+      "source_id": "SRC-202611280042",
+      "outlet": "Iran International",
+      "published_date": "2026-11-27",
+      "url": "https://www.iranintl.com/en/202611270114",
+      "source_role": "CENTRAL_BANK_GOVERNOR_STATEMENT_CARRIER",
+      "title": "Iran central bank chief vows to shield livelihoods as rial plunges"
+    },
+    {
+      "source_id": "SRC-202611280043",
+      "outlet": "Reuters",
+      "published_date": "2026-11-28",
+      "url": "https://www.reuters.com/world/middle-east/iran-rial-falls-near-3-million-us-dollar-sanctions-blockade-weigh-2026-11-28/",
+      "source_role": "ECONOMIC_REPORT",
+      "title": "Iran rial hits record low near 3 million per dollar"
+    },
+    {
+      "source_id": "SRC-202611280044",
+      "outlet": "Reuters",
+      "published_date": "2026-11-25",
+      "url": "https://www.reuters.com/world/iran-says-ships-hit-mines-hormuz-warns-vessels-coordinate-passage-2026-11-25/",
+      "source_role": "IRGC_STATEMENT_CARRIER",
+      "title": "Iran says ships hit mines in Hormuz"
+    },
+    {
+      "source_id": "SRC-202611280045",
+      "outlet": "CNN via KEYT",
+      "published_date": "2026-11-26",
+      "url": "https://keyt.com/news/national-world/cnn-world/2026/11/26/iranian-attack-on-kuwait-kills-two-italians-italys-foreign-minister-says/",
+      "source_role": "IRANIAN_ARMED_FORCES_DENIAL_CARRIER",
+      "title": "Two Italians killed in alleged Iranian drone attack on Kuwait; Tehran denies involvement"
     }
   ],
   "events": [
@@ -334,7 +406,8 @@
       "strike_countable": false,
       "summary": "Two Italian defense technicians were killed in a drone attack in Kuwait. Italy and Kuwait attributed the attack to Iran; Iran denied involvement.",
       "source_ids": [
-        "SRC-202611280016"
+        "SRC-202611280016",
+        "SRC-202611280045"
       ],
       "game_knowledge_time": "2026-11-28T18:46:00Z",
       "event_type": "STATE_SNAPSHOT"
@@ -487,12 +560,87 @@
       "event_class": "STATE_SNAPSHOT",
       "event_type": "MARITIME_TRACKING_CORRECTION",
       "strike_countable": false,
-      "summary": "TankerTrackers identified the Khat Shekan tanker track as a spoof. Satellite imagery showed no vessel matching the track, and the reported arrival time was impossible. The signal does not document an actual blockade crossing.",
+      "summary": "TankerTrackers and Kpler established that the supposed Khat Shekan tanker crossing was a fabricated AIS track. Kpler found no registered hull identity, a borrowed call sign and an impossible voyage. No physical crossing occurred on that track.",
       "source_ids": [
         "SRC-202611280034",
-        "SRC-202611280035"
+        "SRC-202611280035",
+        "SRC-202611280037",
+        "SRC-202611280038"
       ],
       "game_knowledge_time": "2026-11-28T18:46:00Z"
+    },
+    {
+      "event_id": "EVT-20261124-IRAN-CONVOY-CLAIM-CORRECTION",
+      "event_date": "2026-11-24",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "STATE_SNAPSHOT",
+      "event_type": "MARITIME_TRACKING_CORRECTION",
+      "strike_countable": false,
+      "summary": "Iranian media and Foreign Ministry spokesman walked back reports that a tanker convoy had broken the blockade. Kpler's satellite-backed assessment showed stranded laden tankers and no verified breakout.",
+      "source_ids": [
+        "SRC-202611280037",
+        "SRC-202611280038"
+      ],
+      "game_knowledge_time": "2026-11-29T13:04:00Z"
+    },
+    {
+      "event_id": "EVT-20261126-JMIC-MARITIME-SECURITY-UPDATE-117",
+      "event_date": "2026-11-26",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "STATE_SNAPSHOT",
+      "event_type": "MARITIME_SECURITY",
+      "strike_countable": false,
+      "summary": "JMIC recorded 17 tankers struck in Hormuz since November 1 and 128 U.S.-assisted transits during November 22–25. Iranian mine-strike claims remained unconfirmed; the verified November 25 tanker incident involved an unidentified projectile.",
+      "source_ids": [
+        "SRC-202611280039",
+        "SRC-202611280044"
+      ],
+      "game_knowledge_time": "2026-11-29T13:04:00Z"
+    },
+    {
+      "event_id": "EVT-20261126-MARANDI-KUWAIT-FALSE-FLAG-ALLEGATION",
+      "event_date": "2026-11-26",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "STATE_SNAPSHOT",
+      "event_type": "ATTRIBUTION_CLAIM",
+      "strike_countable": false,
+      "summary": "Mohammad Marandi suggested on social media that Ukraine likely carried out the Kuwait attack as a false flag. He supplied no incident-specific evidence. Kuwait and Italy attributed the attack to Iran.",
+      "source_ids": [
+        "SRC-202611280016",
+        "SRC-202611280040",
+        "SRC-202611280045"
+      ],
+      "game_knowledge_time": "2026-11-29T13:04:00Z"
+    },
+    {
+      "event_id": "EVT-20261127-HEMMATI-ECONOMIC-PRESSURE-STATEMENT",
+      "event_date": "2026-11-27",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "STATE_SNAPSHOT",
+      "event_type": "ECONOMIC_SNAPSHOT",
+      "strike_countable": false,
+      "summary": "Iran's central bank governor acknowledged sanctions, the blockade, increased trading costs and restricted access to financial resources were pressuring exchange rates and consumer prices. The rial approached three million per dollar on November 28.",
+      "source_ids": [
+        "SRC-202611280042",
+        "SRC-202611280043"
+      ],
+      "game_knowledge_time": "2026-11-29T13:04:00Z"
+    },
+    {
+      "event_id": "EVT-20261127-IRANI-BLOCKADE-ECONOMIC-CLAIM",
+      "event_date": "2026-11-27",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "STATE_SNAPSHOT",
+      "event_type": "ATTRIBUTED_OFFICIAL_STATEMENT",
+      "strike_countable": false,
+      "summary": "Iranian Navy commander Shahram Irani said the blockade was being overcome and the effort to cut the lifeblood of Iran's economy had failed. Kpler documented stalled exports and Iran's central bank governor acknowledged severe economic pressure.",
+      "source_ids": [
+        "SRC-202611280037",
+        "SRC-202611280041",
+        "SRC-202611280042",
+        "SRC-202611280043"
+      ],
+      "game_knowledge_time": "2026-11-29T13:04:00Z"
     }
   ],
   "entities": [
@@ -641,6 +789,38 @@
         "status": "SOURCE_SCOPE_QUALIFIED",
         "observed_state": "Oman hosted the second round of U.S.–Iran nuclear negotiations in Geneva. No final agreement was signed."
       }
+    },
+    {
+      "entity_type": "economic",
+      "entity_id": "ECON-20261128-IRAN-RIAL-BLOCKADE-PRESSURE",
+      "mode": "add",
+      "record": {
+        "economic_id": "ECON-20261128-IRAN-RIAL-BLOCKADE-PRESSURE",
+        "date": "2026-11-28",
+        "knowledge_time": "2026-11-29T13:04:00Z",
+        "source_ids": [
+          "SRC-202611280037",
+          "SRC-202611280042",
+          "SRC-202611280043"
+        ],
+        "metric": "Iranian rial and crude-export pressure",
+        "observed_state": "The rial approached three million per U.S. dollar. Kpler found no verified crude breakout, and Iran's central bank governor acknowledged blockade and sanctions pressure."
+      }
+    },
+    {
+      "entity_type": "shipping",
+      "entity_id": "SHIP-20261126-JMIC-HORMUZ-TRANSIT-SNAPSHOT",
+      "mode": "add",
+      "record": {
+        "shipping_id": "SHIP-20261126-JMIC-HORMUZ-TRANSIT-SNAPSHOT",
+        "date": "2026-11-26",
+        "knowledge_time": "2026-11-29T13:04:00Z",
+        "source_ids": [
+          "SRC-202611280039"
+        ],
+        "observed_state": "JMIC documented 128 U.S.-assisted Hormuz transits for November 22–25 and 17 tankers struck since November 1. Mine claims were unconfirmed.",
+        "status": "SOURCE_SCOPE_QUALIFIED"
+      }
     }
   ],
   "narrative_claims": [],
@@ -649,6 +829,6 @@
       "data/evidence-integration/rook-source-review-addendum-20261128-prewar-and-current.noncanonical.json"
     ],
     "scope": "SELECTIVE_SOURCE_QUALIFIED_ACCEPTANCE",
-    "notes": "Historical backfill and separately sourced current incidents/attributed statements; no full-window certification, no new strike/loss totals, no unsupported claim promoted to physical event."
+    "notes": "Historical backfill and separately sourced current incidents/attributed statements; no full-window certification, no new strike/loss totals, no unsupported claim promoted to physical event. Claims Forensics source promotion includes specialist Kpler satellite analysis, Iranian media corrections, JMIC Update 117, attributed Marandi statement, and Iranian economic admissions. No assertion of full sweep completion."
   }
 }
