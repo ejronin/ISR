@@ -4701,3 +4701,15 @@ tbody tr:last-child td { border-bottom: 0; }
   .road-to-war-event .evidence-drawer { grid-column: 1; }
   .road-to-war-phase { padding-inline-start: .85rem; }
 }
+
+
+/* Overview uses one bounded track, including added source-backed historical and recent records. */
+.overview-page[data-guide-archetype="overview"] { grid-template-columns: minmax(0, 1fr); min-width: 0; max-width: 100%; }
+.overview-page[data-guide-archetype="overview"] > * { min-width: 0; max-width: 100%; }
+.overview-page[data-guide-archetype="overview"] :is(.orientation-grid, .record-list, .compact-record-list) { min-width: 0; max-width: 100%; }
+.overview-page[data-guide-archetype="overview"] :is(.orientation-card, .record-card, .chronology-card, .evidence-drawer, .evidence-drawer-body, .source-link-list, .inline-route-link) { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.overview-page[data-guide-archetype="overview"] .evidence-drawer summary { white-space: normal; }
+@media (max-width: 37.49rem) {
+  .overview-page[data-guide-archetype="overview"] :is(.orientation-grid, .record-list, .compact-record-list, .current-state-grid) { grid-template-columns: minmax(0,1fr); }
+  .overview-page[data-guide-archetype="overview"] .evidence-drawer :is(dl, dd, li, a, p, small, span) { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+}
