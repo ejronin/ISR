@@ -1,10 +1,10 @@
 {
   "artifact_role": "CLAIMS_FORENSICS_LIE_LEDGER_SEMANTIC_OVERLAY",
   "schema_version": "1.0",
-  "overlay_version": "ATLAS-CLAIMS-FORENSICS-20261114-11",
+  "overlay_version": "ATLAS-CLAIMS-FORENSICS-20261129-12",
   "authority": "INFORMATION_CLAIMS_AND_FORENSIC_ADJUDICATION",
   "contract_path": "docs/LIE_LEDGER_LOGIC_AUTHORITY_CONTRACT.md",
-  "effective_date": "2026-11-14",
+  "effective_date": "2026-11-29",
   "purpose": "Apply the completed full-ledger Claims Forensics adjudication after source qualification, including Sep. 20 source-promotion consumption for three previously held control cases, without reopening unrelated adjudications.",
   "rules": {
     "top_level_unit": "NARRATIVE_CHAIN",
@@ -324,7 +324,8 @@
         "Operational evidence contradicts the carrier-loss/non-operational claims while preserving the distinction between a claimed attempted strike and claimed effect.",
         "A later Mar. 13 claim that the carrier was rendered non-operational and forced to retreat is a distinct effect/outcome proposition.",
         "AFP identified circulated Lincoln-damage imagery as AI-generated or old/unrelated footage.",
-        "The false media is not automatically attributed to Iranian officials because provenance to an official origin is not established."
+        "The false media is not automatically attributed to Iranian officials because provenance to an official origin is not established.",
+        "On November 27, Iranian Navy commander Shahram Irani repeated the Day 1 hit claim. CENTCOM explicitly denied it on November 28 and stated the carrier returned safely to the United States."
       ],
       "branches": [
         "STRIKE_HIT_SINKING",
@@ -589,6 +590,144 @@
         "The source record does not establish how much of the October coastal counteroffensive can be causally attributed to particular U.S. intelligence products or European support deliveries.",
         "No claimant-specific evidence presently establishes that the September media speaker knew the broad traffic-control claim was false when made."
       ]
+    },
+    "CH-IRAN-BLOCKADE-BREAKOUT-20261122": {
+      "classification": "ACCUSATION_CHAIN",
+      "public_title": "Iranian tanker blockade breakout claims",
+      "public_finding": {
+        "key": "false",
+        "label": "False"
+      },
+      "lie_ledger_accusation": true,
+      "public_include_in_accusation_count": true,
+      "event_title": "Iranian tanker blockade breakout claims",
+      "event_baseline": "Khat Shekan was a fabricated AIS track. The reported fourteen-tanker breakout did not occur. Iranian media and officials walked back the convoy story.",
+      "terminal_event_state": "Khat Shekan was a fabricated AIS track. The reported fourteen-tanker breakout did not occur. Iranian media and officials walked back the convoy story.",
+      "plain_english_summary": "Khat Shekan was a fabricated AIS track. The reported fourteen-tanker breakout did not occur. Iranian media and officials walked back the convoy story.",
+      "how_we_know": [
+        "TankerTrackers identified the spoof; Kpler independently found a borrowed call sign, missing hull identity and impossible voyage.",
+        "Iranian state-media corrections and satellite imagery contradicted the completed convoy passage."
+      ],
+      "branches": [
+        "SOURCE_STATEMENT",
+        "OBSERVED_EVIDENCE"
+      ],
+      "open_evidence_gaps": []
+    },
+    "CH-IRANI-TANKER-RECAPTURE-20261127": {
+      "classification": "ACCUSATION_CHAIN",
+      "public_title": "Iran claims it recovered two U.S.-seized tankers",
+      "public_finding": {
+        "key": "unresolved",
+        "label": "Unsupported"
+      },
+      "lie_ledger_accusation": true,
+      "public_include_in_accusation_count": true,
+      "event_title": "Iran claims it recovered two U.S.-seized tankers",
+      "event_baseline": "Irani's account is unsupported and CENTCOM explicitly denied it. He identified neither tanker.",
+      "terminal_event_state": "Irani's account is unsupported and CENTCOM explicitly denied it. He identified neither tanker.",
+      "plain_english_summary": "Irani's account is unsupported and CENTCOM explicitly denied it. He identified neither tanker.",
+      "how_we_know": [
+        "Fars carried the Iranian statement on November 27.",
+        "CENTCOM rebutted it on November 28; no independent vessel record verifies the recapture."
+      ],
+      "branches": [
+        "SOURCE_STATEMENT",
+        "OBSERVED_EVIDENCE"
+      ],
+      "open_evidence_gaps": []
+    },
+    "CH-IRANI-US-HORMUZ-TOLL-20261127": {
+      "classification": "ACCUSATION_CHAIN",
+      "public_title": "U.S. charges $2.5 million to cross Hormuz",
+      "public_finding": {
+        "key": "false",
+        "label": "False"
+      },
+      "lie_ledger_accusation": true,
+      "public_include_in_accusation_count": true,
+      "event_title": "U.S. charges $2.5 million to cross Hormuz",
+      "event_baseline": "CENTCOM states that it imposes no transit toll. Irani's $2.5 million claim is false.",
+      "terminal_event_state": "CENTCOM states that it imposes no transit toll. Irani's $2.5 million claim is false.",
+      "plain_english_summary": "CENTCOM states that it imposes no transit toll. Irani's $2.5 million claim is false.",
+      "how_we_know": [
+        "CENTCOM directly rejected the claimed fee.",
+        "No tariff, invoice or shipowner payment supports the claim."
+      ],
+      "branches": [
+        "SOURCE_STATEMENT",
+        "OBSERVED_EVIDENCE"
+      ],
+      "open_evidence_gaps": []
+    },
+    "CH-KUWAIT-DRONE-ATTRIBUTION-20261126": {
+      "classification": "ACCUSATION_CHAIN",
+      "public_title": "Kuwait drone attack false-flag allegations",
+      "public_finding": {
+        "key": "unresolved",
+        "label": "Unsupported"
+      },
+      "lie_ledger_accusation": true,
+      "public_include_in_accusation_count": true,
+      "event_title": "Kuwait drone attack false-flag allegations",
+      "event_baseline": "Kuwait and Italy attributed the attack to Iran. Iran denied responsibility. Marandi's Ukrainian attribution and the Iranian false-flag allegation are unsupported.",
+      "terminal_event_state": "Kuwait and Italy attributed the attack to Iran. Iran denied responsibility. Marandi's Ukrainian attribution and the Iranian false-flag allegation are unsupported.",
+      "plain_english_summary": "Kuwait and Italy attributed the attack to Iran. Iran denied responsibility. Marandi's Ukrainian attribution and the Iranian false-flag allegation are unsupported.",
+      "how_we_know": [
+        "Reuters reported the affected governments' attribution.",
+        "Marandi's archived statement supplied no incident-specific evidence; the Iranian military denial provided no corroborated alternate attribution."
+      ],
+      "branches": [
+        "SOURCE_STATEMENT",
+        "OBSERVED_EVIDENCE"
+      ],
+      "open_evidence_gaps": []
+    },
+    "CH-IRANI-BLOCKADE-ECONOMY-20261127": {
+      "classification": "ACCUSATION_CHAIN",
+      "public_title": "Iran claims the blockade's economic pressure failed",
+      "public_finding": {
+        "key": "misleading",
+        "label": "Misleading"
+      },
+      "lie_ledger_accusation": true,
+      "public_include_in_accusation_count": true,
+      "event_title": "Iran claims the blockade's economic pressure failed",
+      "event_baseline": "The blockade severely restricted Iranian crude exports and financial access. Kpler's observed export data and the Iranian central bank governor's own statement contradict the claimed failure of economic pressure.",
+      "terminal_event_state": "The blockade severely restricted Iranian crude exports and financial access. Kpler's observed export data and the Iranian central bank governor's own statement contradict the claimed failure of economic pressure.",
+      "plain_english_summary": "The blockade severely restricted Iranian crude exports and financial access. Kpler's observed export data and the Iranian central bank governor's own statement contradict the claimed failure of economic pressure.",
+      "how_we_know": [
+        "Kpler recorded no crude or condensate export loading since August 24.",
+        "Hemmati acknowledged blockade-related costs and financial constraints; Reuters documented record currency weakness."
+      ],
+      "branches": [
+        "SOURCE_STATEMENT",
+        "OBSERVED_EVIDENCE"
+      ],
+      "open_evidence_gaps": []
+    },
+    "CH-IRGC-HORMUZ-MINE-CLAIMS-20261125": {
+      "classification": "ACCUSATION_CHAIN",
+      "public_title": "Iranian claims of Hormuz tanker mine strikes",
+      "public_finding": {
+        "key": "unresolved",
+        "label": "Unsupported"
+      },
+      "lie_ledger_accusation": true,
+      "public_include_in_accusation_count": true,
+      "event_title": "Iranian claims of Hormuz tanker mine strikes",
+      "event_baseline": "JMIC confirmed attacks on tankers but had no confirmation of the Iranian mine-strike claims as of November 26.",
+      "terminal_event_state": "JMIC confirmed attacks on tankers but had no confirmation of the Iranian mine-strike claims as of November 26.",
+      "plain_english_summary": "JMIC confirmed attacks on tankers but had no confirmation of the Iranian mine-strike claims as of November 26.",
+      "how_we_know": [
+        "Reuters carried the Iranian mine assertion.",
+        "The JMIC incident record identified an unknown projectile rather than a verified mine."
+      ],
+      "branches": [
+        "SOURCE_STATEMENT",
+        "OBSERVED_EVIDENCE"
+      ],
+      "open_evidence_gaps": []
     }
   },
   "narrative_family_overrides": {
@@ -5248,6 +5387,706 @@
       "publication_status": "PUBLIC_READY",
       "publication_blockers": [],
       "rationale": "One linked maritime traffic-control proposition spanning Red Sea and Bab el-Mandeb. Counts once; September ground control not negated; FALSE independent of knowledge finding; no invented Facebook or partisan origin."
+    },
+    {
+      "claim_id": "CLM-KHAT-SHEKAN-BLOCKADE-CROSSING-20261122",
+      "claim_instance_id": "CI-CLM-KHAT-SHEKAN-BLOCKADE-CROSSING-20261122-P01",
+      "original_claim_id": "CLM-KHAT-SHEKAN-BLOCKADE-CROSSING-20261122",
+      "proposition_id": "PROP-KHAT-SHEKAN-BLOCKADE-CROSSING-20261122",
+      "chain_id": "CH-IRAN-BLOCKADE-BREAKOUT-20261122",
+      "actor": "Unidentified social-media carriers",
+      "claimant_type": "SOCIAL_MEDIA_UNATTRIBUTED",
+      "actor_role": "ORIGINATOR",
+      "claim": "An Iranian tanker called Khat Shekan crossed the U.S. blockade.",
+      "source_proposition": "An Iranian tanker called Khat Shekan crossed the U.S. blockade.",
+      "proposition": "A real vessel named Khat Shekan completed the reported blockade crossing.",
+      "proposition_axis": "FACTUAL_ASSERTION",
+      "proposition_fidelity": "SOURCE_EQUIVALENT",
+      "truth_adjudication": "FALSE",
+      "truth_qualifier": "SOURCE_BOUNDED_FACTUAL_ADJUDICATION",
+      "knowledge_judgment": "NOT_ASSESSABLE",
+      "combined_assessment": "FALSE; KNOWLEDGE NOT ESTABLISHED",
+      "denominator_class": "UNIQUE_ATOMIC_PROPOSITION",
+      "counts_as_unique_proposition": true,
+      "observed_facts": [
+        "TankerTrackers found no vessel corresponding to the track.",
+        "Kpler independently identified a borrowed call sign, no valid hull identity and an impossible voyage.",
+        "Iranian media later walked back the supposed convoy operation."
+      ],
+      "analytic_inference": "The reported crossing was fabricated tracking data. No physical tanker made that reported voyage. The operator of the spoof and the first claimant remain unidentified.",
+      "knowledge_indicators": [],
+      "credible_alternatives": [],
+      "comparative_assessment": "The reported crossing was fabricated tracking data. No physical tanker made that reported voyage. The operator of the spoof and the first claimant remain unidentified.",
+      "narrative_function": "Maritime or regional operational claim",
+      "confidence": "HIGH",
+      "falsifier": [
+        "Authenticated hull identity and independently verified physical voyage matching the reported crossing."
+      ],
+      "evidence_support": {
+        "what_was_said": [
+          "SRC-202611280038",
+          "SRC-202611280034"
+        ],
+        "factual_baseline": [
+          "SRC-202611280035",
+          "SRC-202611280037"
+        ],
+        "contemporaneous_state": [
+          "SRC-202611280035",
+          "SRC-202611280037"
+        ],
+        "knowledge_access": [],
+        "knowledge_indicators": [],
+        "contrary_evidence": [
+          "SRC-202611280035",
+          "SRC-202611280037"
+        ],
+        "corrections": [],
+        "repetitions": [],
+        "credible_alternative": [],
+        "comparative_inference": [
+          "SRC-202611280035",
+          "SRC-202611280037"
+        ],
+        "falsifier": []
+      },
+      "source_ids": [
+        "SRC-202611280038",
+        "SRC-202611280034",
+        "SRC-202611280035",
+        "SRC-202611280037"
+      ],
+      "statement_date": "2026-11-22",
+      "event_time": "2026-11-22",
+      "knowledge_time": "2026-11-29T13:04:00Z",
+      "assessment_time": "2026-11-29",
+      "statement_precision": "DATE_ONLY",
+      "relation_type": "ORIGINATION",
+      "adjudication_status": "EVIDENCE_ADJUDICATED",
+      "publication_status": "PUBLIC_READY",
+      "publication_blockers": [],
+      "rationale": "The reported crossing was fabricated tracking data. No physical tanker made that reported voyage. The operator of the spoof and the first claimant remain unidentified."
+    },
+    {
+      "claim_id": "CLM-FOURTEEN-TANKER-BREAKOUT-20261122",
+      "claim_instance_id": "CI-CLM-FOURTEEN-TANKER-BREAKOUT-20261122-P01",
+      "original_claim_id": "CLM-FOURTEEN-TANKER-BREAKOUT-20261122",
+      "proposition_id": "PROP-FOURTEEN-TANKER-BREAKOUT-20261122",
+      "chain_id": "CH-IRAN-BLOCKADE-BREAKOUT-20261122",
+      "actor": "Unidentified online claimants",
+      "claimant_type": "SOCIAL_MEDIA_UNATTRIBUTED",
+      "actor_role": "ORIGINATOR",
+      "claim": "Fourteen Iranian tankers crossed the blockade.",
+      "source_proposition": "Fourteen Iranian tankers crossed the blockade.",
+      "proposition": "Fourteen Iranian crude tankers completed the reported November 22 blockade breakout.",
+      "proposition_axis": "FACTUAL_ASSERTION",
+      "proposition_fidelity": "SOURCE_EQUIVALENT",
+      "truth_adjudication": "FALSE",
+      "truth_qualifier": "SOURCE_BOUNDED_FACTUAL_ADJUDICATION",
+      "knowledge_judgment": "NOT_ASSESSABLE",
+      "combined_assessment": "FALSE; KNOWLEDGE NOT ESTABLISHED",
+      "denominator_class": "UNIQUE_ATOMIC_PROPOSITION",
+      "counts_as_unique_proposition": true,
+      "observed_facts": [
+        "Iran International documented the circulation of the fourteen-tanker claim.",
+        "Tasnim and Iranian officials rejected the reported weekend operation.",
+        "Kpler satellite analysis showed stranded laden tankers and no verified breakout."
+      ],
+      "analytic_inference": "The reported convoy crossing did not occur. The claim of preparations was transformed into a claim of completed passage; the first person to make that assertion is not identified.",
+      "knowledge_indicators": [],
+      "credible_alternatives": [],
+      "comparative_assessment": "The reported convoy crossing did not occur. The claim of preparations was transformed into a claim of completed passage; the first person to make that assertion is not identified.",
+      "narrative_function": "Maritime or regional operational claim",
+      "confidence": "HIGH",
+      "falsifier": [
+        "Independent vessel-by-vessel verified passage showing fourteen Iranian crude tankers completed the asserted crossing."
+      ],
+      "evidence_support": {
+        "what_was_said": [
+          "SRC-202611280038"
+        ],
+        "factual_baseline": [
+          "SRC-202611280037",
+          "SRC-202611280038"
+        ],
+        "contemporaneous_state": [
+          "SRC-202611280037",
+          "SRC-202611280038"
+        ],
+        "knowledge_access": [],
+        "knowledge_indicators": [],
+        "contrary_evidence": [
+          "SRC-202611280037",
+          "SRC-202611280038"
+        ],
+        "corrections": [],
+        "repetitions": [],
+        "credible_alternative": [],
+        "comparative_inference": [
+          "SRC-202611280037",
+          "SRC-202611280038"
+        ],
+        "falsifier": []
+      },
+      "source_ids": [
+        "SRC-202611280038",
+        "SRC-202611280037"
+      ],
+      "statement_date": "2026-11-22",
+      "event_time": "2026-11-22",
+      "knowledge_time": "2026-11-29T13:04:00Z",
+      "assessment_time": "2026-11-29",
+      "statement_precision": "DATE_ONLY",
+      "relation_type": "ORIGINATION",
+      "adjudication_status": "EVIDENCE_ADJUDICATED",
+      "publication_status": "PUBLIC_READY",
+      "publication_blockers": [],
+      "rationale": "The reported convoy crossing did not occur. The claim of preparations was transformed into a claim of completed passage; the first person to make that assertion is not identified."
+    },
+    {
+      "claim_id": "CLM-IRANI-TANKER-RECAPTURE-20261127",
+      "claim_instance_id": "CI-CLM-IRANI-TANKER-RECAPTURE-20261127-P01",
+      "original_claim_id": "CLM-IRANI-TANKER-RECAPTURE-20261127",
+      "proposition_id": "PROP-IRANI-TANKER-RECAPTURE-20261127",
+      "chain_id": "CH-IRANI-TANKER-RECAPTURE-20261127",
+      "actor": "Shahram Irani",
+      "claimant_type": "OFFICIAL_MILITARY_CLAIM",
+      "actor_role": "ORIGINATOR",
+      "claim": "Iranian forces boarded and recovered two seized oil tankers while U.S. crews slept.",
+      "source_proposition": "Iranian forces boarded and recovered two seized oil tankers while U.S. crews slept.",
+      "proposition": "Iranian naval forces recaptured two U.S.-seized Iranian oil tankers during the claimed operation.",
+      "proposition_axis": "FACTUAL_ASSERTION",
+      "proposition_fidelity": "SOURCE_EQUIVALENT",
+      "truth_adjudication": "UNRESOLVED",
+      "truth_qualifier": "MATERIAL_FACT_NOT_INDEPENDENTLY_ESTABLISHED",
+      "knowledge_judgment": "NOT_ASSESSABLE",
+      "combined_assessment": "UNRESOLVED; KNOWLEDGE NOT ESTABLISHED",
+      "denominator_class": "UNIQUE_ATOMIC_PROPOSITION",
+      "counts_as_unique_proposition": true,
+      "observed_facts": [
+        "Fars attributed the claim to Irani.",
+        "CENTCOM rejected the described incident as fabricated.",
+        "Irani provided no vessel identity or verifiable incident record."
+      ],
+      "analytic_inference": "The claimed recapture is unsubstantiated and explicitly denied by the command alleged to have lost the vessels. No independent vessel-level evidence establishes the operation.",
+      "knowledge_indicators": [],
+      "credible_alternatives": [],
+      "comparative_assessment": "The claimed recapture is unsubstantiated and explicitly denied by the command alleged to have lost the vessels. No independent vessel-level evidence establishes the operation.",
+      "narrative_function": "Maritime or regional operational claim",
+      "confidence": "MODERATE",
+      "falsifier": [
+        "Identifiable vessel records and corroborating contemporaneous evidence proving recapture or conclusively establishing the vessels remained in custody."
+      ],
+      "evidence_support": {
+        "what_was_said": [
+          "SRC-202611280036"
+        ],
+        "factual_baseline": [
+          "SRC-202611280018",
+          "SRC-202611280033"
+        ],
+        "contemporaneous_state": [
+          "SRC-202611280018",
+          "SRC-202611280033"
+        ],
+        "knowledge_access": [],
+        "knowledge_indicators": [],
+        "contrary_evidence": [
+          "SRC-202611280018",
+          "SRC-202611280033"
+        ],
+        "corrections": [],
+        "repetitions": [],
+        "credible_alternative": [],
+        "comparative_inference": [
+          "SRC-202611280018",
+          "SRC-202611280033"
+        ],
+        "falsifier": []
+      },
+      "source_ids": [
+        "SRC-202611280036",
+        "SRC-202611280018",
+        "SRC-202611280033"
+      ],
+      "statement_date": "2026-11-27",
+      "event_time": "2026-11-27",
+      "knowledge_time": "2026-11-29T13:04:00Z",
+      "assessment_time": "2026-11-29",
+      "statement_precision": "DATE_ONLY",
+      "relation_type": "ORIGINATION",
+      "adjudication_status": "EVIDENCE_ADJUDICATED",
+      "publication_status": "PUBLIC_READY",
+      "publication_blockers": [],
+      "rationale": "The claimed recapture is unsubstantiated and explicitly denied by the command alleged to have lost the vessels. No independent vessel-level evidence establishes the operation."
+    },
+    {
+      "claim_id": "CLM-IRANI-US-HORMUZ-TOLL-20261127",
+      "claim_instance_id": "CI-CLM-IRANI-US-HORMUZ-TOLL-20261127-P01",
+      "original_claim_id": "CLM-IRANI-US-HORMUZ-TOLL-20261127",
+      "proposition_id": "PROP-IRANI-US-HORMUZ-TOLL-20261127",
+      "chain_id": "CH-IRANI-US-HORMUZ-TOLL-20261127",
+      "actor": "Shahram Irani",
+      "claimant_type": "OFFICIAL_MILITARY_CLAIM",
+      "actor_role": "ORIGINATOR",
+      "claim": "U.S. forces charge $2.5 million per ship to transit Hormuz.",
+      "source_proposition": "U.S. forces charge $2.5 million per ship to transit Hormuz.",
+      "proposition": "CENTCOM imposes a $2.5 million toll per passage through Hormuz.",
+      "proposition_axis": "FACTUAL_ASSERTION",
+      "proposition_fidelity": "SOURCE_EQUIVALENT",
+      "truth_adjudication": "FALSE",
+      "truth_qualifier": "SOURCE_BOUNDED_FACTUAL_ADJUDICATION",
+      "knowledge_judgment": "NOT_ASSESSABLE",
+      "combined_assessment": "FALSE; KNOWLEDGE NOT ESTABLISHED",
+      "denominator_class": "UNIQUE_ATOMIC_PROPOSITION",
+      "counts_as_unique_proposition": true,
+      "observed_facts": [
+        "CENTCOM expressly denied imposing a transit toll.",
+        "JMIC reported 128 U.S.-assisted passages during November 22–25.",
+        "No official fee schedule, invoice or documented payment supports the alleged charge."
+      ],
+      "analytic_inference": "The asserted U.S. toll is false on the responsible command's direct statement of its own policy. The figure is unsupported by any payment or tariff evidence in the record.",
+      "knowledge_indicators": [],
+      "credible_alternatives": [],
+      "comparative_assessment": "The asserted U.S. toll is false on the responsible command's direct statement of its own policy. The figure is unsupported by any payment or tariff evidence in the record.",
+      "narrative_function": "Maritime or regional operational claim",
+      "confidence": "HIGH",
+      "falsifier": [
+        "Authenticated U.S. tariff or documented shipowner payment of the asserted toll."
+      ],
+      "evidence_support": {
+        "what_was_said": [
+          "SRC-202611280018",
+          "SRC-202611280033"
+        ],
+        "factual_baseline": [
+          "SRC-202611280018",
+          "SRC-202611280039"
+        ],
+        "contemporaneous_state": [
+          "SRC-202611280018",
+          "SRC-202611280039"
+        ],
+        "knowledge_access": [],
+        "knowledge_indicators": [],
+        "contrary_evidence": [
+          "SRC-202611280018",
+          "SRC-202611280039"
+        ],
+        "corrections": [],
+        "repetitions": [],
+        "credible_alternative": [],
+        "comparative_inference": [
+          "SRC-202611280018",
+          "SRC-202611280039"
+        ],
+        "falsifier": []
+      },
+      "source_ids": [
+        "SRC-202611280018",
+        "SRC-202611280033",
+        "SRC-202611280039"
+      ],
+      "statement_date": "2026-11-27",
+      "event_time": "2026-11-27",
+      "knowledge_time": "2026-11-29T13:04:00Z",
+      "assessment_time": "2026-11-29",
+      "statement_precision": "DATE_ONLY",
+      "relation_type": "ORIGINATION",
+      "adjudication_status": "EVIDENCE_ADJUDICATED",
+      "publication_status": "PUBLIC_READY",
+      "publication_blockers": [],
+      "rationale": "The asserted U.S. toll is false on the responsible command's direct statement of its own policy. The figure is unsupported by any payment or tariff evidence in the record."
+    },
+    {
+      "claim_id": "CLM-MARANDI-KUWAIT-UKRAINE-20261126",
+      "claim_instance_id": "CI-CLM-MARANDI-KUWAIT-UKRAINE-20261126-P01",
+      "original_claim_id": "CLM-MARANDI-KUWAIT-UKRAINE-20261126",
+      "proposition_id": "PROP-MARANDI-KUWAIT-UKRAINE-20261126",
+      "chain_id": "CH-KUWAIT-DRONE-ATTRIBUTION-20261126",
+      "actor": "Seyed Mohammad Marandi",
+      "claimant_type": "NAMED_PUBLIC_COMMENTATOR",
+      "actor_role": "ORIGINATOR",
+      "claim": "Marandi suggested Ukraine likely carried out the Kuwait attack as a false flag.",
+      "source_proposition": "Marandi suggested Ukraine likely carried out the Kuwait attack as a false flag.",
+      "proposition": "Ukraine was the likely perpetrator of the November 26 Kuwait drone attack.",
+      "proposition_axis": "FACTUAL_ASSERTION",
+      "proposition_fidelity": "SOURCE_EQUIVALENT",
+      "truth_adjudication": "UNRESOLVED",
+      "truth_qualifier": "MATERIAL_FACT_NOT_INDEPENDENTLY_ESTABLISHED",
+      "knowledge_judgment": "NOT_ASSESSABLE",
+      "combined_assessment": "UNRESOLVED; KNOWLEDGE NOT ESTABLISHED",
+      "denominator_class": "UNIQUE_ATOMIC_PROPOSITION",
+      "counts_as_unique_proposition": true,
+      "observed_facts": [
+        "Marandi's archived post asserted a likely Ukrainian false flag based on alleged regional presence, without incident-specific proof.",
+        "Kuwait and Italy attributed the attack to Iran.",
+        "Iran denied responsibility."
+      ],
+      "analytic_inference": "The Ukrainian attribution is unsupported. Presence or capability does not identify the operator. The contemporaneous official attributions point to Iran; no source establishes Ukrainian responsibility.",
+      "knowledge_indicators": [],
+      "credible_alternatives": [],
+      "comparative_assessment": "The Ukrainian attribution is unsupported. Presence or capability does not identify the operator. The contemporaneous official attributions point to Iran; no source establishes Ukrainian responsibility.",
+      "narrative_function": "Maritime or regional operational claim",
+      "confidence": "MODERATE",
+      "falsifier": [
+        "Authenticated telemetry, wreckage provenance or operational records independently identifying Ukrainian involvement or conclusively establishing another operator."
+      ],
+      "evidence_support": {
+        "what_was_said": [
+          "SRC-202611280040"
+        ],
+        "factual_baseline": [
+          "SRC-202611280016",
+          "SRC-202611280045"
+        ],
+        "contemporaneous_state": [
+          "SRC-202611280016",
+          "SRC-202611280045"
+        ],
+        "knowledge_access": [],
+        "knowledge_indicators": [],
+        "contrary_evidence": [
+          "SRC-202611280016",
+          "SRC-202611280045"
+        ],
+        "corrections": [],
+        "repetitions": [],
+        "credible_alternative": [],
+        "comparative_inference": [
+          "SRC-202611280016",
+          "SRC-202611280045"
+        ],
+        "falsifier": []
+      },
+      "source_ids": [
+        "SRC-202611280040",
+        "SRC-202611280016",
+        "SRC-202611280045"
+      ],
+      "statement_date": "2026-11-26",
+      "event_time": "2026-11-26",
+      "knowledge_time": "2026-11-29T13:04:00Z",
+      "assessment_time": "2026-11-29",
+      "statement_precision": "DATE_ONLY",
+      "relation_type": "ORIGINATION",
+      "adjudication_status": "EVIDENCE_ADJUDICATED",
+      "publication_status": "PUBLIC_READY",
+      "publication_blockers": [],
+      "rationale": "The Ukrainian attribution is unsupported. Presence or capability does not identify the operator. The contemporaneous official attributions point to Iran; no source establishes Ukrainian responsibility."
+    },
+    {
+      "claim_id": "CLM-SHEKARCHI-KUWAIT-FALSE-FLAG-20261126",
+      "claim_instance_id": "CI-CLM-SHEKARCHI-KUWAIT-FALSE-FLAG-20261126-P01",
+      "original_claim_id": "CLM-SHEKARCHI-KUWAIT-FALSE-FLAG-20261126",
+      "proposition_id": "PROP-SHEKARCHI-KUWAIT-FALSE-FLAG-20261126",
+      "chain_id": "CH-KUWAIT-DRONE-ATTRIBUTION-20261126",
+      "actor": "Abolfazl Shekarchi",
+      "claimant_type": "OFFICIAL_MILITARY_SPOKESPERSON",
+      "actor_role": "ORIGINATOR",
+      "claim": "Iranian armed forces denied conducting the Kuwait attack and described it as a false flag.",
+      "source_proposition": "Iranian armed forces denied conducting the Kuwait attack and described it as a false flag.",
+      "proposition": "The November 26 attack was a false-flag operation rather than an Iranian attack.",
+      "proposition_axis": "FACTUAL_ASSERTION",
+      "proposition_fidelity": "SOURCE_EQUIVALENT",
+      "truth_adjudication": "UNRESOLVED",
+      "truth_qualifier": "MATERIAL_FACT_NOT_INDEPENDENTLY_ESTABLISHED",
+      "knowledge_judgment": "NOT_ASSESSABLE",
+      "combined_assessment": "UNRESOLVED; KNOWLEDGE NOT ESTABLISHED",
+      "denominator_class": "UNIQUE_ATOMIC_PROPOSITION",
+      "counts_as_unique_proposition": true,
+      "observed_facts": [
+        "Iran's armed forces spokesperson denied involvement and alleged a false flag.",
+        "Kuwait and Italy attributed the attack to Iran.",
+        "The Iranian statement supplied no corroborating evidence identifying an alternative perpetrator."
+      ],
+      "analytic_inference": "The false-flag attribution is unsupported and conflicts with the two affected governments' assessment. Independent incident-level evidence does not establish the alternative operator.",
+      "knowledge_indicators": [],
+      "credible_alternatives": [],
+      "comparative_assessment": "The false-flag attribution is unsupported and conflicts with the two affected governments' assessment. Independent incident-level evidence does not establish the alternative operator.",
+      "narrative_function": "Maritime or regional operational claim",
+      "confidence": "MODERATE",
+      "falsifier": [
+        "Independently corroborated attack attribution or evidence demonstrating the asserted deception operation."
+      ],
+      "evidence_support": {
+        "what_was_said": [
+          "SRC-202611280045"
+        ],
+        "factual_baseline": [
+          "SRC-202611280016"
+        ],
+        "contemporaneous_state": [
+          "SRC-202611280016"
+        ],
+        "knowledge_access": [],
+        "knowledge_indicators": [],
+        "contrary_evidence": [
+          "SRC-202611280016"
+        ],
+        "corrections": [],
+        "repetitions": [],
+        "credible_alternative": [],
+        "comparative_inference": [
+          "SRC-202611280016"
+        ],
+        "falsifier": []
+      },
+      "source_ids": [
+        "SRC-202611280045",
+        "SRC-202611280016"
+      ],
+      "statement_date": "2026-11-26",
+      "event_time": "2026-11-26",
+      "knowledge_time": "2026-11-29T13:04:00Z",
+      "assessment_time": "2026-11-29",
+      "statement_precision": "DATE_ONLY",
+      "relation_type": "ORIGINATION",
+      "adjudication_status": "EVIDENCE_ADJUDICATED",
+      "publication_status": "PUBLIC_READY",
+      "publication_blockers": [],
+      "rationale": "The false-flag attribution is unsupported and conflicts with the two affected governments' assessment. Independent incident-level evidence does not establish the alternative operator."
+    },
+    {
+      "claim_id": "CLM-IRANI-BLOCKADE-ECONOMIC-FAILURE-20261127",
+      "claim_instance_id": "CI-CLM-IRANI-BLOCKADE-ECONOMIC-FAILURE-20261127-P01",
+      "original_claim_id": "CLM-IRANI-BLOCKADE-ECONOMIC-FAILURE-20261127",
+      "proposition_id": "PROP-IRANI-BLOCKADE-ECONOMIC-FAILURE-20261127",
+      "chain_id": "CH-IRANI-BLOCKADE-ECONOMY-20261127",
+      "actor": "Shahram Irani",
+      "claimant_type": "OFFICIAL_MILITARY_CLAIM",
+      "actor_role": "ORIGINATOR",
+      "claim": "Irani said efforts to cut the lifeblood of Iran's economy had failed and blockade-breaking was underway.",
+      "source_proposition": "Irani said efforts to cut the lifeblood of Iran's economy had failed and blockade-breaking was underway.",
+      "proposition": "The U.S. blockade failed to substantially restrict Iran's oil-export revenue and economic activity.",
+      "proposition_axis": "FACTUAL_ASSERTION",
+      "proposition_fidelity": "SOURCE_EQUIVALENT",
+      "truth_adjudication": "MISLEADING",
+      "truth_qualifier": "SOURCE_BOUNDED_FACTUAL_ADJUDICATION",
+      "knowledge_judgment": "NOT_ASSESSABLE",
+      "combined_assessment": "MISLEADING; KNOWLEDGE NOT ESTABLISHED",
+      "denominator_class": "UNIQUE_ATOMIC_PROPOSITION",
+      "counts_as_unique_proposition": true,
+      "observed_facts": [
+        "Kpler recorded no Iranian crude or condensate export loading since August 24 and substantial stranded crude aboard tankers.",
+        "Iran's central bank governor acknowledged blockade-related trade costs, restricted financial access and consumer-price pressure.",
+        "Reuters reported the rial approaching three million per dollar."
+      ],
+      "analytic_inference": "The blockade materially restricted Iranian oil revenue and imposed economic costs. Activity at ports and survival of the economy do not support Irani's portrayal of failed economic pressure.",
+      "knowledge_indicators": [],
+      "credible_alternatives": [],
+      "comparative_assessment": "The blockade materially restricted Iranian oil revenue and imposed economic costs. Activity at ports and survival of the economy do not support Irani's portrayal of failed economic pressure.",
+      "narrative_function": "Maritime or regional operational claim",
+      "confidence": "HIGH",
+      "falsifier": [
+        "Independently verified restoration of Iranian crude-export loading and revenue showing the claimed economic effect failed."
+      ],
+      "evidence_support": {
+        "what_was_said": [
+          "SRC-202611280041"
+        ],
+        "factual_baseline": [
+          "SRC-202611280037",
+          "SRC-202611280042",
+          "SRC-202611280043"
+        ],
+        "contemporaneous_state": [
+          "SRC-202611280037",
+          "SRC-202611280042",
+          "SRC-202611280043"
+        ],
+        "knowledge_access": [],
+        "knowledge_indicators": [],
+        "contrary_evidence": [
+          "SRC-202611280037",
+          "SRC-202611280042",
+          "SRC-202611280043"
+        ],
+        "corrections": [],
+        "repetitions": [],
+        "credible_alternative": [],
+        "comparative_inference": [
+          "SRC-202611280037",
+          "SRC-202611280042",
+          "SRC-202611280043"
+        ],
+        "falsifier": []
+      },
+      "source_ids": [
+        "SRC-202611280041",
+        "SRC-202611280037",
+        "SRC-202611280042",
+        "SRC-202611280043"
+      ],
+      "statement_date": "2026-11-27",
+      "event_time": "2026-11-27",
+      "knowledge_time": "2026-11-29T13:04:00Z",
+      "assessment_time": "2026-11-29",
+      "statement_precision": "DATE_ONLY",
+      "relation_type": "ORIGINATION",
+      "adjudication_status": "EVIDENCE_ADJUDICATED",
+      "publication_status": "PUBLIC_READY",
+      "publication_blockers": [],
+      "rationale": "The blockade materially restricted Iranian oil revenue and imposed economic costs. Activity at ports and survival of the economy do not support Irani's portrayal of failed economic pressure."
+    },
+    {
+      "claim_id": "CLM-IRGC-MINE-STRIKES-20261125",
+      "claim_instance_id": "CI-CLM-IRGC-MINE-STRIKES-20261125-P01",
+      "original_claim_id": "CLM-IRGC-MINE-STRIKES-20261125",
+      "proposition_id": "PROP-IRGC-MINE-STRIKES-20261125",
+      "chain_id": "CH-IRGC-HORMUZ-MINE-CLAIMS-20261125",
+      "actor": "IRGC Navy",
+      "claimant_type": "OFFICIAL_MILITARY_CLAIM",
+      "actor_role": "ORIGINATOR",
+      "claim": "Iran claimed two oil tankers struck mines in Hormuz.",
+      "source_proposition": "Iran claimed two oil tankers struck mines in Hormuz.",
+      "proposition": "The reported November 25 tanker incidents were caused by Iranian naval mines.",
+      "proposition_axis": "FACTUAL_ASSERTION",
+      "proposition_fidelity": "SOURCE_EQUIVALENT",
+      "truth_adjudication": "UNRESOLVED",
+      "truth_qualifier": "MATERIAL_FACT_NOT_INDEPENDENTLY_ESTABLISHED",
+      "knowledge_judgment": "NOT_ASSESSABLE",
+      "combined_assessment": "UNRESOLVED; KNOWLEDGE NOT ESTABLISHED",
+      "denominator_class": "UNIQUE_ATOMIC_PROPOSITION",
+      "counts_as_unique_proposition": true,
+      "observed_facts": [
+        "Reuters reported the IRGC mine claims.",
+        "JMIC said no official or national authority had confirmed the mine-strike claims as of November 26.",
+        "JMIC's verified November 25 tanker attack was recorded as an unidentified projectile."
+      ],
+      "analytic_inference": "The attacks and the asserted mine mechanism are different findings. The mine mechanism remains unverified and must not be entered as an established mine strike.",
+      "knowledge_indicators": [],
+      "credible_alternatives": [],
+      "comparative_assessment": "The attacks and the asserted mine mechanism are different findings. The mine mechanism remains unverified and must not be entered as an established mine strike.",
+      "narrative_function": "Maritime or regional operational claim",
+      "confidence": "MODERATE",
+      "falsifier": [
+        "Authenticated incident-level forensic evidence establishing or excluding naval-mine causation."
+      ],
+      "evidence_support": {
+        "what_was_said": [
+          "SRC-202611280044"
+        ],
+        "factual_baseline": [
+          "SRC-202611280039"
+        ],
+        "contemporaneous_state": [
+          "SRC-202611280039"
+        ],
+        "knowledge_access": [],
+        "knowledge_indicators": [],
+        "contrary_evidence": [
+          "SRC-202611280039"
+        ],
+        "corrections": [],
+        "repetitions": [],
+        "credible_alternative": [],
+        "comparative_inference": [
+          "SRC-202611280039"
+        ],
+        "falsifier": []
+      },
+      "source_ids": [
+        "SRC-202611280044",
+        "SRC-202611280039"
+      ],
+      "statement_date": "2026-11-25",
+      "event_time": "2026-11-25",
+      "knowledge_time": "2026-11-29T13:04:00Z",
+      "assessment_time": "2026-11-29",
+      "statement_precision": "DATE_ONLY",
+      "relation_type": "ORIGINATION",
+      "adjudication_status": "EVIDENCE_ADJUDICATED",
+      "publication_status": "PUBLIC_READY",
+      "publication_blockers": [],
+      "rationale": "The attacks and the asserted mine mechanism are different findings. The mine mechanism remains unverified and must not be entered as an established mine strike."
+    },
+    {
+      "claim_id": "CL-LINCOLN",
+      "claim_instance_id": "CI-CLM-IRANI-LINCOLN-DAY1-20261127-P01",
+      "original_claim_id": "CL-LINCOLN",
+      "proposition_id": "PROP-7B4B511F4353",
+      "chain_id": "CHAIN-CL-LINCOLN",
+      "actor": "Shahram Irani",
+      "claimant_type": "OFFICIAL_MILITARY_CLAIM",
+      "actor_role": "AMPLIFIER",
+      "claim": "Iran hit USS Abraham Lincoln on the first day of the war.",
+      "source_proposition": "Iran hit USS Abraham Lincoln on the first day of the war.",
+      "proposition": "Iran struck USS Abraham Lincoln during the opening of the war.",
+      "proposition_axis": "FACTUAL_ASSERTION",
+      "proposition_fidelity": "SOURCE_EQUIVALENT",
+      "truth_adjudication": "FALSE",
+      "truth_qualifier": "SOURCE_BOUNDED_FACTUAL_ADJUDICATION",
+      "knowledge_judgment": "NOT_ASSESSABLE",
+      "combined_assessment": "FALSE; KNOWLEDGE NOT ESTABLISHED",
+      "denominator_class": "REPETITION_AMPLIFICATION",
+      "counts_as_unique_proposition": false,
+      "observed_facts": [
+        "CENTCOM stated the carrier was never struck by Iran and returned to the United States.",
+        "The existing carrier claim record documents continued operations and independent debunking of circulated damage imagery.",
+        "Irani repeated the carrier-hit narrative on November 27."
+      ],
+      "analytic_inference": "The renewed carrier-hit claim contradicts the existing adjudicated carrier record and the Navy's operational history. Irani's individual knowledge is not established by the available evidence.",
+      "knowledge_indicators": [],
+      "credible_alternatives": [],
+      "comparative_assessment": "The renewed carrier-hit claim contradicts the existing adjudicated carrier record and the Navy's operational history. Irani's individual knowledge is not established by the available evidence.",
+      "narrative_function": "Maritime or regional operational claim",
+      "confidence": "HIGH",
+      "falsifier": [
+        "Authenticated physical evidence or official damage records establishing an Iranian hit on the carrier on February 28."
+      ],
+      "evidence_support": {
+        "what_was_said": [
+          "SRC-202611280018",
+          "SRC-202611280033"
+        ],
+        "factual_baseline": [
+          "SRC-202611280018",
+          "SRC-F0035CD212FD",
+          "SRC-8485866F094A"
+        ],
+        "contemporaneous_state": [
+          "SRC-202611280018",
+          "SRC-F0035CD212FD",
+          "SRC-8485866F094A"
+        ],
+        "knowledge_access": [],
+        "knowledge_indicators": [],
+        "contrary_evidence": [
+          "SRC-202611280018",
+          "SRC-F0035CD212FD",
+          "SRC-8485866F094A"
+        ],
+        "corrections": [],
+        "repetitions": [
+          "SRC-202611280018",
+          "SRC-202611280033"
+        ],
+        "credible_alternative": [],
+        "comparative_inference": [
+          "SRC-202611280018",
+          "SRC-F0035CD212FD",
+          "SRC-8485866F094A"
+        ],
+        "falsifier": []
+      },
+      "source_ids": [
+        "SRC-202611280018",
+        "SRC-202611280033",
+        "SRC-F0035CD212FD",
+        "SRC-8485866F094A"
+      ],
+      "statement_date": "2026-11-27",
+      "event_time": "2026-11-27",
+      "knowledge_time": "2026-11-29T13:04:00Z",
+      "assessment_time": "2026-11-29",
+      "statement_precision": "DATE_ONLY",
+      "relation_type": "REPETITION",
+      "adjudication_status": "EVIDENCE_ADJUDICATED",
+      "publication_status": "PUBLIC_READY",
+      "publication_blockers": [],
+      "rationale": "The renewed carrier-hit claim contradicts the existing adjudicated carrier record and the Navy's operational history. Irani's individual knowledge is not established by the available evidence.",
+      "parent_claim_instance_id": "CI-CL-LINCOLN"
     }
   ],
   "maintenance_sweep_path": "data/claims-forensics/claims-source-promotion-consumption-20260920.json",

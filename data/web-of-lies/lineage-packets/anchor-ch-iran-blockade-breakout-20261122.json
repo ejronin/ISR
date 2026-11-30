@@ -1,0 +1,127 @@
+{
+  "artifact_role": "WEB_OF_LIES_LINEAGE_PACKET",
+  "as_of": "2026-09-20T18:45:00-04:00",
+  "basis_paths": [
+    "data/lie-ledger-v2-evidence-adjudications.json",
+    "data/claims-forensics/lie-ledger-semantic-overlay-20260919.json"
+  ],
+  "claim_family_id": "CH-IRAN-BLOCKADE-BREAKOUT-20261122",
+  "generation_mode": "CURRENT_CLAIMS_FORENSICS_CANONICAL_ANCHOR",
+  "information_events": [
+    {
+      "behavior_findings": [],
+      "canonical_claim_refs": [
+        "CI-CLM-FOURTEEN-TANKER-BREAKOUT-20261122-P01",
+        "CLM-FOURTEEN-TANKER-BREAKOUT-20261122",
+        "PROP-FOURTEEN-TANKER-BREAKOUT-20261122"
+      ],
+      "canonical_combined_assessment": "FALSE; KNOWLEDGE NOT ESTABLISHED",
+      "carrier_profile_ids": [],
+      "claim_family_id": "CH-IRAN-BLOCKADE-BREAKOUT-20261122",
+      "contrary_evidence_source_ids": [],
+      "correction_state": null,
+      "epistemic_posture": "CANONICAL_ADJUDICATION",
+      "event_id": "WOL-EVT-ANCHOR-CI_CLM_FOURTEEN_TANKER_BREAKOUT_20261122_P01",
+      "event_type": "CANONICAL_CLAIM_ANCHOR",
+      "evidence_source_ids": [
+        "SRC-202611280038"
+      ],
+      "exact_statement": "Fourteen Iranian tankers crossed the blockade.",
+      "first_observed_at": "2026-11-22",
+      "independently_sourced": null,
+      "lineage_roles": [
+        "ORIGINATES"
+      ],
+      "originating_claimant": "Unidentified online claimants",
+      "plain_english_verdict": "Claims Forensics records: FALSE; KNOWLEDGE NOT ESTABLISHED. Web of Lies preserves that adjudication as a canonical anchor and does not infer a stronger source-behavior, knowledge, or deception finding.",
+      "published_at": "2026-11-22",
+      "revenue_findings": [],
+      "source_id": "WOL-SRC-CLAIMANT-UNIDENTIFIED_ONLINE_CLAIMANTS",
+      "time_precision": "DATE_ONLY",
+      "translated_statement": null
+    },
+    {
+      "behavior_findings": [],
+      "canonical_claim_refs": [
+        "CI-CLM-KHAT-SHEKAN-BLOCKADE-CROSSING-20261122-P01",
+        "CLM-KHAT-SHEKAN-BLOCKADE-CROSSING-20261122",
+        "PROP-KHAT-SHEKAN-BLOCKADE-CROSSING-20261122"
+      ],
+      "canonical_combined_assessment": "FALSE; KNOWLEDGE NOT ESTABLISHED",
+      "carrier_profile_ids": [],
+      "claim_family_id": "CH-IRAN-BLOCKADE-BREAKOUT-20261122",
+      "contrary_evidence_source_ids": [],
+      "correction_state": null,
+      "epistemic_posture": "CANONICAL_ADJUDICATION",
+      "event_id": "WOL-EVT-ANCHOR-CI_CLM_KHAT_SHEKAN_BLOCKADE_CROSSING_20261122_P01",
+      "event_type": "CANONICAL_CLAIM_ANCHOR",
+      "evidence_source_ids": [
+        "SRC-202611280034",
+        "SRC-202611280038"
+      ],
+      "exact_statement": "An Iranian tanker called Khat Shekan crossed the U.S. blockade.",
+      "first_observed_at": "2026-11-22",
+      "independently_sourced": null,
+      "lineage_roles": [
+        "ORIGINATES"
+      ],
+      "originating_claimant": "Unidentified social-media carriers",
+      "plain_english_verdict": "Claims Forensics records: FALSE; KNOWLEDGE NOT ESTABLISHED. Web of Lies preserves that adjudication as a canonical anchor and does not infer a stronger source-behavior, knowledge, or deception finding.",
+      "published_at": "2026-11-22",
+      "revenue_findings": [],
+      "source_id": "WOL-SRC-CLAIMANT-UNIDENTIFIED_SOCIAL_MEDIA_CARRIERS",
+      "time_precision": "DATE_ONLY",
+      "translated_statement": null
+    }
+  ],
+  "notes": "Neutral current-ledger coverage anchor. public_ready=2; anchor_events=2; blocked_not_emitted=0. Anchor events are read-only Claims Forensics projections and never count as Hall incidents.",
+  "packet_id": "WOL-PKT-ANCHOR-CH_IRAN_BLOCKADE_BREAKOUT_20261122-20260920",
+  "promotion_flags": [],
+  "relationships": [],
+  "schema_version": "1.0",
+  "source_profiles": [
+    {
+      "authenticity_class": "UNKNOWN",
+      "behavior_classes": [
+        "UNKNOWN"
+      ],
+      "canonical_actor_id": null,
+      "canonical_outlet_profile_id": null,
+      "canonical_source_ids": [
+        "SRC-202611280038"
+      ],
+      "classification_basis_event_ids": [],
+      "country_region": null,
+      "display_name": "Unidentified online claimants",
+      "primary_platform": null,
+      "revenue_basis_event_ids": [],
+      "revenue_model": [
+        "UNKNOWN_REVENUE_MODEL"
+      ],
+      "source_entity_type": "UNKNOWN",
+      "source_id": "WOL-SRC-CLAIMANT-UNIDENTIFIED_ONLINE_CLAIMANTS"
+    },
+    {
+      "authenticity_class": "UNKNOWN",
+      "behavior_classes": [
+        "UNKNOWN"
+      ],
+      "canonical_actor_id": null,
+      "canonical_outlet_profile_id": null,
+      "canonical_source_ids": [
+        "SRC-202611280034",
+        "SRC-202611280038"
+      ],
+      "classification_basis_event_ids": [],
+      "country_region": null,
+      "display_name": "Unidentified social-media carriers",
+      "primary_platform": null,
+      "revenue_basis_event_ids": [],
+      "revenue_model": [
+        "UNKNOWN_REVENUE_MODEL"
+      ],
+      "source_entity_type": "UNKNOWN",
+      "source_id": "WOL-SRC-CLAIMANT-UNIDENTIFIED_SOCIAL_MEDIA_CARRIERS"
+    }
+  ]
+}

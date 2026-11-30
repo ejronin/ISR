@@ -4677,3 +4677,40 @@ tbody tr:last-child td { border-bottom: 0; }
 .sanctions-route-profile-content, .sanctions-route-matrix, .sanctions-route-case, .economic-forecast-revision { min-width:0; max-width:100%; }
 .sanctions-route-profile-content p, .sanctions-route-case p, .sanctions-selected-route p { overflow-wrap:break-word; word-break:normal; }
 @media (max-width:650px) { .sanctions-route-matrix { grid-template-columns:minmax(0,1fr); } .sanctions-route-profile-content, .sanctions-selected-route { padding:.85rem; } .sanctions-route-profile summary { line-height:1.5; } }
+
+
+/* Road to war: chronological, responsive, source-linked. No war-day inflation. */
+.road-to-war-chain, .road-to-war-events { list-style: none; margin: 0; padding: 0; min-width: 0; max-width: 100%; }
+.road-to-war-chain { display: grid; grid-template-columns: minmax(0,1fr); gap: 1rem; margin-block: 1.25rem; }
+.road-to-war-phase { position: relative; border-inline-start: 2px solid currentColor; padding: .65rem 0 .65rem 1.25rem; min-width: 0; max-width: 100%; box-sizing: border-box; }
+.road-to-war-phase::before { content: ''; position: absolute; inset-inline-start: -.37rem; top: .85rem; inline-size: .62rem; block-size: .62rem; border: 2px solid currentColor; border-radius: 50%; background: var(--panel, #18232d); }
+.road-to-war-phase h3 { margin: .2rem 0 .65rem; }
+.road-to-war-events { display: grid; grid-template-columns: minmax(0,1fr); gap: .75rem; }
+.road-to-war-event { display: grid; grid-template-columns: minmax(6.8rem, max-content) minmax(0,1fr); gap: .35rem 1rem; align-items: start; padding-block: .55rem; border-block-end: 1px solid rgba(128,145,160,.24); }
+.road-to-war-event time { font-variant-numeric: tabular-nums; font-weight: 650; }
+.road-to-war-event p { margin: 0; overflow-wrap: anywhere; }
+.road-to-war-event { min-width: 0; max-width: 100%; }
+[data-road-to-war], [data-road-to-war] .road-to-war-chain * { min-width: 0; max-width: 100%; overflow-wrap: anywhere; box-sizing: border-box; }
+.road-to-war-event .evidence-drawer { grid-column: 2; width: 100%; min-width: 0; }
+.road-to-war-event .evidence-drawer summary { white-space: normal; min-height: 2.75rem; padding-inline-end: .5rem; }
+.road-to-war-event .evidence-drawer summary::after { margin-inline-end: .25rem; }
+.road-to-war-event .evidence-drawer .evidence-facts, .road-to-war-event .evidence-drawer .evidence-layer-list { grid-template-columns: minmax(0,1fr); }
+.road-to-war-event .evidence-drawer .source-link-list { padding-inline-start: 1rem; }
+.road-to-war-event .evidence-drawer .source-link-list a { overflow-wrap: anywhere; word-break: normal; }
+@media (max-width: 560px) {
+  .road-to-war-event { grid-template-columns: minmax(0,1fr); }
+  .road-to-war-event .evidence-drawer { grid-column: 1; }
+  .road-to-war-phase { padding-inline-start: .85rem; }
+}
+
+
+/* Overview uses one bounded track, including added source-backed historical and recent records. */
+.overview-page[data-guide-archetype="overview"] { grid-template-columns: minmax(0, 1fr); min-width: 0; max-width: 100%; }
+.overview-page[data-guide-archetype="overview"] > * { min-width: 0; max-width: 100%; }
+.overview-page[data-guide-archetype="overview"] :is(.orientation-grid, .record-list, .compact-record-list) { min-width: 0; max-width: 100%; }
+.overview-page[data-guide-archetype="overview"] :is(.orientation-card, .record-card, .chronology-card, .evidence-drawer, .evidence-drawer-body, .source-link-list, .inline-route-link) { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.overview-page[data-guide-archetype="overview"] .evidence-drawer summary { white-space: normal; }
+@media (max-width: 37.49rem) {
+  .overview-page[data-guide-archetype="overview"] :is(.orientation-grid, .record-list, .compact-record-list, .current-state-grid) { grid-template-columns: minmax(0,1fr); }
+  .overview-page[data-guide-archetype="overview"] .evidence-drawer :is(dl, dd, li, a, p, small, span) { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+}

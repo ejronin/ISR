@@ -527,6 +527,17 @@
       "previous_lineage_sha256": "7a1093aaf2e84923fd7c9def6a63724bec1853c702c2218e8bd35bc681450766",
       "sequence": 48,
       "sha256": "4a97bf7b97d348e11ec39899f3eaff1b4bbe94ef8d9db28017a4efb941ee8cd1"
+    },
+    {
+      "acceptance_basis": "PACKET_STATUS_ACCEPTED",
+      "evidence_cutoff": "2026-11-12T13:00:00+00:00",
+      "known_at": "2026-11-29T13:04:00Z",
+      "lineage_sha256": "d7b8a9ab825604b9f5efc9e9a53e48562fe33477628365ea554fccacbe2e47a0",
+      "packet_id": "UPD-20261128-PREWAR-HORMUZ-SOURCE-QUALIFIED",
+      "path": "data/canonical-updates/UPD-20261128-PREWAR-HORMUZ-SOURCE-QUALIFIED.json",
+      "previous_lineage_sha256": "5f713a055f785c82d6b1514d508f91f3408915081ab35fe507983fc9af6bee89",
+      "sequence": 49,
+      "sha256": "b9cb1330e9f415b2294996c4991b8ffcac4fa1376d19821d58cd160472076673"
     }
   ],
   "artifact_role": "APPEND_ONLY_CANONICAL_UPDATE_LEDGER_REGISTRY_V2",
