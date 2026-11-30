@@ -1,0 +1,180 @@
+{
+  "schema_version": "2.0",
+  "status": "ACCEPTED",
+  "packet_id": "UPD-20261130-NOV13-14-ECONOMIC-SAFEGUARDS-BACKFILL",
+  "known_at": "2026-11-30T15:03:16Z",
+  "evidence_cutoff": "2026-11-12T13:00:00+00:00",
+  "summary": "Selective historical backfill of verified November 13 economic reporting, shipping policy and nuclear safeguards developments. Original partial windows remain incomplete.",
+  "sources": [
+    {
+      "source_id": "SRC-E1ED4748AD57",
+      "outlet": "International Energy Agency",
+      "title": "Oil Market Report - November 2026",
+      "url": "https://www.iea.org/reports/oil-market-report-november-2026",
+      "source_role": "PRIMARY_OFFICIAL_MARKET_REPORT",
+      "published_date": "2026-11-13"
+    },
+    {
+      "source_id": "SRC-F21C71CD29FC",
+      "outlet": "S&P Global",
+      "title": "World oil market set for Q4 surplus as Gulf supply rebounds: IEA",
+      "url": "https://www.spglobal.com/energy/en/news-research/latest-news/crude-oil/111326-world-oil-market-set-for-q4-surplus-as-gulf-supply-rebounds-iea",
+      "source_role": "SPECIALIST_INDEPENDENT_REPORT",
+      "published_date": "2026-11-13"
+    },
+    {
+      "source_id": "SRC-1C40F666896F",
+      "outlet": "U.S. Customs and Border Protection",
+      "title": "CSMS #70435180: Updated Jones Act Waiver Guidance",
+      "url": "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/432c16c",
+      "source_role": "PRIMARY_OFFICIAL_POLICY_NOTICE",
+      "published_date": "2026-11-13"
+    },
+    {
+      "source_id": "SRC-444FDD038E60",
+      "outlet": "Reuters",
+      "title": "US extends shipping law waiver 90 days, to allow freer movement of oil, commodities",
+      "url": "https://ca.investing.com/news/commodities-news/us-extends-shipping-law-waiver-90-days-to-allow-freer-movement-of-oil-commodities-4957695",
+      "source_role": "WHITE_HOUSE_STATEMENT_CARRIER",
+      "published_date": "2026-11-13"
+    },
+    {
+      "source_id": "SRC-A65EC45DCFA4",
+      "outlet": "Reuters",
+      "title": "IAEA increasingly concerned about Iranian enrichment plant, its report says",
+      "url": "https://www.reuters.com/world/china/iaea-increasingly-concerned-about-iranian-enrichment-plant-its-report-says-2026-11-13/",
+      "source_role": "CONFIDENTIAL_REPORT_CARRIER",
+      "published_date": "2026-11-13"
+    },
+    {
+      "source_id": "SRC-92D1EDF291E4",
+      "outlet": "Associated Press",
+      "title": "Iran tells UN nuclear agency that monitoring cannot proceed while it is under threat",
+      "url": "https://apnews.com/article/a689242aa635c103033790bacbff7f07",
+      "source_role": "INDEPENDENT_REPORT_AND_IRANIAN_POSITION",
+      "published_date": "2026-11-13"
+    }
+  ],
+  "events": [
+    {
+      "event_id": "EVT-20261113-IEA-OIL-MARKET-RECOVERY",
+      "event_date": "2026-11-13",
+      "event_class": "STATE_SNAPSHOT",
+      "event_type": "ECONOMIC_SNAPSHOT",
+      "event_time_precision": "DATE_ONLY",
+      "summary": "The IEA reported October global oil supply of 105.4 million barrels per day and Gulf oil exports excluding Oman of 18.4 million barrels per day, 26% below prewar levels. October observed oil inventories rose by 52 million barrels. The agency projected a fourth-quarter supply surplus and lowered its 2027 Iranian supply outlook.",
+      "source_ids": [
+        "SRC-E1ED4748AD57",
+        "SRC-F21C71CD29FC"
+      ],
+      "strike_countable": false,
+      "game_knowledge_time": "2026-11-30T15:03:16Z"
+    },
+    {
+      "event_id": "EVT-20261113-US-JONES-ACT-WAIVER-EXTENSION",
+      "event_date": "2026-11-13",
+      "event_class": "DIPLOMATIC_OR_POLICY_EVENT",
+      "event_type": "TRADE_POLICY",
+      "event_time_precision": "DATE_ONLY",
+      "summary": "U.S. Customs and Border Protection announced a 90-day Jones Act waiver extension beginning November 16, retaining individual voyage approval and domestic vessel availability checks. The White House reported 90 million additional barrels of petroleum moved between U.S. ports since March.",
+      "source_ids": [
+        "SRC-1C40F666896F",
+        "SRC-444FDD038E60"
+      ],
+      "strike_countable": false,
+      "game_knowledge_time": "2026-11-30T15:03:16Z"
+    },
+    {
+      "event_id": "EVT-20261113-IAEA-IRAN-SAFEGUARDS-ACCESS",
+      "event_date": "2026-11-13",
+      "event_class": "DIPLOMATIC_OR_POLICY_EVENT",
+      "event_type": "NUCLEAR_SAFEGUARDS",
+      "event_time_precision": "DATE_ONLY",
+      "summary": "The IAEA reported that Iran had not permitted inspection of a declared enrichment facility or provided its design information. Iran said monitoring could not proceed while it faced military threats. Nuclear safeguards access and the status of nuclear material remained unresolved.",
+      "source_ids": [
+        "SRC-A65EC45DCFA4",
+        "SRC-92D1EDF291E4"
+      ],
+      "strike_countable": false,
+      "game_knowledge_time": "2026-11-30T15:03:16Z"
+    }
+  ],
+  "entities": [
+    {
+      "entity_type": "economic",
+      "entity_id": "ECON-20261113-IEA-OIL-MARKET-RECOVERY",
+      "mode": "add",
+      "record": {
+        "economic_id": "ECON-20261113-IEA-OIL-MARKET-RECOVERY",
+        "date": "2026-11-13",
+        "knowledge_time": "2026-11-30T15:03:16Z",
+        "source_ids": [
+          "SRC-E1ED4748AD57",
+          "SRC-F21C71CD29FC"
+        ],
+        "event_refs": [
+          "EVT-20261113-IEA-OIL-MARKET-RECOVERY"
+        ],
+        "observed_state": "The IEA reported October global oil supply of 105.4 million barrels per day and Gulf oil exports excluding Oman of 18.4 million barrels per day, 26% below prewar levels. October observed oil inventories rose by 52 million barrels. The agency projected a fourth-quarter supply surplus and lowered its 2027 Iranian supply outlook.",
+        "metric": "IEA October oil-market observations and fourth-quarter forecast",
+        "observed_global_supply_bpd": 105400000,
+        "observed_gulf_oil_exports_excluding_oman_bpd": 18400000,
+        "observed_global_inventory_change_barrels": 52000000,
+        "gulf_oil_exports_pct_below_prewar": 26,
+        "observation_month": "2026-10",
+        "forecast_period": "2026-Q4"
+      }
+    },
+    {
+      "entity_type": "economic",
+      "entity_id": "ECON-20261113-US-JONES-ACT-WAIVER-EXTENSION",
+      "mode": "add",
+      "record": {
+        "economic_id": "ECON-20261113-US-JONES-ACT-WAIVER-EXTENSION",
+        "date": "2026-11-13",
+        "knowledge_time": "2026-11-30T15:03:16Z",
+        "source_ids": [
+          "SRC-1C40F666896F",
+          "SRC-444FDD038E60"
+        ],
+        "event_refs": [
+          "EVT-20261113-US-JONES-ACT-WAIVER-EXTENSION"
+        ],
+        "observed_state": "U.S. Customs and Border Protection announced a 90-day Jones Act waiver extension beginning November 16, retaining individual voyage approval and domestic vessel availability checks. The White House reported 90 million additional barrels of petroleum moved between U.S. ports since March.",
+        "metric": "US coastwise shipping waiver and reported petroleum movements",
+        "effective_date": "2026-11-16",
+        "loading_deadline": "2027-02-14",
+        "extension_days": 90,
+        "white_house_reported_additional_petroleum_barrels": 90000000
+      }
+    },
+    {
+      "entity_type": "diplomacy",
+      "entity_id": "DIP-20261113-IAEA-IRAN-SAFEGUARDS-ACCESS",
+      "mode": "add",
+      "record": {
+        "diplomacy_id": "DIP-20261113-IAEA-IRAN-SAFEGUARDS-ACCESS",
+        "date": "2026-11-13",
+        "knowledge_time": "2026-11-30T15:03:16Z",
+        "source_ids": [
+          "SRC-A65EC45DCFA4",
+          "SRC-92D1EDF291E4"
+        ],
+        "event_refs": [
+          "EVT-20261113-IAEA-IRAN-SAFEGUARDS-ACCESS"
+        ],
+        "observed_state": "The IAEA reported that Iran had not permitted inspection of a declared enrichment facility or provided its design information. Iran said monitoring could not proceed while it faced military threats. Nuclear safeguards access and the status of nuclear material remained unresolved.",
+        "status": "INSPECTION_ACCESS_UNRESOLVED"
+      }
+    }
+  ],
+  "narrative_claims": [],
+  "upstream_provenance": {
+    "locker_artifacts": [
+      "data/evidence-integration/rook-evidence-locker-sweep-20261113T1200ET.json",
+      "data/evidence-integration/rook-evidence-locker-sweep-20261114T0000ET.json"
+    ],
+    "scope": "SELECTIVE_SOURCE_QUALIFIED_ACCEPTANCE",
+    "notes": "Primary IEA and CBP publications directly reviewed; IAEA report findings corroborated by Reuters and AP. Occurrence/publication dates preserved; no invented earlier review time, new strike or location records. Full-window coverage unchanged."
+  }
+}
