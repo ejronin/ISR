@@ -1,0 +1,44 @@
+{
+  "artifact_role": "NONCANONICAL_ATLAS_SOURCE_REVIEW",
+  "review_time": "2026-11-30T15:03:16Z",
+  "status": "SELECTIVE_SOURCE_QUALIFIED_PENDING_REGISTRATION_REPLAY",
+  "full_window_complete": false,
+  "source_locker_paths": [
+    "data/evidence-integration/rook-evidence-locker-sweep-20261113T1200ET.json",
+    "data/evidence-integration/rook-evidence-locker-sweep-20261114T0000ET.json"
+  ],
+  "dispositions": [
+    {
+      "original_id": "ROOK-20261113-IAEA-ISFAHAN",
+      "event_id": "EVT-20261113-IAEA-IRAN-SAFEGUARDS-ACCESS",
+      "disposition": "SOURCE_QUALIFIED",
+      "source_ids": [
+        "SRC-A65EC45DCFA4",
+        "SRC-92D1EDF291E4"
+      ]
+    },
+    {
+      "original_id": "ROOK-20261113-IEA-4Q-SURPLUS",
+      "event_id": "EVT-20261113-IEA-OIL-MARKET-RECOVERY",
+      "disposition": "SOURCE_QUALIFIED",
+      "source_ids": [
+        "SRC-E1ED4748AD57",
+        "SRC-F21C71CD29FC"
+      ]
+    },
+    {
+      "original_id": "ROOK-20261114-JONES-WAIVER",
+      "event_id": "EVT-20261113-US-JONES-ACT-WAIVER-EXTENSION",
+      "disposition": "SOURCE_QUALIFIED",
+      "source_ids": [
+        "SRC-1C40F666896F",
+        "SRC-444FDD038E60"
+      ]
+    },
+    {
+      "original_id": "ROOK-20261114-IEA-RELEASE",
+      "disposition": "SOURCE_CONFIRMED_GENERAL_DIRECTION_IN_SAME_IEA_REPORT; DEFER DISTINCT QUANTITATIVE STOCK_RELEASE_RECORD_UNTIL_SERIES_RECONCILIATION"
+    }
+  ],
+  "remaining": "Other military, attribution and maritime allegations require source-level review and duplication checks. These three observations do not complete either window."
+}
