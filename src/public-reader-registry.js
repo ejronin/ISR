@@ -184,13 +184,7 @@
     if (!RECENT_ACCEPTED_ROUTES.has(routeKey)) return;
     const selected = newestAcceptedRecords(context.model, routeKey);
     if (!selected.length) return;
-    const cutoff = txt(context.model?.release?.current_osint_cutoff_display ||
-      context.model?.release?.current_osint_cutoff || '');
-    const lead = cutoff
-      ? 'Each report below links to the sources reviewed. The last full evidence-review cutoff is ' +
-        cutoff + '. Newer reports are being added individually while gaps in the intervening dates are checked. Reported attacks and confirmed damage are identified separately.'
-      : 'Each report below links to reviewed sources. Other recent developments still await review. Reported attacks and confirmed damage are identified separately.';
-    const panel = section(article, 'Recent documented developments', lead);
+    const panel = section(article, 'Recent developments');
     panel.dataset.recentAcceptedEvidence = 'source-linked';
     panel.dataset.acceptedRoute = routeKey;
     const grid = add(panel, 'div', 'orientation-grid');
@@ -207,7 +201,7 @@
         /SAUDI|HOUTHI|INTERCEPT/.test(key) ? 'Regional military report' :
         'Documented recent development'));
       const body = base.publicNarrative(item.observed_state || item.summary || item.event?.summary || item.timeline?.summary);
-      const content = card(grid, heading, body, acceptedRecordDate(item) + ' · Source-linked report');
+      const content = card(grid, heading, body, acceptedRecordDate(item));
       content.dataset.acceptedEvidenceId = acceptedRecordId(item);
       evidence(content, context, item, 'Sources');
     }
@@ -329,7 +323,7 @@
       status: 'FAILED',
       family: 'failure',
       label: 'Failed',
-      why: 'No durable Axis-wide protection arrangement was obtained. Lebanon and other regional states continued exercising their own sovereign authority over Iran-aligned armed groups rather than accepting an Iranian right to dictate their security policy. The later accepted record also establishes operational Iranian support to Houthi fighting, while not establishing Iranian command over every Houthi action.'
+      why: 'No durable Axis-wide protection arrangement was obtained. Lebanon and other regional states continued exercising their own sovereign authority over Iran-aligned armed groups rather than accepting an Iranian right to dictate their security policy. Iran has provided operational support to the Houthis.'
     },
     {
       match: /no concessions.*nuclear|nuclear.*missiles.*defense/i,
@@ -349,10 +343,96 @@
     return { goal, status, family, label, why, acceptedStatus: status, acceptedWhy: why };
   }
 
+  // Road to war: use only accepted chronology records and their evidence links.
+  // Ordered chronology is not a claim that every antecedent caused the war.
+  const ROAD_TO_WAR = [
+    { heading: 'Long-running disputes', period: '2018–2025', ids: [
+      'PRE-20180508-US-JCPOA-WITHDRAWAL',
+      'PRE-20230427-ADVANTAGE-SWEET-SEIZURE',
+      'PRE-20240111-ST-NIKOLAS-SEIZURE',
+      'PRE-20241121-IAEA-SAFEGUARDS-RESOLUTION',
+      'PRE-20250612-IAEA-NONCOMPLIANCE',
+      'PRE-20250622-MIDNIGHT-HAMMER-ANTECEDENT'
+    ] },
+    { heading: 'Maritime warnings and renewed talks', period: 'January 29–February 6, 2026', ids: [
+      'PRE-20260129-IRGC-HORMUZ-EXERCISE-ANNOUNCEMENT',
+      'PRE-20260130-CENTCOM-NAVIGATION-WARNING',
+      'PRE-20260131-ARAGHCHI-NAVIGATION-RESPONSE',
+      'PRE-20260203-IRGC-STENA-IMPERATIVE-THREAT',
+      'PRE-20260206-OMAN-NUCLEAR-TALKS'
+    ] },
+    { heading: 'Escalation alongside diplomacy', period: 'February 17–27, 2026', ids: [
+      'PRE-20260217-HORMUZ-RESTRICTION-ANNOUNCEMENT',
+      'PRE-20260217-GENEVA-TALKS',
+      'PRE-20260219-US-NEGOTIATION-WINDOW',
+      'PRE-20260226-001',
+      'PRE-20260227-IAEA-VERIFICATION-GAPS',
+      'PRE-20260227-OMAN-REPORTED-IRANIAN-OFFER',
+      'PRE-20260227-001'
+    ] },
+    { heading: 'Open war', period: 'February 28, 2026 · Day 1', ids: [
+      'EV-20260228-001',
+      'CTX-20260228-US-STATED-WAR-OBJECTIVES'
+    ] }
+  ];
+
+  function roadToWar(article, context) {
+    const chronology = Array.isArray(context.model?.chronology) ? context.model.chronology : [];
+    const accepted = new Map(chronology.map(row => [row.event_id || row.event?.event_id, row]));
+    // Only render the full sequence when every required accepted record exists.
+    const requiredIds = ROAD_TO_WAR.flatMap(phase => phase.ids);
+    if (!requiredIds.every(id => accepted.has(id))) return;
+    if (article.querySelector('[data-road-to-war]')) return;
+    // Extend the existing opening section instead of creating a competing one.
+    const existing = context.route?.key === 'start.overview'
+      ? findSection(article, /^How the conflict opened$/i) : null;
+    const s = existing || section(article, 'How the war started');
+    if (existing) {
+      markGuideSection(s, 'conflict-opening', null, 'How the war started');
+      s.id = 'conflict-opening';
+    } else s.id = 'how-the-war-started';
+    s.dataset.roadToWar = 'accepted-chronology';
+    add(s, 'p', 'lead-copy', 'The road to war: nuclear safeguards disputes, Iranian maritime threats, diplomatic negotiations and the opening of military operations.');
+    add(s, 'p', 'section-note', 'Iranian threats to commercial navigation preceded the war. Nuclear safeguards disputes remained unresolved, negotiations produced no final agreement, and open warfare began on February 28.');
+    const chain = add(s, 'ol', 'road-to-war-chain');
+    for (const phase of ROAD_TO_WAR) {
+      const rows = phase.ids.map(id => accepted.get(id)).filter(Boolean);
+      if (!rows.length) continue;
+      const item = add(chain, 'li', 'road-to-war-phase');
+      add(item, 'p', 'card-kicker', phase.period);
+      add(item, 'h3', '', phase.heading);
+      const list = add(item, 'ol', 'road-to-war-events');
+      for (const row of rows) {
+        const ev = row.event || row;
+        const date = txt(ev.event_date || row.date || row.timeline?.date);
+        const body = txt(ev.summary || row.summary || row.timeline?.summary);
+        if (!date || !body) continue;
+        const entry = add(list, 'li', 'road-to-war-event');
+        entry.dataset.eventId = row.event_id || ev.event_id;
+        const time = add(entry, 'time', '', date);
+        time.dateTime = date;
+        add(entry, 'p', '', body);
+        const refs = [row.source_references, row.source_refs, ev.source_references, ev.source_refs]
+          .flatMap(value => Array.isArray(value) ? value : [])
+          .map(ref => typeof ref === 'string' ? { source_id: ref } : ref)
+          .filter(ref => ref?.source_id);
+        const ids = [...new Set([row.source_ids, row.sources, ev.source_ids, ev.sources]
+          .flatMap(value => Array.isArray(value) ? value : [])
+          .filter(id => typeof id === 'string'))];
+        if ((ids.length || refs.length) && base.EvidenceDrawer?.create) {
+          const drawer = base.EvidenceDrawer.create(context, { ...row, source_ids: ids, source_references: refs });
+          const label = drawer.querySelector('summary');
+          if (label) label.textContent = 'Read the evidence and communications';
+          entry.append(drawer);
+        }
+      }
+    }
+    routeLink(s, 'timeline.chronology', 'Explore the full chronology');
+  }
+
   function overview(article, context) {
-    const acceptedCutoff=context.model?.release?.current_osint_cutoff_display||context.model?.release?.current_osint_cutoff||'the latest accepted evidence date';
-    intro(article, `This public record contains evidence accepted through ${acceptedCutoff}. Shipping near Hormuz remains hazardous. Negotiations continue.`);
-    const s=section(article,'Where does it stand now?', 'The accepted record documents pressure on merchant shipping, contested routes through Hormuz and diplomatic proposals. The record is organized by event date, source, and outcome.');
+    intro(article, 'Shipping near Hormuz remains hazardous. Negotiations continue.');
+    const s=section(article,'Where does it stand now?', 'Merchant shipping remains under pressure. Hormuz passage is contested, and negotiations have not produced a settlement.');
     s.dataset.overviewCurrentPosition = 'accepted-evidence';
     add(s,'p','', "Iran hasn't capitulated. It is still negotiating for the best deal it can obtain. Its original war aims remain unsettled.");
     add(s,'p','', 'Recent evidence places commercial shipping at the center of Iran’s immediate pressure campaign. Merchant-vessel attacks can disrupt trade and raise costs even without forcing a U.S. military withdrawal or proving that American bases are out of action. That describes the current evidence, not a claim that Iran has stopped all military-target attacks.');
@@ -382,6 +462,7 @@
       c.querySelector('.record-status')?.remove();
       if (c.dataset.orientationDomain === 'hormuz' || c.dataset.orientationDomain === 'diplomacy') eventEvidence(c, ['G3-TRUMP-REJECTS-IRAN-PROPOSAL-20260926','G3-SAUDI-UNGA-NAVIGATION-NO-TOLLS-20260926','G3-OMAN-IRAN-HORMUZ-MEETING-20260926']);
     });
+    roadToWar(article, context);
   }
 
   function actors(article) {
@@ -417,6 +498,7 @@
     card(g,'Sustained strikes and mounting losses','Repeated strikes, interceptions and infrastructure damage accumulated through the spring and summer.','SPRING–SUMMER');
     card(g,'Hormuz coercion and interim bargain','Iran used maritime disruption as leverage; the June MOU temporarily structured behavior but did not become a final settlement.','JUNE–AUGUST');
     card(g,'Renewed pressure and regional spillover','By September, Hormuz remained badly disrupted, Yemen fighting intensified, Saudi energy infrastructure was hit and talks were unsettled.','SEPTEMBER');
+    roadToWar(article, context);
   }
 
   function chronology(article) {
@@ -538,7 +620,7 @@
   }
 
   function losses(article, context) {
-    intro(article,'Military casualties and equipment losses are shown only from the accepted record. Merchant-vessel damage belongs in Shipping, not military equipment losses. Counts, claims and unknowns are separate.');
+    intro(article,'Military casualties and equipment losses. Merchant-vessel damage is listed under Shipping.');
     addClass(article,'guide-migrated-page guide-phase1-losses');
     const s=section(article,'No single reliable total','There is no reliable single number covering every side and every kind of equipment loss. Only matching, non-duplicate physical counts are added. Claims, estimates, mixed categories and unknown quantities stay separate.');
     addClass(s,'guide-summary-strip');
@@ -653,11 +735,11 @@
       map.addEventListener('guide:map-selection',event=>{
         const record=event.detail&&event.detail.record;
         const when=record&&(record.date||record.event_date||record.timeline?.date||record.event?.event_date);
-        selected.textContent=when?`SELECTION · ${when} · shared accepted date context only`:'SELECTION · accepted record';
+        selected.textContent=when?`SELECTION · ${when}`:'SELECTION';
       });
       map.before(strip);
       const note=add(article,'aside','scope-note hormuz-temporal-note');
-      add(note,'strong','','Cross-highlight = shared accepted context');
+      add(note,'strong','','Shared date');
       add(note,'p','','The timeline and economic indicators use their own source records.');
       map.after(note);
     }
@@ -665,8 +747,7 @@
 
   function shipping(article, context) {
     addClass(article, 'guide-migrated-page guide-shipping-page');
-    const shippingCutoff=context.model?.release?.current_osint_cutoff_display||'the accepted evidence cutoff';
-    intro(article,'Shipping in Hormuz remains dangerous. The record is accepted through '+shippingCutoff+'. Confirmed vessel damage, incident totals and military statements are listed by source and date.');
+    intro(article,'Shipping in Hormuz remains dangerous.');
 
     const summary=section(article,'Current maritime picture','Tracked traffic, physical passage and commercial or legal acceptance are separate facts.');
     addClass(summary,'guide-summary-strip');
@@ -772,8 +853,7 @@
 
   function economy(article, context) {
     intro(article,'Iran and the Gulf are under severe wartime economic pressure. The current picture comes from sanctions, trade and oil-flow evidence, damaged energy infrastructure, freight costs and shipping disruption—not one forecast chart.');
-    const economyCutoff=context.model?.release?.current_osint_cutoff_display||'the accepted evidence cutoff';
-    const s=section(article,'Current economic condition','Evidence accepted through '+economyCutoff+' shows financial sanctions and uneven trade, production, shipping and energy conditions. Forecasts, spot prices, oil futures, volume and war costs are not interchangeable.'),g=add(s,'div','orientation-grid');
+    const s=section(article,'Current economic condition','Financial sanctions, restricted trade and disrupted shipping continue to put pressure on Iran and the Gulf.'),g=add(s,'div','orientation-grid');
     const p=card(g,'Iran’s own figure','President Masoud Pezeshkian acknowledged sanctions and war effects and reported roughly a 35% fall in foreign trade. The percentage comes from the Iranian president and is not an independently audited figure.','AUG. 28');evidence(p,context,{ source_ids: ['SRC-F550DDD51246','SRC-5D32C7182EFF'] });
     const er=records(context.model,'gate3.economics');
     const nov9=er.find(r=>r.economic_id==='ECON-NOV09-BRENT-WTI-FUTURES-0830UTC');
@@ -952,7 +1032,7 @@
     ];
     const acceptedFor=(actor,goal)=>accepted.find(record=>record.actor===actor&&(objectiveKey(record.objective)===objectiveKey(goal)||objectiveKey(record.objective).includes(objectiveKey(goal))||objectiveKey(goal).includes(objectiveKey(record.objective))));
     const s=node(article.ownerDocument,'section','content-section objective-reader-results');s.dataset.publicObjectiveResults='true';add(s,'h2','','Goals and current results');
-    add(s,'p','section-note','Status color summarizes the public result: gray is open, amber is failing or partial, green is achieved, and red is failed or abandoned. Sources behind the accepted evidence remain available on every card.');
+    add(s,'p','section-note','Status color summarizes the public result: gray is open, amber is failing or partial, green is achieved, and red is failed or abandoned. ');
     const legend=add(s,'div','objective-status-legend');[['not-yet','Open'],['partial','Failing / Partial'],['success','Achieved'],['failure','Failed / Abandoned']].forEach(([family,label])=>add(legend,'span',`objective-status objective-status-${family}`,label));
     const split=add(s,'div','objective-split-grid');
     ['United States','Iran'].forEach(actor=>{
@@ -972,14 +1052,14 @@
         const currentPosition=currentSeries&&currentSeries.shifted_to||null;
         const chain=add(g,'aside','objective-position-history'); chain.dataset.positionHistory='iran';
         add(chain,'h4','','Iran’s stated position — current to original');
-        add(chain,'p','section-note','This runs backward from the current public position to the earlier position it replaced, then to the original war-end benchmark. The step label comes from the accepted record; a later position does not erase the earlier objective.');
+        add(chain,'p','section-note','This runs backward from the current public position to the earlier position it replaced, then to the original war-end benchmark. ');
         const list=add(chain,'ol','objective-position-chain');
         const addPositionSource=(host,id,fallbackDate,attribution)=>{const source=resolvePositionSource(id);if(!source.url)return;const meta=add(host,'p','objective-position-source');add(meta,'strong','',attribution||sourceAttribution(id));meta.append(context.documentObject.createTextNode(' · '+(source.date||fallbackDate||'')+' · '));const link=add(meta,'a','',source.title||source.publisher||id);link.href=source.url;link.target='_blank';link.rel='noopener noreferrer';};
         if(currentPosition){
           const item=add(list,'li','objective-position-step current'); item.dataset.positionStep='current';
           add(item,'span','objective-position-marker','Current position');
           add(item,'p','objective-position-copy',txt(currentPosition.text));
-          (currentPosition.source_ids||[]).forEach(id=>addPositionSource(item,id,currentPosition.date,'Speaker not named in accepted record — Iranian public negotiating position'));
+          (currentPosition.source_ids||[]).forEach(id=>addPositionSource(item,id,currentPosition.date,'Iranian public negotiating position'));
         }
         if(currentSeries&&currentSeries.said&&currentPosition){
           const item=add(list,'li','objective-position-step change'); item.dataset.positionStep=objectiveKey(currentSeries.assessment&&currentSeries.assessment.classification||currentSeries.status||'walkback');
@@ -989,7 +1069,7 @@
           const now=add(item,'p','objective-position-copy'); add(now,'strong','','To: '); now.append(context.documentObject.createTextNode(txt(currentPosition.text)));
           if(currentSeries.assessment&&currentSeries.assessment.text)add(item,'p','objective-position-why',txt(currentSeries.assessment.text));
           (currentSeries.said.source_ids||[]).forEach(id=>addPositionSource(item,id,currentSeries.said.date,txt(currentSeries.said.speaker)||'Iranian official position'));
-          (currentPosition.source_ids||[]).forEach(id=>addPositionSource(item,id,currentPosition.date,'Speaker not named in accepted record — later Iranian public negotiating position'));
+          (currentPosition.source_ids||[]).forEach(id=>addPositionSource(item,id,currentPosition.date,'later Iranian public negotiating position'));
         }
         {
           const item=add(list,'li','objective-position-step change objective-position-reversal'); item.dataset.positionStep='june-mou-reversal';
@@ -1133,6 +1213,8 @@
     if(k==='evidence.claims')claimChecks(article); if(k==='evidence.information')information(stage,article,route); if(k==='evidence.web_of_lies')webOfLiesCollection(article,route); if(k==='evidence.sources')sourceLibrary(article); if(k==='evidence.archive')archive(article);
     addRecentAcceptedEvidence(article,context,k);
     addRecentFuturesComparison(article,context,k);
+    // Preserve the approved overview order: current state, opening context, latest evidence.
+    // The road-to-war graphic extends the original historical section in place.
     connectMappedCards(article,k);
   }
 

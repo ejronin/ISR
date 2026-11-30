@@ -1,0 +1,125 @@
+{
+  "artifact_role": "WEB_OF_LIES_LINEAGE_PACKET",
+  "as_of": "2026-09-20T18:45:00-04:00",
+  "basis_paths": [
+    "data/lie-ledger-v2-evidence-adjudications.json",
+    "data/claims-forensics/lie-ledger-semantic-overlay-20260919.json"
+  ],
+  "claim_family_id": "CH-KUWAIT-DRONE-ATTRIBUTION-20261126",
+  "generation_mode": "CURRENT_CLAIMS_FORENSICS_CANONICAL_ANCHOR",
+  "information_events": [
+    {
+      "behavior_findings": [],
+      "canonical_claim_refs": [
+        "CI-CLM-MARANDI-KUWAIT-UKRAINE-20261126-P01",
+        "CLM-MARANDI-KUWAIT-UKRAINE-20261126",
+        "PROP-MARANDI-KUWAIT-UKRAINE-20261126"
+      ],
+      "canonical_combined_assessment": "UNRESOLVED; KNOWLEDGE NOT ESTABLISHED",
+      "carrier_profile_ids": [],
+      "claim_family_id": "CH-KUWAIT-DRONE-ATTRIBUTION-20261126",
+      "contrary_evidence_source_ids": [],
+      "correction_state": null,
+      "epistemic_posture": "CANONICAL_ADJUDICATION",
+      "event_id": "WOL-EVT-ANCHOR-CI_CLM_MARANDI_KUWAIT_UKRAINE_20261126_P01",
+      "event_type": "CANONICAL_CLAIM_ANCHOR",
+      "evidence_source_ids": [
+        "SRC-202611280040"
+      ],
+      "exact_statement": "Marandi suggested Ukraine likely carried out the Kuwait attack as a false flag.",
+      "first_observed_at": "2026-11-26",
+      "independently_sourced": null,
+      "lineage_roles": [
+        "ORIGINATES"
+      ],
+      "originating_claimant": "Seyed Mohammad Marandi",
+      "plain_english_verdict": "Claims Forensics records: UNRESOLVED; KNOWLEDGE NOT ESTABLISHED. Web of Lies preserves that adjudication as a canonical anchor and does not infer a stronger source-behavior, knowledge, or deception finding.",
+      "published_at": "2026-11-26",
+      "revenue_findings": [],
+      "source_id": "WOL-SRC-CLAIMANT-SEYED_MOHAMMAD_MARANDI",
+      "time_precision": "DATE_ONLY",
+      "translated_statement": null
+    },
+    {
+      "behavior_findings": [],
+      "canonical_claim_refs": [
+        "CI-CLM-SHEKARCHI-KUWAIT-FALSE-FLAG-20261126-P01",
+        "CLM-SHEKARCHI-KUWAIT-FALSE-FLAG-20261126",
+        "PROP-SHEKARCHI-KUWAIT-FALSE-FLAG-20261126"
+      ],
+      "canonical_combined_assessment": "UNRESOLVED; KNOWLEDGE NOT ESTABLISHED",
+      "carrier_profile_ids": [],
+      "claim_family_id": "CH-KUWAIT-DRONE-ATTRIBUTION-20261126",
+      "contrary_evidence_source_ids": [],
+      "correction_state": null,
+      "epistemic_posture": "CANONICAL_ADJUDICATION",
+      "event_id": "WOL-EVT-ANCHOR-CI_CLM_SHEKARCHI_KUWAIT_FALSE_FLAG_20261126_P01",
+      "event_type": "CANONICAL_CLAIM_ANCHOR",
+      "evidence_source_ids": [
+        "SRC-202611280045"
+      ],
+      "exact_statement": "Iranian armed forces denied conducting the Kuwait attack and described it as a false flag.",
+      "first_observed_at": "2026-11-26",
+      "independently_sourced": null,
+      "lineage_roles": [
+        "ORIGINATES"
+      ],
+      "originating_claimant": "Abolfazl Shekarchi",
+      "plain_english_verdict": "Claims Forensics records: UNRESOLVED; KNOWLEDGE NOT ESTABLISHED. Web of Lies preserves that adjudication as a canonical anchor and does not infer a stronger source-behavior, knowledge, or deception finding.",
+      "published_at": "2026-11-26",
+      "revenue_findings": [],
+      "source_id": "WOL-SRC-CLAIMANT-ABOLFAZL_SHEKARCHI",
+      "time_precision": "DATE_ONLY",
+      "translated_statement": null
+    }
+  ],
+  "notes": "Neutral current-ledger coverage anchor. public_ready=2; anchor_events=2; blocked_not_emitted=0. Anchor events are read-only Claims Forensics projections and never count as Hall incidents.",
+  "packet_id": "WOL-PKT-ANCHOR-CH_KUWAIT_DRONE_ATTRIBUTION_20261126-20260920",
+  "promotion_flags": [],
+  "relationships": [],
+  "schema_version": "1.0",
+  "source_profiles": [
+    {
+      "authenticity_class": "UNKNOWN",
+      "behavior_classes": [
+        "UNKNOWN"
+      ],
+      "canonical_actor_id": null,
+      "canonical_outlet_profile_id": null,
+      "canonical_source_ids": [
+        "SRC-202611280045"
+      ],
+      "classification_basis_event_ids": [],
+      "country_region": null,
+      "display_name": "Abolfazl Shekarchi",
+      "primary_platform": null,
+      "revenue_basis_event_ids": [],
+      "revenue_model": [
+        "UNKNOWN_REVENUE_MODEL"
+      ],
+      "source_entity_type": "UNKNOWN",
+      "source_id": "WOL-SRC-CLAIMANT-ABOLFAZL_SHEKARCHI"
+    },
+    {
+      "authenticity_class": "UNKNOWN",
+      "behavior_classes": [
+        "UNKNOWN"
+      ],
+      "canonical_actor_id": null,
+      "canonical_outlet_profile_id": null,
+      "canonical_source_ids": [
+        "SRC-202611280040"
+      ],
+      "classification_basis_event_ids": [],
+      "country_region": null,
+      "display_name": "Seyed Mohammad Marandi",
+      "primary_platform": null,
+      "revenue_basis_event_ids": [],
+      "revenue_model": [
+        "UNKNOWN_REVENUE_MODEL"
+      ],
+      "source_entity_type": "UNKNOWN",
+      "source_id": "WOL-SRC-CLAIMANT-SEYED_MOHAMMAD_MARANDI"
+    }
+  ]
+}
