@@ -180,9 +180,8 @@ async function loadDirectRoute(cdp, route) {
         assert(cards.ids.length >= 1 && cards.ids.length <= 3, `accepted records missing on ${route.key}`);
         assert.equal(new Set(cards.ids).size, cards.ids.length, `duplicate public accepted record on ${route.key}`);
         assert(cards.evidenceDrawerCount > 0, `source evidence missing from ${route.key}`);
-        assert(cards.text.includes('last full evidence-review cutoff is') &&
-          cards.text.includes('gaps in the intervening dates are checked'),
-          `last complete review date and current coverage gaps missing on ${route.key}`);
+        assert(!/full evidence-review cutoff|gaps in the intervening dates|source-linked report|await review|being added individually/i.test(cards.text),
+          `internal update notation leaked into ${route.key}`);
         assert(!cards.text.includes('CORE_WARTIME_EVENT'), `machine event type leaked into ${route.key}`);
       }
       if (route.key === 'hormuz.economy') {
@@ -366,7 +365,26 @@ async function loadDirectRoute(cdp, route) {
       latest: document.querySelectorAll('.compact-record-list .chronology-card').length,
       metrics: document.querySelectorAll('.metric-card').length
     }))()`);
-    assert.match(overview.text, /How the conflict opened/);
+    const opening = await cdp.eval(`(() => {
+      const section = document.querySelector('[data-road-to-war]');
+      return section ? {
+        title: section.querySelector('h2')?.textContent,
+        id: section.id,
+        eventIds: [...section.querySelectorAll('.road-to-war-event')].map(row => row.dataset.eventId),
+        drawerCount: section.querySelectorAll('.road-to-war-event .evidence-drawer').length,
+        missingSourceLinks: [...section.querySelectorAll('.road-to-war-event')].filter(row => !row.querySelector('.evidence-drawer .source-link-list a[href^="https://"], .evidence-drawer .source-link-list a[href^="http://"]')).map(row => row.dataset.eventId)
+      } : null;
+    })()`);
+    assert(opening, 'registered road-to-war chronology must render on the overview');
+    assert.equal(opening.title, 'How the war started');
+    assert.equal(opening.id, 'conflict-opening', 'opening section must retain its deep link');
+    for (const id of ['PRE-20260130-CENTCOM-NAVIGATION-WARNING', 'PRE-20260203-IRGC-STENA-IMPERATIVE-THREAT', 'PRE-20260217-HORMUZ-RESTRICTION-ANNOUNCEMENT', 'PRE-20260219-US-NEGOTIATION-WINDOW', 'EV-20260228-001']) {
+      assert(opening.eventIds.includes(id), 'road-to-war event missing: ' + id);
+    }
+    assert.equal(opening.drawerCount, opening.eventIds.length, 'each opening event must expose evidence');
+    assert.equal(opening.eventIds.length, 20, 'full road-to-war chronology must render');
+    assert.deepEqual(opening.missingSourceLinks, [], 'each event must contain a resolved external source link');
+    assert.equal(new Set(opening.eventIds).size, opening.eventIds.length, 'opening chain contains a duplicate event');
     assert.match(overview.text, /Where things stand now/);
     assert.match(overview.text, /Where to go next/);
     assert.match(overview.text, /The June MOU is no longer in force; negotiations continue/);
