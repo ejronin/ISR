@@ -363,9 +363,18 @@ async function routeKey(cdp, key) { return route(cdp, ia.ROUTES.get(key)); }
       nuclear: Boolean(document.querySelector('[data-agreement-id="AGR-US-IRN-14POINT-MOU-2026"] a[href^="#/diplomacy/nuclear/"]')),
       text: document.querySelector('main')?.innerText || ''
     }))()`);
-    assert.equal(agreements.ids.length, 8);
-    assert.equal(new Set(agreements.ids).size, 8);
-    assert(agreements.formalized > 0 && agreements.formalized < 8);
+    const expectedAgreements = new Map();
+    for (const key of ['ledger.agreements', 'gate3.agreements']) {
+      for (const record of ia.recordArray(ia.modelData(model, key))) {
+        const id = record.agreement_id || record.id;
+        assert(id, 'every accepted agreement must have a stable identity');
+        expectedAgreements.set(id, { ...(expectedAgreements.get(id) || {}), ...record });
+      }
+    }
+    assert(expectedAgreements.size >= 8, 'historical agreement inventory regressed');
+    assert.deepEqual([...agreements.ids].sort(), [...expectedAgreements.keys()].sort(), 'every accepted agreement must render exactly once');
+    assert.equal(agreements.formalized, [...expectedAgreements.values()].filter(record => Boolean(record.signed_or_formalized_date)).length, 'formalized status must agree with the accepted record');
+    assert(agreements.formalized > 0 && agreements.formalized < agreements.ids.length);
     assert(agreements.proposalStates > 0, 'Talks must visibly retain at least one non-formalized proposal-state agreement');
     assert(agreements.evidence > 0);
     assert.equal(agreements.mou, true);
@@ -386,7 +395,7 @@ async function routeKey(cdp, key) { return route(cdp, ia.ROUTES.get(key)); }
     const externalResources = await cdp.eval(`performance.getEntriesByType('resource').map(entry => entry.name).filter(url => { try { return new URL(url).origin !== location.origin; } catch (_) { return true; } })`);
     assert.deepEqual(externalResources, [], `runtime made external requests: ${externalResources.join(', ')}`);
 
-    console.log('browser public parity Batch 3: PASS - 27 owners, enforceable consumer coverage, broad/record-driven geography, three corridor modes, GCC/Iran forecast context, Arctic boundary, 14-state alignment, strike effects, eight agreements, merchant cross-links, accessibility, and responsive behavior verified');
+    console.log('browser public parity Batch 3: PASS - 27 owners, enforceable consumer coverage, broad/record-driven geography, three corridor modes, GCC/Iran forecast context, Arctic boundary, 14-state alignment, strike effects, complete accepted agreement inventory, merchant cross-links, accessibility, and responsive behavior verified');
   } finally {
     cdp.close();
   }
