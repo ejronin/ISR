@@ -1,0 +1,438 @@
+{
+  "schema_version": "2.0",
+  "status": "ACCEPTED",
+  "packet_id": "UPD-20261130-EVENING-AND-NOV13-15-BACKFILL",
+  "known_at": "2026-11-30T22:25:00Z",
+  "evidence_cutoff": "2026-11-12T13:00:00+00:00",
+  "summary": "Source-qualified November 30 evening developments and November 13–15 historical backfill. No full-window coverage advance.",
+  "sources": [
+    {
+      "source_id": "SRC-202611300023",
+      "outlet": "JMIC",
+      "published_date": "2026-11-29",
+      "url": "https://www.ukmto.org/-/media/ukmto/products/jmic_advisory_update_118_29-nov.pdf",
+      "source_role": "PRIMARY_MARITIME_ADVISORY",
+      "title": "JMIC Update 118"
+    },
+    {
+      "source_id": "SRC-202611300024",
+      "outlet": "Associated Press",
+      "published_date": "2026-11-30",
+      "url": "https://apnews.com/article/5d49d292fa11694f31e006229b9d51c9",
+      "source_role": "INDEPENDENT_STATEMENT_CARRIER",
+      "title": "November 30 live news report"
+    },
+    {
+      "source_id": "SRC-202611300025",
+      "outlet": "CNN via WSVN",
+      "published_date": "2026-11-30",
+      "url": "https://wsvn.com/news/us-world/iran-threatens-economic-crisis/",
+      "source_role": "DIRECT_INTERVIEW_CARRIER",
+      "title": "Interview with Mohsen Rezaei"
+    },
+    {
+      "source_id": "SRC-202611300026",
+      "outlet": "Reuters",
+      "published_date": "2026-11-30",
+      "url": "https://www.reuters.com/business/energy/tehran-plans-daily-power-cuts-iran-faces-energy-shortages-2026-11-30/",
+      "source_role": "INDEPENDENT_REPORT",
+      "title": "Tehran plans daily power cuts"
+    },
+    {
+      "source_id": "SRC-202611300027",
+      "outlet": "Associated Press",
+      "published_date": "2026-11-30",
+      "url": "https://apnews.com/article/6b634af6528c5725cbc7a65c5f1d9434",
+      "source_role": "INDEPENDENT_REPORT",
+      "title": "Iran energy and bread shortages"
+    },
+    {
+      "source_id": "SRC-202611300028",
+      "outlet": "Amiri Diwan, Qatar",
+      "published_date": "2026-11-13",
+      "url": "https://www.diwan.gov.qa/briefing-room/news/foreign-visits/2026/november/13/hh-the-amir-and-turkish-president-sign-joint-defense-agreement?sc_lang=en",
+      "source_role": "PRIMARY_OFFICIAL_STATEMENT",
+      "title": "Qatar and Türkiye sign mutual defence agreement"
+    },
+    {
+      "source_id": "SRC-202611300029",
+      "outlet": "Ministry of Foreign Affairs, Türkiye",
+      "published_date": "2026-11-13",
+      "url": "https://www.mfa.gov.tr/turkiye-cumhuriyeti-ile-katar-devleti-arasinda-yuksek-stratejik-komite-on-ikinci-toplantisi-ortak-bildirisi--13-kasim-2026.en.mfa",
+      "source_role": "PRIMARY_JOINT_COMMUNIQUE",
+      "title": "Joint communiqué of the twelfth Türkiye–Qatar strategic committee"
+    },
+    {
+      "source_id": "SRC-202611300030",
+      "outlet": "Reuters",
+      "published_date": "2026-11-14",
+      "url": "https://www.reuters.com/world/middle-east/trump-tells-advisers-he-may-hold-off-iran-attacks-barring-new-provocations-2026-11-14/",
+      "source_role": "ATTRIBUTED_REPORT",
+      "title": "Reported conditional restraint discussions"
+    },
+    {
+      "source_id": "SRC-202611300031",
+      "outlet": "Reuters via Business Recorder",
+      "published_date": "2026-11-15",
+      "url": "https://www.brecorder.com/news/amp/40449028",
+      "source_role": "MARKET_REPORT",
+      "title": "Gulf bourses slide"
+    },
+    {
+      "source_id": "SRC-202611300032",
+      "outlet": "Associated Press via The Journal",
+      "published_date": "2026-11-14",
+      "url": "https://www.the-journal.com/articles/associated-press/israeli-drone-strike-kills-2-palestinians-in-gaza-and-other-mideast-news/",
+      "source_role": "INDEPENDENT_STATEMENT_CARRIER",
+      "title": "November 14 Gaza and Hormuz reporting"
+    }
+  ],
+  "events": [
+    {
+      "event_id": "EVT-20261129-JMIC-118-MARITIME-SUMMARY",
+      "event_date": "2026-11-29",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "STATE_SNAPSHOT",
+      "event_type": "MARITIME_SECURITY",
+      "strike_countable": false,
+      "summary": "JMIC Update 118 reported 17 tankers struck in Hormuz since November 1 and no confirmed mine-strike attribution. It reported that the Bab el-Mandeb remained open to commercial traffic.",
+      "source_ids": [
+        "SRC-202611300023"
+      ],
+      "game_knowledge_time": "2026-11-30T22:25:00Z"
+    },
+    {
+      "event_id": "EVT-20261128-MARSA-VIRGO-HIJACK-RELEASE",
+      "event_date": "2026-11-28",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "STATE_SNAPSHOT",
+      "event_type": "MARITIME_SECURITY",
+      "strike_countable": false,
+      "summary": "JMIC reported the container ship Marsa Virgo was boarded by armed persons in the Gulf of Aden. The boarders subsequently left and the crew was safe.",
+      "source_ids": [
+        "SRC-202611300023"
+      ],
+      "game_knowledge_time": "2026-11-30T22:25:00Z"
+    },
+    {
+      "event_id": "EVT-20261130-UKMTO-LATE-NOV28-INCIDENT-REPORTS",
+      "event_date": "2026-11-30",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "STATE_SNAPSHOT",
+      "event_type": "MARITIME_SECURITY",
+      "strike_countable": false,
+      "summary": "UKMTO reported two additional November 28 attacks on November 30: one involving a tanker and one involving a tug. No casualties were reported. These reports postdate the JMIC November 29 snapshot.",
+      "source_ids": [
+        "SRC-202611300024"
+      ],
+      "game_knowledge_time": "2026-11-30T22:25:00Z"
+    },
+    {
+      "event_id": "EVT-20261130-OIL-MONTH-END-SETTLEMENT",
+      "event_date": "2026-11-30",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "STATE_SNAPSHOT",
+      "event_type": "ECONOMIC_SNAPSHOT",
+      "strike_countable": false,
+      "summary": "Reuters reported the final November oil-market settlement: the more active February Brent futures contract closed at $90.44 per barrel and WTI at $82.40. Brent fell nearly 19% in November and WTI nearly 21%.",
+      "source_ids": [
+        "SRC-202611300008"
+      ],
+      "game_knowledge_time": "2026-11-30T22:25:00Z"
+    },
+    {
+      "event_id": "EVT-20261130-IRAN-ENERGY-SHORTAGES",
+      "event_date": "2026-11-30",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "STATE_SNAPSHOT",
+      "event_type": "ECONOMIC_SNAPSHOT",
+      "strike_countable": false,
+      "summary": "Iranian electricity authorities announced planned daily power cuts in Tehran. Iranian gas officials warned that heating-gas restrictions could affect multiple provinces without lower consumption. AP and Reuters also reported shortages and interruptions affecting households and businesses.",
+      "source_ids": [
+        "SRC-202611300026",
+        "SRC-202611300027"
+      ],
+      "game_knowledge_time": "2026-11-30T22:25:00Z"
+    },
+    {
+      "event_id": "EVT-20261130-REZAEI-ECONOMIC-THREAT",
+      "event_date": "2026-11-30",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "DIPLOMATIC_OR_POLICY_EVENT",
+      "event_type": "DIPLOMATIC_OR_POLICY_EVENT",
+      "strike_countable": false,
+      "summary": "Iranian national security chief Mohsen Rezaei threatened severe economic consequences for the United States if full-scale hostilities resumed. He acknowledged Iran's currency and price crisis and said Iran was preparing to break the blockade.",
+      "source_ids": [
+        "SRC-202611300024",
+        "SRC-202611300025"
+      ],
+      "game_knowledge_time": "2026-11-30T22:25:00Z"
+    },
+    {
+      "event_id": "EVT-20261113-QATAR-TURKIYE-MUTUAL-DEFENCE",
+      "event_date": "2026-11-13",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "DIPLOMATIC_OR_POLICY_EVENT",
+      "event_type": "DIPLOMATIC_OR_POLICY_EVENT",
+      "strike_countable": false,
+      "summary": "Qatar and Türkiye signed a mutual defence agreement. Their joint communiqué affirmed a unified stance against external armed attack on either party and called for the Houthis to stop attacks and resume the political process.",
+      "source_ids": [
+        "SRC-202611300028",
+        "SRC-202611300029"
+      ],
+      "game_knowledge_time": "2026-11-30T22:25:00Z"
+    },
+    {
+      "event_id": "EVT-20261114-US-CONDITIONAL-RESTRAINT-REPORT",
+      "event_date": "2026-11-14",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "DIPLOMATIC_OR_POLICY_EVENT",
+      "event_type": "DIPLOMATIC_OR_POLICY_EVENT",
+      "strike_countable": false,
+      "summary": "Reuters reported that Trump had privately indicated he might withhold additional attacks absent new Iranian or Houthi provocations, citing three people familiar with the discussions.",
+      "source_ids": [
+        "SRC-202611300030"
+      ],
+      "game_knowledge_time": "2026-11-30T22:25:00Z"
+    },
+    {
+      "event_id": "EVT-20261115-GULF-EQUITIES-DECLINE",
+      "event_date": "2026-11-15",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "STATE_SNAPSHOT",
+      "event_type": "ECONOMIC_SNAPSHOT",
+      "strike_countable": false,
+      "summary": "Reuters reported most Gulf equity markets closed lower on November 15 amid maritime disruption and regional conflict.",
+      "source_ids": [
+        "SRC-202611300031"
+      ],
+      "game_knowledge_time": "2026-11-30T22:25:00Z"
+    },
+    {
+      "event_id": "EVT-20261114-JABALIYA-CASUALTY-ATTRIBUTION",
+      "event_date": "2026-11-14",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "RELATED_THEATER_CONTEXT",
+      "event_type": "REGIONAL_CONFLICT",
+      "strike_countable": false,
+      "summary": "Hospital officials reported Palestinian casualties after a drone strike in Jabaliya. Israel said it targeted Hamas militants.",
+      "source_ids": [
+        "SRC-202611300032"
+      ],
+      "game_knowledge_time": "2026-11-30T22:25:00Z"
+    }
+  ],
+  "entities": [
+    {
+      "entity_type": "shipping",
+      "entity_id": "SHIP-20261129-JMIC-118-MARITIME-SUMMARY",
+      "mode": "add",
+      "record": {
+        "shipping_id": "SHIP-20261129-JMIC-118-MARITIME-SUMMARY",
+        "date": "2026-11-29",
+        "knowledge_time": "2026-11-30T22:25:00Z",
+        "source_ids": [
+          "SRC-202611300023"
+        ],
+        "event_refs": [
+          "EVT-20261129-JMIC-118-MARITIME-SUMMARY"
+        ],
+        "observed_state": "JMIC Update 118 reported 17 tankers struck in Hormuz since November 1 and no confirmed mine-strike attribution. It reported that the Bab el-Mandeb remained open to commercial traffic.",
+        "metric": "JMIC confirmed tanker attacks and maritime passage status",
+        "reported_tankers_struck_since_nov1": 17,
+        "report_date": "2026-11-29"
+      }
+    },
+    {
+      "entity_type": "shipping",
+      "entity_id": "SHIP-20261128-MARSA-VIRGO-HIJACK-RELEASE",
+      "mode": "add",
+      "record": {
+        "shipping_id": "SHIP-20261128-MARSA-VIRGO-HIJACK-RELEASE",
+        "date": "2026-11-28",
+        "knowledge_time": "2026-11-30T22:25:00Z",
+        "source_ids": [
+          "SRC-202611300023"
+        ],
+        "event_refs": [
+          "EVT-20261128-MARSA-VIRGO-HIJACK-RELEASE"
+        ],
+        "observed_state": "JMIC reported the container ship Marsa Virgo was boarded by armed persons in the Gulf of Aden. The boarders subsequently left and the crew was safe."
+      }
+    },
+    {
+      "entity_type": "shipping",
+      "entity_id": "SHIP-20261130-UKMTO-LATE-NOV28-INCIDENT-REPORTS",
+      "mode": "add",
+      "record": {
+        "shipping_id": "SHIP-20261130-UKMTO-LATE-NOV28-INCIDENT-REPORTS",
+        "date": "2026-11-30",
+        "knowledge_time": "2026-11-30T22:25:00Z",
+        "source_ids": [
+          "SRC-202611300024"
+        ],
+        "event_refs": [
+          "EVT-20261130-UKMTO-LATE-NOV28-INCIDENT-REPORTS"
+        ],
+        "observed_state": "UKMTO reported two additional November 28 attacks on November 30: one involving a tanker and one involving a tug. No casualties were reported. These reports postdate the JMIC November 29 snapshot."
+      }
+    },
+    {
+      "entity_type": "economic",
+      "entity_id": "ECON-20261130-OIL-MONTH-END-SETTLEMENT",
+      "mode": "add",
+      "record": {
+        "economic_id": "ECON-20261130-OIL-MONTH-END-SETTLEMENT",
+        "date": "2026-11-30",
+        "knowledge_time": "2026-11-30T22:25:00Z",
+        "source_ids": [
+          "SRC-202611300008"
+        ],
+        "event_refs": [
+          "EVT-20261130-OIL-MONTH-END-SETTLEMENT"
+        ],
+        "observed_state": "Reuters reported the final November oil-market settlement: the more active February Brent futures contract closed at $90.44 per barrel and WTI at $82.40. Brent fell nearly 19% in November and WTI nearly 21%.",
+        "metric": "November 30 oil futures settlements",
+        "brent_february_usd_per_bbl": 90.44,
+        "wti_usd_per_bbl": 82.4,
+        "measurement_basis": "Reuters settlement report; not spot price"
+      }
+    },
+    {
+      "entity_type": "economic",
+      "entity_id": "ECON-20261130-IRAN-ENERGY-SHORTAGES",
+      "mode": "add",
+      "record": {
+        "economic_id": "ECON-20261130-IRAN-ENERGY-SHORTAGES",
+        "date": "2026-11-30",
+        "knowledge_time": "2026-11-30T22:25:00Z",
+        "source_ids": [
+          "SRC-202611300026",
+          "SRC-202611300027"
+        ],
+        "event_refs": [
+          "EVT-20261130-IRAN-ENERGY-SHORTAGES"
+        ],
+        "observed_state": "Iranian electricity authorities announced planned daily power cuts in Tehran. Iranian gas officials warned that heating-gas restrictions could affect multiple provinces without lower consumption. AP and Reuters also reported shortages and interruptions affecting households and businesses.",
+        "metric": "Iran domestic energy supply and household shortages"
+      }
+    },
+    {
+      "entity_type": "diplomacy",
+      "entity_id": "DIP-20261130-REZAEI-ECONOMIC-THREAT",
+      "mode": "add",
+      "record": {
+        "diplomacy_id": "DIP-20261130-REZAEI-ECONOMIC-THREAT",
+        "date": "2026-11-30",
+        "knowledge_time": "2026-11-30T22:25:00Z",
+        "source_ids": [
+          "SRC-202611300024",
+          "SRC-202611300025"
+        ],
+        "event_refs": [
+          "EVT-20261130-REZAEI-ECONOMIC-THREAT"
+        ],
+        "observed_state": "Iranian national security chief Mohsen Rezaei threatened severe economic consequences for the United States if full-scale hostilities resumed. He acknowledged Iran's currency and price crisis and said Iran was preparing to break the blockade."
+      }
+    },
+    {
+      "entity_type": "agreement",
+      "entity_id": "AGR-20261113-QATAR-TURKIYE-MUTUAL-DEFENCE",
+      "mode": "add",
+      "record": {
+        "agreement_id": "AGR-20261113-QATAR-TURKIYE-MUTUAL-DEFENCE",
+        "date": "2026-11-13",
+        "knowledge_time": "2026-11-30T22:25:00Z",
+        "source_ids": [
+          "SRC-202611300028",
+          "SRC-202611300029"
+        ],
+        "event_refs": [
+          "EVT-20261113-QATAR-TURKIYE-MUTUAL-DEFENCE"
+        ],
+        "observed_state": "Qatar and Türkiye signed a mutual defence agreement. Their joint communiqué affirmed a unified stance against external armed attack on either party and called for the Houthis to stop attacks and resume the political process.",
+        "parties": [
+          "Qatar",
+          "Türkiye"
+        ],
+        "status": "SIGNED",
+        "agreement_name": "Qatar–Türkiye Mutual Defence Agreement",
+        "name": "Qatar–Türkiye Mutual Defence Agreement",
+        "agreement_type": "BILATERAL_MUTUAL_DEFENSE",
+        "signed_or_formalized_date": "2026-11-13",
+        "formalization_or_signature_date": "2026-11-13",
+        "origin_date": "2026-11-13",
+        "origin_date_precision": "DATE_ONLY",
+        "war_status": "WARTIME",
+        "effective_date": null,
+        "implementation_start": null,
+        "us_role": "NOT_A_SIGNATORY",
+        "iran_role": "NOT_A_SIGNATORY",
+        "us_role_categories": [
+          "NO_DOCUMENTED_ROLE"
+        ],
+        "relationship_to_us_linked_security_structure": "NO_DEMONSTRATED_REPLACEMENT_OF_EXISTING_US_LINKED_RELATIONSHIPS",
+        "replaces_us_linked_arrangement": false,
+        "supplements_us_linked_arrangement": false,
+        "coexists_with_us_linked_arrangement": false,
+        "no_demonstrated_effect_on_us_linked_arrangement": true,
+        "current_assessment": "SIGNED",
+        "what_it_proves": "The two governments signed a mutual defence agreement on November 13.",
+        "related_agreement_refs": [],
+        "relevant_drawdown_or_event_refs": [
+          "EVT-20261113-QATAR-TURKIYE-MUTUAL-DEFENCE"
+        ],
+        "regional_corroboration_source_ids": [
+          "SRC-202611300028",
+          "SRC-202611300029"
+        ]
+      }
+    },
+    {
+      "entity_type": "diplomacy",
+      "entity_id": "DIP-20261114-US-CONDITIONAL-RESTRAINT-REPORT",
+      "mode": "add",
+      "record": {
+        "diplomacy_id": "DIP-20261114-US-CONDITIONAL-RESTRAINT-REPORT",
+        "date": "2026-11-14",
+        "knowledge_time": "2026-11-30T22:25:00Z",
+        "source_ids": [
+          "SRC-202611300030"
+        ],
+        "event_refs": [
+          "EVT-20261114-US-CONDITIONAL-RESTRAINT-REPORT"
+        ],
+        "observed_state": "Reuters reported that Trump had privately indicated he might withhold additional attacks absent new Iranian or Houthi provocations, citing three people familiar with the discussions."
+      }
+    },
+    {
+      "entity_type": "economic",
+      "entity_id": "ECON-20261115-GULF-EQUITIES-DECLINE",
+      "mode": "add",
+      "record": {
+        "economic_id": "ECON-20261115-GULF-EQUITIES-DECLINE",
+        "date": "2026-11-15",
+        "knowledge_time": "2026-11-30T22:25:00Z",
+        "source_ids": [
+          "SRC-202611300031"
+        ],
+        "event_refs": [
+          "EVT-20261115-GULF-EQUITIES-DECLINE"
+        ],
+        "observed_state": "Reuters reported most Gulf equity markets closed lower on November 15 amid maritime disruption and regional conflict.",
+        "metric": "Gulf equity market closing direction"
+      }
+    }
+  ],
+  "narrative_claims": [],
+  "upstream_provenance": {
+    "locker_artifacts": [
+      "data/evidence-integration/atlas-evening-source-review-20261130.noncanonical.json",
+      "data/evidence-integration/rook-evidence-locker-sweep-20261114T1200ET.json",
+      "data/evidence-integration/rook-evidence-locker-sweep-20261115T0000ET.json",
+      "data/evidence-integration/rook-evidence-locker-sweep-20261115T1200ET.json"
+    ],
+    "scope": "SELECTIVE_SOURCE_QUALIFIED_ACCEPTANCE",
+    "notes": "Reviewed primary Qatar and Türkiye statements, JMIC report text, contemporary Reuters/AP and CNN interview. Source limitations retained in review record. No fabricated physical strike, casualty or aggregate tally. Preserve source identities and historical coverage horizon."
+  }
+}
