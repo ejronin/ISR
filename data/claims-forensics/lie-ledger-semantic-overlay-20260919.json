@@ -1,10 +1,10 @@
 {
   "artifact_role": "CLAIMS_FORENSICS_LIE_LEDGER_SEMANTIC_OVERLAY",
   "schema_version": "1.0",
-  "overlay_version": "ATLAS-CLAIMS-FORENSICS-20261129-12",
+  "overlay_version": "ATLAS-CLAIMS-FORENSICS-20261130-13",
   "authority": "INFORMATION_CLAIMS_AND_FORENSIC_ADJUDICATION",
   "contract_path": "docs/LIE_LEDGER_LOGIC_AUTHORITY_CONTRACT.md",
-  "effective_date": "2026-11-29",
+  "effective_date": "2026-11-30",
   "purpose": "Apply the completed full-ledger Claims Forensics adjudication after source qualification, including Sep. 20 source-promotion consumption for three previously held control cases, without reopening unrelated adjudications.",
   "rules": {
     "top_level_unit": "NARRATIVE_CHAIN",
@@ -717,17 +717,69 @@
       "public_include_in_accusation_count": true,
       "event_title": "Iranian claims of Hormuz tanker mine strikes",
       "event_baseline": "JMIC confirmed attacks on tankers but had no confirmation of the Iranian mine-strike claims as of November 26.",
-      "terminal_event_state": "JMIC confirmed attacks on tankers but had no confirmation of the Iranian mine-strike claims as of November 26.",
-      "plain_english_summary": "JMIC confirmed attacks on tankers but had no confirmation of the Iranian mine-strike claims as of November 26.",
+      "terminal_event_state": "Iran reported further tanker mine strikes on November 29. CENTCOM reported thwarting a mine-laying attempt. No independent vessel-level evidence confirms the new mine-strike claims.",
+      "plain_english_summary": "Iran reported further tanker mine strikes on November 29. CENTCOM reported thwarting a mine-laying attempt. No independent vessel-level evidence confirms the new mine-strike claims.",
       "how_we_know": [
         "Reuters carried the Iranian mine assertion.",
-        "The JMIC incident record identified an unknown projectile rather than a verified mine."
+        "The JMIC incident record identified an unknown projectile rather than a verified mine.",
+        "The November 29 Iranian statements report two or three tankers; the reports do not establish distinct hulls or mine damage. CENTCOM's November 29 statement describes its separate interdiction."
       ],
       "branches": [
         "SOURCE_STATEMENT",
         "OBSERVED_EVIDENCE"
       ],
       "open_evidence_gaps": []
+    },
+    "CH-IRAN-FISHING-BOAT-ATTRIBUTION-20261129": {
+      "classification": "ACCUSATION_CHAIN",
+      "public_title": "Iranian attribution of the November 29 fishing-boat strike",
+      "public_finding": {
+        "key": "unresolved",
+        "label": "Unsupported"
+      },
+      "lie_ledger_accusation": true,
+      "public_include_in_accusation_count": true,
+      "event_title": "Iranian attribution of the November 29 fishing-boat strike",
+      "event_baseline": "The Iranian Army's attribution is unsupported by independent incident evidence. The reported strike and its alleged perpetrator must remain separate.",
+      "terminal_event_state": "The Iranian Army's attribution is unsupported by independent incident evidence. The reported strike and its alleged perpetrator must remain separate.",
+      "plain_english_summary": "The Iranian Army's attribution is unsupported by independent incident evidence. The reported strike and its alleged perpetrator must remain separate.",
+      "how_we_know": [
+        "Tasnim carried the Iranian Army statement.",
+        "AFP reported the Iranian allegation; its report did not independently establish U.S. attribution."
+      ],
+      "branches": [
+        "SOURCE_STATEMENT",
+        "OBSERVED_EVIDENCE"
+      ],
+      "open_evidence_gaps": [
+        "Independently authenticated incident evidence and an operational record identifying or excluding U.S. involvement."
+      ]
+    },
+    "CH-IRAN-STARLINK-MILITARY-USE-20261128": {
+      "classification": "ACCUSATION_CHAIN",
+      "public_title": "Iranian military use of Starlink",
+      "public_finding": {
+        "key": "unresolved",
+        "label": "Unsupported"
+      },
+      "lie_ledger_accusation": true,
+      "public_include_in_accusation_count": true,
+      "event_title": "Iranian military use of Starlink",
+      "event_baseline": "The original allegation is disputed. The underlying report and independent terminal-use evidence have not been made publicly available; neither the allegation nor the denial establishes the operational fact.",
+      "terminal_event_state": "The original allegation is disputed. The underlying report and independent terminal-use evidence have not been made publicly available; neither the allegation nor the denial establishes the operational fact.",
+      "plain_english_summary": "The original allegation is disputed. The underlying report and independent terminal-use evidence have not been made publicly available; neither the allegation nor the denial establishes the operational fact.",
+      "how_we_know": [
+        "The Washington Post published the allegation citing a classified report and people familiar with the matter.",
+        "SpaceX rejected the allegation.",
+        "The Pentagon said it had no record of the cited CENTCOM report."
+      ],
+      "branches": [
+        "SOURCE_STATEMENT",
+        "OBSERVED_EVIDENCE"
+      ],
+      "open_evidence_gaps": [
+        "Authenticated underlying government documentation or independent evidence of the claimed military use, or evidence conclusively excluding it."
+      ]
     }
   },
   "narrative_family_overrides": {
@@ -6087,6 +6139,229 @@
       "publication_blockers": [],
       "rationale": "The renewed carrier-hit claim contradicts the existing adjudicated carrier record and the Navy's operational history. Irani's individual knowledge is not established by the available evidence.",
       "parent_claim_instance_id": "CI-CL-LINCOLN"
+    },
+    {
+      "claim_id": "CLM-IRGC-NOV29-TANKER-MINE-CLAIM-20261129",
+      "claim_instance_id": "CI-CLM-IRGC-NOV29-TANKER-MINE-CLAIM-20261129-P01",
+      "original_claim_id": "CLM-IRGC-NOV29-TANKER-MINE-CLAIM-20261129",
+      "proposition_id": "PROP-IRGC-NOV29-TANKER-MINE-CLAIM-20261129",
+      "chain_id": "CH-IRGC-HORMUZ-MINE-CLAIMS-20261125",
+      "actor": "IRGC Navy",
+      "claimant_type": "OFFICIAL_MILITARY_CLAIM",
+      "actor_role": "ORIGINATOR",
+      "claim": "The IRGC said two more tankers struck mines and caught fire in Hormuz.",
+      "source_proposition": "The IRGC said two more tankers struck mines and caught fire in Hormuz.",
+      "proposition": "The two additional reported November 29 tanker incidents were caused by naval mines.",
+      "proposition_axis": "FACTUAL_ASSERTION",
+      "proposition_fidelity": "SOURCE_EQUIVALENT",
+      "truth_adjudication": "UNRESOLVED",
+      "truth_qualifier": "MATERIAL_FACT_NOT_INDEPENDENTLY_ESTABLISHED",
+      "knowledge_judgment": "NOT_ASSESSABLE",
+      "combined_assessment": "UNRESOLVED; KNOWLEDGE NOT ESTABLISHED",
+      "denominator_class": "UNIQUE_ATOMIC_PROPOSITION",
+      "counts_as_unique_proposition": true,
+      "observed_facts": [
+        "IRGC statements reported two incidents; another naval report claimed three.",
+        "CENTCOM reported a thwarted mine-laying attempt and stated primary international transit routes were clear.",
+        "The vessel identities, incident overlap and damage mechanism have not been independently established."
+      ],
+      "analytic_inference": "The asserted mine causation is unconfirmed. The claims are not additive to earlier counts or to each other.",
+      "knowledge_indicators": [],
+      "credible_alternatives": [],
+      "comparative_assessment": "The asserted mine causation is unconfirmed. The claims are not additive to earlier counts or to each other.",
+      "narrative_function": "Operational attribution claim",
+      "confidence": "MODERATE",
+      "falsifier": [
+        "Authenticated hull identities, incident reports and damage analysis confirming or excluding mine causation."
+      ],
+      "evidence_support": {
+        "what_was_said": [
+          "SRC-202611300018",
+          "SRC-202611300014"
+        ],
+        "factual_baseline": [
+          "SRC-202611300001",
+          "SRC-202611300007",
+          "SRC-202611300012"
+        ],
+        "contemporaneous_state": [
+          "SRC-202611300001",
+          "SRC-202611300007",
+          "SRC-202611300012"
+        ],
+        "knowledge_access": [],
+        "knowledge_indicators": [],
+        "contrary_evidence": [],
+        "corrections": [],
+        "repetitions": [],
+        "credible_alternative": [],
+        "comparative_inference": [
+          "SRC-202611300001",
+          "SRC-202611300007",
+          "SRC-202611300012"
+        ],
+        "falsifier": []
+      },
+      "source_ids": [
+        "SRC-202611300018",
+        "SRC-202611300014",
+        "SRC-202611300001",
+        "SRC-202611300007",
+        "SRC-202611300012"
+      ],
+      "statement_date": "2026-11-29",
+      "event_time": "2026-11-29",
+      "knowledge_time": "2026-11-30T14:39:02Z",
+      "assessment_time": "2026-11-30",
+      "statement_precision": "DATE_ONLY",
+      "relation_type": "ORIGINATION",
+      "adjudication_status": "EVIDENCE_ADJUDICATED",
+      "publication_status": "PUBLIC_READY",
+      "publication_blockers": [],
+      "rationale": "The asserted mine causation is unconfirmed. The claims are not additive to earlier counts or to each other."
+    },
+    {
+      "claim_id": "CLM-IRAN-ARMY-FISHING-BOAT-US-ATTRIBUTION-20261129",
+      "claim_instance_id": "CI-CLM-IRAN-ARMY-FISHING-BOAT-US-ATTRIBUTION-20261129-P01",
+      "original_claim_id": "CLM-IRAN-ARMY-FISHING-BOAT-US-ATTRIBUTION-20261129",
+      "proposition_id": "PROP-IRAN-ARMY-FISHING-BOAT-US-ATTRIBUTION-20261129",
+      "chain_id": "CH-IRAN-FISHING-BOAT-ATTRIBUTION-20261129",
+      "actor": "Iranian Army",
+      "claimant_type": "OFFICIAL_MILITARY_CLAIM",
+      "actor_role": "ORIGINATOR",
+      "claim": "The Iranian Army said a U.S. drone struck an Iranian fishing boat.",
+      "source_proposition": "The Iranian Army said a U.S. drone struck an Iranian fishing boat.",
+      "proposition": "A U.S. military drone caused the alleged November 29 fishing-boat strike.",
+      "proposition_axis": "FACTUAL_ASSERTION",
+      "proposition_fidelity": "SOURCE_EQUIVALENT",
+      "truth_adjudication": "UNRESOLVED",
+      "truth_qualifier": "MATERIAL_FACT_NOT_INDEPENDENTLY_ESTABLISHED",
+      "knowledge_judgment": "NOT_ASSESSABLE",
+      "combined_assessment": "UNRESOLVED; KNOWLEDGE NOT ESTABLISHED",
+      "denominator_class": "UNIQUE_ATOMIC_PROPOSITION",
+      "counts_as_unique_proposition": true,
+      "observed_facts": [
+        "Tasnim carried the Iranian Army statement.",
+        "AFP reported the Iranian allegation; its report did not independently establish U.S. attribution."
+      ],
+      "analytic_inference": "The Iranian Army's attribution is unsupported by independent incident evidence. The reported strike and its alleged perpetrator must remain separate.",
+      "knowledge_indicators": [],
+      "credible_alternatives": [],
+      "comparative_assessment": "The Iranian Army's attribution is unsupported by independent incident evidence. The reported strike and its alleged perpetrator must remain separate.",
+      "narrative_function": "Operational attribution claim",
+      "confidence": "MODERATE",
+      "falsifier": [
+        "Independently authenticated incident evidence and an operational record identifying or excluding U.S. involvement."
+      ],
+      "evidence_support": {
+        "what_was_said": [
+          "SRC-202611300016"
+        ],
+        "factual_baseline": [
+          "SRC-202611300017"
+        ],
+        "contemporaneous_state": [
+          "SRC-202611300017"
+        ],
+        "knowledge_access": [],
+        "knowledge_indicators": [],
+        "contrary_evidence": [],
+        "corrections": [],
+        "repetitions": [],
+        "credible_alternative": [],
+        "comparative_inference": [
+          "SRC-202611300017"
+        ],
+        "falsifier": []
+      },
+      "source_ids": [
+        "SRC-202611300016",
+        "SRC-202611300017"
+      ],
+      "statement_date": "2026-11-29",
+      "event_time": "2026-11-29",
+      "knowledge_time": "2026-11-30T14:39:02Z",
+      "assessment_time": "2026-11-30",
+      "statement_precision": "DATE_ONLY",
+      "relation_type": "ORIGINATION",
+      "adjudication_status": "EVIDENCE_ADJUDICATED",
+      "publication_status": "PUBLIC_READY",
+      "publication_blockers": [],
+      "rationale": "The Iranian Army's attribution is unsupported by independent incident evidence. The reported strike and its alleged perpetrator must remain separate."
+    },
+    {
+      "claim_id": "CLM-WAPO-IRAN-STARLINK-MILITARY-USE-20261128",
+      "claim_instance_id": "CI-CLM-WAPO-IRAN-STARLINK-MILITARY-USE-20261128-P01",
+      "original_claim_id": "CLM-WAPO-IRAN-STARLINK-MILITARY-USE-20261128",
+      "proposition_id": "PROP-WAPO-IRAN-STARLINK-MILITARY-USE-20261128",
+      "chain_id": "CH-IRAN-STARLINK-MILITARY-USE-20261128",
+      "actor": "Washington Post",
+      "claimant_type": "MEDIA_REPORT",
+      "actor_role": "ORIGINATOR",
+      "claim": "The Washington Post reported that Iran used Starlink to support attacks against U.S. forces.",
+      "source_proposition": "The Washington Post reported that Iran used Starlink to support attacks against U.S. forces.",
+      "proposition": "Iran used Starlink communications in attacks against U.S. forces as described in the November 28 report.",
+      "proposition_axis": "FACTUAL_ASSERTION",
+      "proposition_fidelity": "SOURCE_EQUIVALENT",
+      "truth_adjudication": "UNRESOLVED",
+      "truth_qualifier": "MATERIAL_FACT_NOT_INDEPENDENTLY_ESTABLISHED",
+      "knowledge_judgment": "NOT_ASSESSABLE",
+      "combined_assessment": "UNRESOLVED; KNOWLEDGE NOT ESTABLISHED",
+      "denominator_class": "UNIQUE_ATOMIC_PROPOSITION",
+      "counts_as_unique_proposition": true,
+      "observed_facts": [
+        "The Washington Post published the allegation citing a classified report and people familiar with the matter.",
+        "SpaceX rejected the allegation.",
+        "The Pentagon said it had no record of the cited CENTCOM report."
+      ],
+      "analytic_inference": "The original allegation is disputed. The underlying report and independent terminal-use evidence have not been made publicly available; neither the allegation nor the denial establishes the operational fact.",
+      "knowledge_indicators": [],
+      "credible_alternatives": [],
+      "comparative_assessment": "The original allegation is disputed. The underlying report and independent terminal-use evidence have not been made publicly available; neither the allegation nor the denial establishes the operational fact.",
+      "narrative_function": "Operational attribution claim",
+      "confidence": "MODERATE",
+      "falsifier": [
+        "Authenticated underlying government documentation or independent evidence of the claimed military use, or evidence conclusively excluding it."
+      ],
+      "evidence_support": {
+        "what_was_said": [
+          "SRC-202611300021"
+        ],
+        "factual_baseline": [
+          "SRC-202611300015",
+          "SRC-202611300022"
+        ],
+        "contemporaneous_state": [
+          "SRC-202611300015",
+          "SRC-202611300022"
+        ],
+        "knowledge_access": [],
+        "knowledge_indicators": [],
+        "contrary_evidence": [],
+        "corrections": [],
+        "repetitions": [],
+        "credible_alternative": [],
+        "comparative_inference": [
+          "SRC-202611300015",
+          "SRC-202611300022"
+        ],
+        "falsifier": []
+      },
+      "source_ids": [
+        "SRC-202611300021",
+        "SRC-202611300015",
+        "SRC-202611300022"
+      ],
+      "statement_date": "2026-11-28",
+      "event_time": "2026-11-28",
+      "knowledge_time": "2026-11-30T14:39:02Z",
+      "assessment_time": "2026-11-30",
+      "statement_precision": "DATE_ONLY",
+      "relation_type": "ORIGINATION",
+      "adjudication_status": "EVIDENCE_ADJUDICATED",
+      "publication_status": "PUBLIC_READY",
+      "publication_blockers": [],
+      "rationale": "The original allegation is disputed. The underlying report and independent terminal-use evidence have not been made publicly available; neither the allegation nor the denial establishes the operational fact."
     }
   ],
   "maintenance_sweep_path": "data/claims-forensics/claims-source-promotion-consumption-20260920.json",
