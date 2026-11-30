@@ -108,7 +108,7 @@
     {
       "source_id": "SRC-202611300015",
       "outlet": "CBS News",
-      "published_date": "2026-11-30",
+      "published_date": "2026-11-29",
       "url": "https://www.cbsnews.com/live-updates/iran-war-trump-us-threats-diplomacy-strait-of-hormuz/",
       "source_role": "SpaceX denial of Washington Post reporting"
     },
@@ -146,6 +146,20 @@
       "outlet": "Al Jazeera",
       "published_date": "2026-11-29",
       "source_role": "COALITION_STATEMENT_CARRIER"
+    },
+    {
+      "source_id": "SRC-202611300021",
+      "url": "https://www.washingtonpost.com/national-security/2026/11/28/iran-used-elon-musks-starlink-internet-satellite-system-attack-us/",
+      "outlet": "Washington Post",
+      "published_date": "2026-11-28",
+      "source_role": "ORIGINAL_INVESTIGATIVE_REPORT"
+    },
+    {
+      "source_id": "SRC-202611300022",
+      "url": "https://www.reuters.com/business/media-telecom/iran-used-starlink-attacks-us-forces-washington-post-reports-2026-11-28/",
+      "outlet": "Reuters",
+      "published_date": "2026-11-29",
+      "source_role": "RESPONSE_CARRIER"
     }
   ],
   "event_candidates": [
@@ -318,17 +332,19 @@
       "qualification_note": "Record allegation only; no casualty or vessel-loss promotion."
     },
     {
-      "event_id": "EVT-20261130-STARLINK-IRAN-USE-DISPUTE",
-      "event_date": "2026-11-30",
+      "event_id": "EVT-20261129-STARLINK-IRAN-USE-DISPUTE",
+      "event_date": "2026-11-29",
       "event_time_precision": "DATE_ONLY",
       "event_class": "RELATED_THEATER_CONTEXT",
       "strike_countable": false,
       "domain": "claims",
-      "summary": "SpaceX rejected Washington Post reporting alleging Iranian use of Starlink in attacks against US forces.",
+      "summary": "The Washington Post reported that Iran used Starlink during attacks against U.S. forces. SpaceX rejected the report on November 29, and the Pentagon said it had no record of the cited CENTCOM report.",
       "source_ids": [
-        "SRC-202611300015"
+        "SRC-202611300021",
+        "SRC-202611300015",
+        "SRC-202611300022"
       ],
-      "qualification_note": "CBS confirms the company denial only; no determination of the original military-use allegation."
+      "qualification_note": "Original report and direct denials reviewed. No public underlying intelligence report or independently corroborated terminal-use evidence settles the disputed proposition."
     },
     {
       "event_id": "EVT-20261130-HOUTHI-OMAN-PEACE-PROPOSAL",
@@ -366,9 +382,11 @@
     {
       "proposition": "Iran used Starlink to support attacks on US forces.",
       "source_ids": [
-        "SRC-202611300015"
+        "SRC-202611300021",
+        "SRC-202611300015",
+        "SRC-202611300022"
       ],
-      "status": "DISPUTED_ORIGINAL_REPORT_REQUIRED"
+      "status": "DISPUTED_UNRESOLVED"
     }
   ],
   "wol_candidates": [],
