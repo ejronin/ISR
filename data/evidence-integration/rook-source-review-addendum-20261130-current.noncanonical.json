@@ -11,8 +11,8 @@
       "source_id": "SRC-202611300001",
       "outlet": "CENTCOM / DVIDS",
       "published_date": "2026-11-29",
-      "url": "https://www.dvidshub.net/news/printable/580363",
-      "source_role": "Official US statement"
+      "url": "https://www.dvidshub.net/news/580363/us-forces-destroy-irgc-sea-drone-disrupt-mine-laying-attempt-strait-hormuz",
+      "source_role": "PRIMARY_OFFICIAL_STATEMENT"
     },
     {
       "source_id": "SRC-202611300002",
@@ -111,6 +111,41 @@
       "published_date": "2026-11-30",
       "url": "https://www.cbsnews.com/live-updates/iran-war-trump-us-threats-diplomacy-strait-of-hormuz/",
       "source_role": "SpaceX denial of Washington Post reporting"
+    },
+    {
+      "source_id": "SRC-202611300016",
+      "url": "https://www.tasnimnews.ir/en/news/2026/11/29/3760631/us-drone-strike-hits-iranian-fishing-boat-off-sirik-coast",
+      "outlet": "Tasnim",
+      "published_date": "2026-11-29",
+      "source_role": "IRANIAN_ARMY_STATEMENT_CARRIER"
+    },
+    {
+      "source_id": "SRC-202611300017",
+      "url": "https://www.timesofisrael.com/liveblog_entry/iran-says-us-drone-struck-fishing-boat-in-hormuz-1-person-missing/",
+      "outlet": "AFP via Times of Israel",
+      "published_date": "2026-11-29",
+      "source_role": "INDEPENDENT_STATEMENT_CARRIER"
+    },
+    {
+      "source_id": "SRC-202611300018",
+      "url": "https://abcnews.com/International/live-updates/iran-live-updates-tehran-strait-hormuz-safe-demands?id=138369648",
+      "outlet": "ABC News",
+      "published_date": "2026-11-29",
+      "source_role": "IRGC_STATEMENT_CARRIER"
+    },
+    {
+      "source_id": "SRC-202611300019",
+      "url": "https://www.moneycontrol.com/world/iran-s-rial-hits-record-low-of-3-million-per-dollar-as-us-sanctions-war-deepen-crisis-article-14091951.html/amp",
+      "outlet": "Moneycontrol",
+      "published_date": "2026-11-30",
+      "source_role": "ECONOMIC_REPORT"
+    },
+    {
+      "source_id": "SRC-202611300020",
+      "url": "https://www.aljazeera.com/news/2026/11/29/war-can-end-tomorrow-saudi-led-coalition-urges-houthis-to-join-un-plan",
+      "outlet": "Al Jazeera",
+      "published_date": "2026-11-29",
+      "source_role": "COALITION_STATEMENT_CARRIER"
     }
   ],
   "event_candidates": [
@@ -121,12 +156,11 @@
       "event_class": "RELATED_THEATER_CONTEXT",
       "strike_countable": false,
       "domain": "military",
-      "summary": "CENTCOM reported that it destroyed an Iranian unmanned surface vessel before it laid mines. The command released footage and stated international shipping routes had been cleared the preceding week.",
+      "summary": "CENTCOM reported destroying an IRGC unmanned vessel attempting to lay mines in Hormuz. CENTCOM also said primary transit routes remained clear of mines and that over 4,000 commercial vessels had passed under U.S. protection in recent months.",
       "source_ids": [
-        "SRC-202611300001",
-        "SRC-202611300002"
+        "SRC-202611300001"
       ],
-      "qualification_note": "Attributed CENTCOM statement; do not infer that other mining incidents are impossible."
+      "qualification_note": "Official statement dated November 29; cumulative transit figure is not a daily count. No independently verified mine strike inferred."
     },
     {
       "event_id": "EVT-20261129-PAKISTAN-MECCA-DEFENCE-DEPLOYMENT",
@@ -150,11 +184,10 @@
       "event_class": "RELATED_THEATER_CONTEXT",
       "strike_countable": false,
       "domain": "regional conflict",
-      "summary": "The Saudi-led coalition announced military action against the Houthis. The Houthi broadcaster reported strikes at Ras Isa, a fuel-import port. Coalition footage and later reporting identified the port as a target.",
+      "summary": "Saudi-led coalition announced military action against the Houthis on November 29. Houthi broadcaster Al Masirah reported a Saudi strike on Ras Isa; ISW also reported the strike.",
       "source_ids": [
         "SRC-202611300005",
-        "SRC-202611300012",
-        "SRC-202611300013"
+        "SRC-202611300006"
       ],
       "qualification_note": "No confirmed destruction total or casualty count."
     },
@@ -182,8 +215,8 @@
       "domain": "diplomacy",
       "summary": "Coalition spokesman Turki al-Maliki said Saudi Arabia would defend Aden and offered an end to military operations if the Houthis accepted the UN-backed peace roadmap.",
       "source_ids": [
-        "SRC-202611300006",
-        "SRC-202611300013"
+        "SRC-202611300013",
+        "SRC-202611300020"
       ],
       "qualification_note": "Conditional proposal, not concluded agreement."
     },
@@ -194,10 +227,10 @@
       "event_class": "RELATED_THEATER_CONTEXT",
       "strike_countable": false,
       "domain": "diplomacy",
-      "summary": "Araghchi reaffirmed Iran's conditional proposal to reopen Hormuz within two days and reported no progress in indirect US talks.",
+      "summary": "Araghchi said indirect U.S. talks had made no new progress. Iran proposed reopening Hormuz within 48 hours after the U.S. lifted the naval blockade and sanctions and de-escalated.",
       "source_ids": [
         "SRC-202611300007",
-        "SRC-202611300012"
+        "SRC-202611300014"
       ],
       "qualification_note": "Proposal remains conditional and unsigned."
     },
@@ -208,13 +241,14 @@
       "event_class": "RELATED_THEATER_CONTEXT",
       "strike_countable": false,
       "domain": "shipping and claims",
-      "summary": "Iranian military statements alleged three tankers hit naval mines. The supplied reports do not independently verify the vessels or mine causation.",
+      "summary": "Iranian military statements reported further tanker mine strikes. The IRGC claimed two vessels, while a separate naval report claimed three. Vessel identities and mine causation have not been independently verified.",
       "source_ids": [
-        "SRC-202611300002",
         "SRC-202611300007",
-        "SRC-202611300012"
+        "SRC-202611300012",
+        "SRC-202611300018",
+        "SRC-202611300014"
       ],
-      "qualification_note": "Separate from previous mine claims and the CENTCOM interdiction; no additional confirmed attacks."
+      "qualification_note": "Do not sum the two and three figures; reporting may overlap."
     },
     {
       "event_id": "EVT-20261130-GULF-OIL-EXPORT-RECOVERY",
@@ -236,9 +270,10 @@
       "event_class": "RELATED_THEATER_CONTEXT",
       "strike_countable": false,
       "domain": "economics",
-      "summary": "The Financial Times reported the rial reached a record low and the central bank reported November annual consumer inflation of 86%.",
+      "summary": "The Iranian rial reached a reported record low of around three million per U.S. dollar. The Financial Times reported that Iran's central bank put November annual consumer inflation at 86%.",
       "source_ids": [
-        "SRC-202611300009"
+        "SRC-202611300009",
+        "SRC-202611300019"
       ],
       "qualification_note": "Keep source-reported currency market and inflation series distinct."
     },
@@ -277,7 +312,8 @@
       "domain": "claims",
       "summary": "Iran's military alleged a US drone struck a fishing vessel with three people aboard. Independent confirmation was not established in the collected report.",
       "source_ids": [
-        "SRC-202611300014"
+        "SRC-202611300016",
+        "SRC-202611300017"
       ],
       "qualification_note": "Record allegation only; no casualty or vessel-loss promotion."
     },
@@ -292,23 +328,38 @@
       "source_ids": [
         "SRC-202611300015"
       ],
-      "qualification_note": "Obtain original article and company response before adjudicating the competing propositions."
+      "qualification_note": "CBS confirms the company denial only; no determination of the original military-use allegation."
+    },
+    {
+      "event_id": "EVT-20261130-HOUTHI-OMAN-PEACE-PROPOSAL",
+      "event_date": "2026-11-30",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "DIPLOMATIC_OR_POLICY_EVENT",
+      "strike_countable": false,
+      "domain": "regional diplomacy",
+      "summary": "A senior Houthi official said the movement sent Oman a peace proposal for mediation with Saudi Arabia.",
+      "source_ids": [
+        "SRC-202611300012"
+      ],
+      "qualification_note": "Attributed proposal, not an agreement."
     }
   ],
   "claim_referrals": [
     {
-      "proposition": "Three additional tankers hit Iranian mines on November 29.",
+      "proposition": "Iranian military statements report two or three further tanker mine strikes; overlap unresolved.",
       "source_ids": [
-        "SRC-202611300002",
         "SRC-202611300007",
-        "SRC-202611300012"
+        "SRC-202611300012",
+        "SRC-202611300018",
+        "SRC-202611300014"
       ],
       "status": "UNVERIFIED_MECHANISM_AND_VESSEL_IDENTITIES"
     },
     {
       "proposition": "US struck a fishing boat off Iran on November 29.",
       "source_ids": [
-        "SRC-202611300014"
+        "SRC-202611300016",
+        "SRC-202611300017"
       ],
       "status": "ATTRIBUTED_ALLEGATION_ONLY"
     },
@@ -330,5 +381,6 @@
     "full_window_qualified": false,
     "canonical_registered": false,
     "publication_verified": false
-  }
+  },
+  "source_review_notes": "Rechecked primary DVIDS statement, Reuters reporting, Dawn, Tasnim, AFP, Al Jazeera and ISW. FT inflation is supported by indexed excerpt but body is paywalled; record source limitation. Original Starlink reporting and independent physical maritime receipts remain open. No completed theater-wide sweep claimed."
 }
