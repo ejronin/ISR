@@ -39,9 +39,42 @@
       "source_id": "WOL-SRC-CLAIMANT-IRGC_NAVY",
       "time_precision": "DATE_ONLY",
       "translated_statement": null
+    },
+    {
+      "behavior_findings": [],
+      "canonical_claim_refs": [
+        "CI-CLM-IRGC-NOV29-TANKER-MINE-CLAIM-20261129-P01",
+        "CLM-IRGC-NOV29-TANKER-MINE-CLAIM-20261129",
+        "PROP-IRGC-NOV29-TANKER-MINE-CLAIM-20261129"
+      ],
+      "canonical_combined_assessment": "UNRESOLVED; KNOWLEDGE NOT ESTABLISHED",
+      "carrier_profile_ids": [],
+      "claim_family_id": "CH-IRGC-HORMUZ-MINE-CLAIMS-20261125",
+      "contrary_evidence_source_ids": [],
+      "correction_state": null,
+      "epistemic_posture": "CANONICAL_ADJUDICATION",
+      "event_id": "WOL-EVT-ANCHOR-CI_CLM_IRGC_NOV29_TANKER_MINE_CLAIM_20261129_P01",
+      "event_type": "CANONICAL_CLAIM_ANCHOR",
+      "evidence_source_ids": [
+        "SRC-202611300014",
+        "SRC-202611300018"
+      ],
+      "exact_statement": "The IRGC said two more tankers struck mines and caught fire in Hormuz.",
+      "first_observed_at": "2026-11-29",
+      "independently_sourced": null,
+      "lineage_roles": [
+        "ORIGINATES"
+      ],
+      "originating_claimant": "IRGC Navy",
+      "plain_english_verdict": "Claims Forensics records: UNRESOLVED; KNOWLEDGE NOT ESTABLISHED. Web of Lies preserves that adjudication as a canonical anchor and does not infer a stronger source-behavior, knowledge, or deception finding.",
+      "published_at": "2026-11-29",
+      "revenue_findings": [],
+      "source_id": "WOL-SRC-CLAIMANT-IRGC_NAVY",
+      "time_precision": "DATE_ONLY",
+      "translated_statement": null
     }
   ],
-  "notes": "Neutral current-ledger coverage anchor. public_ready=1; anchor_events=1; blocked_not_emitted=0. Anchor events are read-only Claims Forensics projections and never count as Hall incidents.",
+  "notes": "Neutral current-ledger coverage anchor. public_ready=2; anchor_events=2; blocked_not_emitted=0. Anchor events are read-only Claims Forensics projections and never count as Hall incidents.",
   "packet_id": "WOL-PKT-ANCHOR-CH_IRGC_HORMUZ_MINE_CLAIMS_20261125-20260920",
   "promotion_flags": [],
   "relationships": [],
@@ -55,7 +88,9 @@
       "canonical_actor_id": null,
       "canonical_outlet_profile_id": null,
       "canonical_source_ids": [
-        "SRC-202611280044"
+        "SRC-202611280044",
+        "SRC-202611300014",
+        "SRC-202611300018"
       ],
       "classification_basis_event_ids": [],
       "country_region": null,
