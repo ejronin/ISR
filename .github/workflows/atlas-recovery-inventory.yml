@@ -13,7 +13,8 @@ on:
 permissions:
   contents: read
   actions: read
-  issues: write
+  issues: read
+  deployments: read
   pull-requests: read
 
 concurrency:
@@ -33,34 +34,16 @@ jobs:
           python-version: '3.13'
       - name: Test queue semantics
         run: python tests/test_atlas_recovery_queue.py
-      - name: Retrieve durable handoffs and actual release attestations
+      - name: Retrieve handoffs and verify latest actual live deployment
         env:
           GH_TOKEN: ${{ github.token }}
+        run: python scripts/atlas_recovery_queue.py --collect-github --output recovery-queue.json
+      - name: Persist fallback failure record
+        if: always()
         run: |
-          python - <<'PY'
-          import json, subprocess
-          def gh(path):
-              return json.loads(subprocess.check_output(["gh","api","--paginate","--slurp",path],text=True))
-          def flat(path):
-              return [row for page in gh(path) for row in page]
-          refs=flat("repos/ejronin/ISR/git/matching-refs/heads/rook/rook-source-registry-delta-")
-          prs=flat("repos/ejronin/ISR/pulls?state=open&per_page=100")
-          issues=flat("repos/ejronin/ISR/issues?state=open&per_page=100")
-          runs=gh("repos/ejronin/ISR/actions/workflows/pages.yml/runs?per_page=20")[0]["workflow_runs"]
-          pages=[]
-          for r in runs[:20]:
-              if r["conclusion"]!="success": continue
-              jobs=gh(f"repos/ejronin/ISR/actions/runs/{r['id']}/jobs?per_page=100")[0]["jobs"]
-              if not any(j["name"]=="attest live deployment" and j["conclusion"]=="success" for j in jobs): continue
-              # Compare the accepted manifest at deployed SHA, not commit ancestry alone.
-              deployed=json.loads(subprocess.check_output(["git","show",r["head_sha"]+":data/canonical-ledger/manifest-v2.json"],text=True))
-              current=json.load(open("data/canonical-ledger/manifest-v2.json"))
-              pages.append({"sha":r["head_sha"],"run_id":r["id"],"attested":True,"contains_tip":deployed["accepted_updates"]==current["accepted_updates"]})
-              break
-          json.dump({"refs":[r["ref"].removeprefix("refs/heads/") for r in refs],"prs":prs,"issues":issues,"pages":pages},open("recovery-snapshot.json","w"))
-          PY
-      - name: Derive restartable queue
-        run: python scripts/atlas_recovery_queue.py --github-snapshot recovery-snapshot.json --output recovery-queue.json
+          if [ ! -f recovery-queue.json ]; then
+            printf '%s\n' '{"role":"OPERATIONAL_RECOVERY_QUEUE_NOT_EVIDENCE_AUTHORITY","complete":false,"outstanding":[{"key":"inventory-workflow-failure","lane":"Engineering Governance","action":"Recover failed inventory workflow"}]}' > recovery-queue.json
+          fi
       - name: Persist queue even when incomplete
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
