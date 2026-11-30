@@ -1,0 +1,72 @@
+{
+  "artifact_role": "WEB_OF_LIES_LINEAGE_PACKET",
+  "as_of": "2026-09-20T18:45:00-04:00",
+  "basis_paths": [
+    "data/lie-ledger-v2-evidence-adjudications.json",
+    "data/claims-forensics/lie-ledger-semantic-overlay-20260919.json"
+  ],
+  "claim_family_id": "CH-IRAN-STARLINK-MILITARY-USE-20261128",
+  "generation_mode": "CURRENT_CLAIMS_FORENSICS_CANONICAL_ANCHOR",
+  "information_events": [
+    {
+      "behavior_findings": [],
+      "canonical_claim_refs": [
+        "CI-CLM-WAPO-IRAN-STARLINK-MILITARY-USE-20261128-P01",
+        "CLM-WAPO-IRAN-STARLINK-MILITARY-USE-20261128",
+        "PROP-WAPO-IRAN-STARLINK-MILITARY-USE-20261128"
+      ],
+      "canonical_combined_assessment": "UNRESOLVED; KNOWLEDGE NOT ESTABLISHED",
+      "carrier_profile_ids": [],
+      "claim_family_id": "CH-IRAN-STARLINK-MILITARY-USE-20261128",
+      "contrary_evidence_source_ids": [],
+      "correction_state": null,
+      "epistemic_posture": "CANONICAL_ADJUDICATION",
+      "event_id": "WOL-EVT-ANCHOR-CI_CLM_WAPO_IRAN_STARLINK_MILITARY_USE_20261128_P01",
+      "event_type": "CANONICAL_CLAIM_ANCHOR",
+      "evidence_source_ids": [
+        "SRC-202611300021"
+      ],
+      "exact_statement": "The Washington Post reported that Iran used Starlink to support attacks against U.S. forces.",
+      "first_observed_at": "2026-11-28",
+      "independently_sourced": null,
+      "lineage_roles": [
+        "ORIGINATES"
+      ],
+      "originating_claimant": "Washington Post",
+      "plain_english_verdict": "Claims Forensics records: UNRESOLVED; KNOWLEDGE NOT ESTABLISHED. Web of Lies preserves that adjudication as a canonical anchor and does not infer a stronger source-behavior, knowledge, or deception finding.",
+      "published_at": "2026-11-28",
+      "revenue_findings": [],
+      "source_id": "WOL-SRC-CLAIMANT-WASHINGTON_POST",
+      "time_precision": "DATE_ONLY",
+      "translated_statement": null
+    }
+  ],
+  "notes": "Neutral current-ledger coverage anchor. public_ready=1; anchor_events=1; blocked_not_emitted=0. Anchor events are read-only Claims Forensics projections and never count as Hall incidents.",
+  "packet_id": "WOL-PKT-ANCHOR-CH_IRAN_STARLINK_MILITARY_USE_20261128-20260920",
+  "promotion_flags": [],
+  "relationships": [],
+  "schema_version": "1.0",
+  "source_profiles": [
+    {
+      "authenticity_class": "UNKNOWN",
+      "behavior_classes": [
+        "UNKNOWN"
+      ],
+      "canonical_actor_id": null,
+      "canonical_outlet_profile_id": null,
+      "canonical_source_ids": [
+        "SRC-202611300021"
+      ],
+      "classification_basis_event_ids": [],
+      "country_region": null,
+      "display_name": "Washington Post",
+      "primary_platform": null,
+      "revenue_basis_event_ids": [],
+      "revenue_model": [
+        "UNKNOWN_REVENUE_MODEL"
+      ],
+      "source_entity_type": "UNKNOWN",
+      "source_id": "WOL-SRC-CLAIMANT-WASHINGTON_POST"
+    }
+  ]
+}
