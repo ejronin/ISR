@@ -543,12 +543,12 @@
       "acceptance_basis": "PACKET_STATUS_ACCEPTED",
       "evidence_cutoff": "2026-11-12T13:00:00+00:00",
       "known_at": "2026-11-30T14:39:02Z",
-      "lineage_sha256": "3203ccaa4b72abca07babd52ac873c1f9d1788ceb898db94be83048b11a31c70",
+      "lineage_sha256": "1ec78c34b14178057272dd67676685e3282e9ad8dbff85930c2f9b31ab6c1f58",
       "packet_id": "UPD-20261130-REGIONAL-MARITIME-ECONOMIC",
       "path": "data/canonical-updates/UPD-20261130-REGIONAL-MARITIME-ECONOMIC.json",
       "previous_lineage_sha256": "d7b8a9ab825604b9f5efc9e9a53e48562fe33477628365ea554fccacbe2e47a0",
       "sequence": 50,
-      "sha256": "7f9d1956c010c73804ea4f0cef3b2d113fd5447d159f8abf8175cfb72ea68b89"
+      "sha256": "11766fba2322e2f1a59005efe68c1d93986dc2f431563ed76e4a7093620be5ac"
     }
   ],
   "artifact_role": "APPEND_ONLY_CANONICAL_UPDATE_LEDGER_REGISTRY_V2",
