@@ -155,6 +155,7 @@ function addFinding(findings, routeKey, width, category, detail) {
     const sources = await cdp.eval(`(() => {
       const main = document.querySelector('main');
       const search = main.querySelector('.source-controls input[type="search"]');
+      const unfilteredCount = main.querySelector('.filter-result-count')?.textContent.trim() || '';
       const initialSummaries = [...main.querySelectorAll('.source-outlet > summary')];
       const firstSummary = initialSummaries[0];
       if (firstSummary) firstSummary.focus();
@@ -172,13 +173,22 @@ function addFinding(findings, routeKey, width, category, detail) {
       search.value = '__NO_SOURCE_SHOULD_MATCH_THIS__';
       search.dispatchEvent(new Event('input', { bubbles: true }));
       const empty = main.querySelector('.empty-state')?.textContent.trim() || '';
-      return { focusable, opened, filteredCards: filteredCards.length, filteredSummaries: filteredSummaries.length, filteredHeadings, count, visibleRoute, rawVisible, empty };
+      return { focusable, opened, filteredCards: filteredCards.length, filteredSummaries: filteredSummaries.length, filteredHeadings, count, unfilteredCount, visibleRoute, rawVisible, empty };
     })()`);
     if (!sources.focusable || !sources.opened) addFinding(findings, 'evidence.sources', 390, 'disclosure', 'source-summary-not-focusable-or-openable');
     if (!sources.filteredCards || !sources.filteredSummaries || !sources.visibleRoute) addFinding(findings, 'evidence.sources', 390, 'search', 'matching-source-not-discoverable');
     if (sources.rawVisible) addFinding(findings, 'evidence.sources', 390, 'machine-token', 'GLOBAL_INTERNATIONAL-visible-after-search');
     if (sources.filteredHeadings.some(value => /_/.test(value))) addFinding(findings, 'evidence.sources', 390, 'heading', `raw-filter-heading-${sources.filteredHeadings.join('|')}`);
-    if (!/^\d+ of \d+ sources shown$/.test(sources.count)) addFinding(findings, 'evidence.sources', 390, 'search-count', sources.count || 'missing');
+    const countPattern = /^([\d,]+) of ([\d,]+) sources shown$/;
+    const filteredCount = sources.count.match(countPattern);
+    const totalCount = sources.unfilteredCount.match(countPattern);
+    const number = value => Number(value.replaceAll(',', ''));
+    if (!filteredCount || !totalCount ||
+        number(filteredCount[1]) !== sources.filteredCards ||
+        number(filteredCount[2]) !== number(totalCount[2]) ||
+        number(totalCount[1]) !== number(totalCount[2])) {
+      addFinding(findings, 'evidence.sources', 390, 'search-count', sources.count || 'missing');
+    }
     if (!/No sources match this search/i.test(sources.empty)) addFinding(findings, 'evidence.sources', 390, 'empty-state', sources.empty || 'missing');
 
     await route(cdp, 'evidence.information');
