@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "artifact_role": "ROOK_FULL_EVIDENCE_LOCKER_SWEEP",
+  "authority": "ROOK_UPSTREAM_COLLECTION",
+  "write_policy": "APPEND_ONLY_EVIDENCE_LOCKER_NO_CANONICAL_OR_PUBLIC_MUTATION",
+  "scope": {
+    "timezone": "America/New_York",
+    "window_start": "2026-11-30T00:00:00-05:00",
+    "window_end": "2026-11-30T12:00:00-05:00",
+    "collection_time": "2026-11-30T23:41:33Z",
+    "evidence_horizon_time": "2026-11-30T23:41:33Z",
+    "collection_mode": "POST_WINDOW_RETROSPECTIVE_PARTIAL_RECOVERY"
+  },
+  "new_events": [],
+  "existing_event_updates": [],
+  "claims_and_corrections": [],
+  "economic_energy_updates": [
+    {
+      "economic_id": "ROOK-20261130-NOON-IRAQ-QUOTA",
+      "summary": "Iraq's deputy prime minister for energy affairs said Iraq seeks an OPEC production quota of 5.9 million barrels per day. The requested quota is not an agreed allocation.",
+      "occurrence_time": "2026-11-30_DATE_ONLY",
+      "publication_time": "2026-11-30T08:07:04Z",
+      "collection_time": "2026-11-30T23:41:33Z",
+      "evidence_horizon_time": "2026-11-30T23:41:33Z",
+      "sources": [
+        "https://www.reuters.com/business/energy/iraq-talks-with-opec-raise-oil-quota-59-million-bpd-deputy-pm-energy-says-2026-11-30/"
+      ],
+      "map_eligibility": "nonspatial",
+      "disposition": "NEW_ATTRIBUTED_POLICY_POSITION"
+    },
+    {
+      "economic_id": "ROOK-20261130-NOON-IRAQ-LOADING",
+      "summary": "Reuters reported roughly 30 million barrels of scheduled Basra crude loadings deferred to December due to November overallocation. Provisional Kpler data put November exports at 3.292 million bpd versus 2.959 million in October.",
+      "occurrence_time": "2026-11-30_DATE_ONLY",
+      "publication_time": "2026-11-30T10:25:59Z",
+      "collection_time": "2026-11-30T23:41:33Z",
+      "evidence_horizon_time": "2026-11-30T23:41:33Z",
+      "sources": [
+        "https://www.reuters.com/business/energy/iraqs-somo-delays-some-basra-crude-loading-december-november-due-over-allocation-2026-11-30/",
+        "https://www.bairdmaritime.com/shipping/tankers/iraq-delays-shipping-out-30-million-barrels-of-crude-after-over-allocation"
+      ],
+      "map_eligibility": "nonspatial",
+      "related_canonical_event": "EVT-20261130-IRAQ-BASRA-EXPORT-RECOVERY",
+      "disposition": "EXISTING_EVENT_SOURCE_ENRICHMENT",
+      "source_note": "Reuters indexed publication time; later syndication independently read, not attributed to earlier publication time."
+    },
+    {
+      "economic_id": "ROOK-20261130-NOON-IRAQ-OPEC-DISPUTE",
+      "summary": "Reuters reported Iraqi officials had discussed suspension of OPEC membership. Iraq's Oil Ministry publicly denied plans to suspend or withdraw. Public ministry statement date is known; exact publication time not established.",
+      "occurrence_time": "2026-11-30_DATE_ONLY",
+      "publication_time": "2026-11-30_DATE_ONLY",
+      "collection_time": "2026-11-30T23:41:33Z",
+      "evidence_horizon_time": "2026-11-30T23:41:33Z",
+      "sources": [
+        "https://www.reuters.com/business/energy/iraq-considers-suspending-opec-membership-amid-capacity-clash-sources-say-2026-11-30/",
+        "https://www.somooil.gov.iq/en/news/128"
+      ],
+      "map_eligibility": "nonspatial",
+      "disposition": "REVIEWED_LATER_CORRECTION_CLOCK_UNRESOLVED",
+      "source_note": "Reuters article initially published during the window, subsequently updated. Do not backdate the denial or assert the updated text existed before noon."
+    }
+  ],
+  "prior_drawer_review": [
+    {
+      "topic": "Iraqi crude export recovery",
+      "decision": "UPDATE",
+      "reason": "Reported deferred volume supplements previously accepted loading-delay record."
+    },
+    {
+      "topic": "OPEC+ 2027 production negotiations",
+      "decision": "UPDATE",
+      "reason": "Iraqi quota request and later ministry denial clarify competing positions."
+    }
+  ],
+  "source_discovery_additions": [],
+  "coverage_accounting": {
+    "status": "PARTIAL",
+    "reviewed": [
+      "Iraq quota and exports via Reuters",
+      "Reuters syndication",
+      "Iraq Oil Ministry official statement"
+    ],
+    "not_comprehensively_reviewed": [
+      "Iran and US military/political reporting",
+      "Israel and regional armed actors",
+      "GCC and other regional diplomacy",
+      "UN/IAEA/IMO and humanitarian sources",
+      "Maritime and aviation authorities",
+      "Sanctions, trade, additional market and shipping sources",
+      "Prior drawer enumeration"
+    ],
+    "source_review_limitation": "Selective post-window reconstruction only; OPEC denial timestamp is not established and is preserved as later knowledge, not certified in-window evidence."
+  },
+  "unresolved_questions": [
+    "Remaining theater domains and source publication clocks require review",
+    "No full-window coverage or absence-of-events finding"
+  ],
+  "completion": {
+    "status": "INCOMPLETE_PARTIAL_RETROSPECTIVE_RECOVERY",
+    "canonical_or_public_artifacts_mutated": false,
+    "accepted_packet_bytes_or_hashes_mutated": false,
+    "full_theater_coverage_complete": false,
+    "prior_drawer_reconciliation_complete": false,
+    "validator_recognized_completed_unconsumed_sweep": false,
+    "report": "Durable partial source review; full window not certified."
+  }
+}
