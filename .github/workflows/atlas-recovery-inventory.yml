@@ -1,0 +1,54 @@
+name: Atlas durable recovery inventory
+
+on:
+  schedule:
+    - cron: '35 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/atlas_recovery_queue.py'
+      - '.github/workflows/atlas-recovery-inventory.yml'
+
+permissions:
+  contents: read
+  actions: read
+  issues: read
+  deployments: read
+  pull-requests: read
+
+concurrency:
+  group: atlas-recovery-inventory
+  cancel-in-progress: false
+
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13'
+      - name: Test queue semantics
+        run: python tests/test_atlas_recovery_queue.py
+      - name: Retrieve handoffs and verify latest actual live deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/atlas_recovery_queue.py --collect-github --output recovery-queue.json
+      - name: Persist fallback failure record
+        if: always()
+        run: |
+          if [ ! -f recovery-queue.json ]; then
+            printf '%s\n' '{"role":"OPERATIONAL_RECOVERY_QUEUE_NOT_EVIDENCE_AUTHORITY","complete":false,"outstanding":[{"key":"inventory-workflow-failure","lane":"Engineering Governance","action":"Recover failed inventory workflow"}]}' > recovery-queue.json
+          fi
+      - name: Persist queue even when incomplete
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: atlas-recovery-queue
+          path: recovery-queue.json
+          if-no-files-found: error
+          retention-days: 90
