@@ -261,6 +261,7 @@ const PRESERVED_FACILITY_IDS = [
         const host = document.createElement('div'); host.style.cssText = 'position:absolute;left:-12000px;top:0;width:1100px;'; document.body.append(host);
         const fakeWindow = { location: { hash: window.AtlasPublicIA.routeHref(key) }, history: { replaceState() {} }, addEventListener() {}, removeEventListener() {}, dispatchEvent() {}, CustomEvent: window.CustomEvent };
         const controller = window.AtlasPublicIA.mount({ rootElement: host, routeRuntime: runtime, state: {}, documentObject: document, windowObject: fakeWindow });
+        const unfilteredSourceCount = host.querySelector('.source-controls .filter-result-count')?.textContent || '';
         const search = host.querySelector('.source-controls input');
         if (search && query) { search.value = query; search.dispatchEvent(new Event('input', { bubbles: true })); }
         const chronologySearch = host.querySelector('.chronology-controls input');
@@ -280,6 +281,7 @@ const PRESERVED_FACILITY_IDS = [
           const revealed = Boolean(outlet?.open && matchedSource.getClientRects().length && getComputedStyle(matchedSource).display !== 'none' && getComputedStyle(matchedSource).visibility !== 'hidden');
           sourcePath = {
             count: host.querySelector('.source-controls .filter-result-count')?.textContent || '',
+            unfilteredCount: unfilteredSourceCount,
             familyHidden: Boolean(family?.hidden),
             originHidden: Boolean(origin?.hidden),
             outletHidden: Boolean(outlet?.hidden),
@@ -324,8 +326,15 @@ const PRESERVED_FACILITY_IDS = [
     assert.equal(propagation.generalBounds, null, 'future general-area imagery invented rectangular bounds');
     assert.equal(propagation.generalFootprint, null, 'future general-area imagery invented a footprint');
     assert(propagation.imagery.drawers >= 1, 'new imagery record did not retain shared evidence actions');
+    for (const path of [propagation.sources.sourcePath, propagation.retrofitSources.sourcePath]) {
+      const unfiltered = path?.unfilteredCount?.match(/^([\d,]+) of ([\d,]+) sources shown$/i);
+      const filtered = path?.count?.match(/^1 of ([\d,]+) sources shown$/i);
+      assert(unfiltered && filtered, 'source count must retain its total across filtering');
+      assert.equal(unfiltered[1].replaceAll(',', ''), unfiltered[2].replaceAll(',', ''), 'unfiltered directory must report all sources');
+      assert.equal(filtered[1].replaceAll(',', ''), unfiltered[2].replaceAll(',', ''), 'filtered total must equal the original directory total');
+    }
     assert.deepEqual(propagation.sources.sourceIds, [propagation.sourceId], 'source search did not retain the injected source record in the directory');
-    assert.match(propagation.sources.sourcePath?.count || '', /^1 of \d+ sources shown$/i, 'source search count does not report the single injected match');
+    assert.match(propagation.sources.sourcePath?.count || '', /^1 of (?:\d{1,3}(?:,\d{3})*|\d+) sources shown$/i, 'source search count does not report the single injected match');
     assert.deepEqual({ familyHidden: propagation.sources.sourcePath?.familyHidden, originHidden: propagation.sources.sourcePath?.originHidden, outletHidden: propagation.sources.sourcePath?.outletHidden }, { familyHidden: false, originHidden: false, outletHidden: false }, 'matched source is contained by a hidden filtered-result group');
     assert(propagation.sources.sourcePath?.summaryText, 'matched source outlet summary disappeared during filtering');
     assert.equal(propagation.sources.sourcePath?.summaryVisible, true, 'matched source outlet summary is not visible after filtering');
@@ -339,7 +348,7 @@ const PRESERVED_FACILITY_IDS = [
     assert(propagation.imagery.footprints >= 1, 'retrofit accepted footprint did not render through the generic imagery path');
     assert.match(propagation.imagery.equivalent, /Refined retrofit location/);
     assert.deepEqual(propagation.retrofitSources.sourceIds, [propagation.retrofitSourceId], 'source search did not retain the updated source record in the directory');
-    assert.match(propagation.retrofitSources.sourcePath?.count || '', /^1 of \d+ sources shown$/i, 'updated source search count does not report the single match');
+    assert.match(propagation.retrofitSources.sourcePath?.count || '', /^1 of (?:\d{1,3}(?:,\d{3})*|\d+) sources shown$/i, 'updated source search count does not report the single match');
     assert.deepEqual({ familyHidden: propagation.retrofitSources.sourcePath?.familyHidden, originHidden: propagation.retrofitSources.sourcePath?.originHidden, outletHidden: propagation.retrofitSources.sourcePath?.outletHidden }, { familyHidden: false, originHidden: false, outletHidden: false }, 'updated matched source is contained by a hidden filtered-result group');
     assert(propagation.retrofitSources.sourcePath?.summaryText, 'updated source outlet summary disappeared during filtering');
     assert.equal(propagation.retrofitSources.sourcePath?.summaryVisible, true, 'updated source outlet summary is not visible after filtering');
@@ -384,6 +393,46 @@ const PRESERVED_FACILITY_IDS = [
     assert.equal(keyboard.focused, true, 'imagery selection control did not receive keyboard focus');
     assert.equal(keyboard.opened, true, 'imagery selection did not open a readable card');
     assert.equal(keyboard.closed, true, 'Escape did not close the map card');
+
+    // Every accepted region-level incident must remain visible with its
+    // source drawer beside the appropriate map; no source-less point pins.
+    for (const [routeKey, group, minimum] of [
+      ['military.campaigns', 'military', 9],
+      ['hormuz.shipping', 'maritime', 6]
+    ]) {
+      await setRoute(cdp, routeKey);
+      await waitFor(cdp, `Boolean(document.querySelector('[data-map-unplotted-group="${group}"]'))`);
+      const parity = await cdp.eval(`(() => {
+        const panel = document.querySelector('[data-map-unplotted-group="${group}"]');
+        const historical = [...(panel?.querySelector(':scope > .record-list')?.querySelectorAll('[data-map-unplotted-event]') || [])];
+        const details = panel?.querySelector('[data-map-unplotted-recent]');
+        const recent = [...(details?.querySelectorAll('[data-map-unplotted-event]') || [])];
+        const all = [...historical, ...recent];
+        return {
+          count: historical.length,
+          unique: new Set(historical.map(card => card.dataset.mapUnplottedEvent)).size,
+          sourceDrawers: historical.filter(card => card.querySelector('details.evidence-drawer')).length,
+          linkedChronology: historical.filter(card => card.querySelector('a[href*="events"]')).length,
+          recentCount: recent.length,
+          recentSourceDrawers: recent.filter(card => card.querySelector('details.evidence-drawer')).length,
+          recentLinkedChronology: recent.filter(card => card.querySelector('a[href*="events"]')).length,
+          allUnique: new Set(all.map(card => card.dataset.mapUnplottedEvent)).size === all.length,
+          recentCollapsible: Boolean(details) && details.tagName === 'DETAILS' && !details.open,
+          sourceIds: all.map(card => card.dataset.mapUnplottedEvent)
+        };
+      })()`);
+      assert.equal(parity.count, minimum, `Missing source-linked regional observations on ${routeKey}: ${JSON.stringify(parity)}`);
+      assert.equal(parity.unique, minimum);
+      assert.equal(parity.sourceDrawers, minimum);
+      assert.equal(parity.linkedChronology, minimum);
+      const expectedRecent = group === 'military' ? 9 : 2;
+      assert.equal(parity.recentCount, expectedRecent, 'Accepted recent incident count missing beside '+routeKey);
+      assert.equal(parity.recentSourceDrawers, expectedRecent, 'Recent incident provenance missing beside '+routeKey);
+      assert.equal(parity.recentLinkedChronology, expectedRecent, 'Recent incidents lack chronology links on '+routeKey);
+      assert.equal(parity.allUnique, true, 'Duplicate historical or recent incident appeared beside '+routeKey);
+      assert.equal(parity.recentCollapsible, true, 'New context must remain collapsible without changing established map spacing');
+    }
+    await setRoute(cdp, 'hormuz.overview');
 
     for (const width of [320, 390, 768, 1440]) {
       await cdp.call('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 768 });

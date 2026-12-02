@@ -1,0 +1,107 @@
+{
+  "artifact_role": "WEB_OF_LIES_LINEAGE_PACKET",
+  "as_of": "2026-09-20T18:45:00-04:00",
+  "basis_paths": [
+    "data/lie-ledger-v2-evidence-adjudications.json",
+    "data/claims-forensics/lie-ledger-semantic-overlay-20260919.json"
+  ],
+  "claim_family_id": "CH-IRGC-HORMUZ-MINE-CLAIMS-20261125",
+  "generation_mode": "CURRENT_CLAIMS_FORENSICS_CANONICAL_ANCHOR",
+  "information_events": [
+    {
+      "behavior_findings": [],
+      "canonical_claim_refs": [
+        "CI-CLM-IRGC-MINE-STRIKES-20261125-P01",
+        "CLM-IRGC-MINE-STRIKES-20261125",
+        "PROP-IRGC-MINE-STRIKES-20261125"
+      ],
+      "canonical_combined_assessment": "UNRESOLVED; KNOWLEDGE NOT ESTABLISHED",
+      "carrier_profile_ids": [],
+      "claim_family_id": "CH-IRGC-HORMUZ-MINE-CLAIMS-20261125",
+      "contrary_evidence_source_ids": [],
+      "correction_state": null,
+      "epistemic_posture": "CANONICAL_ADJUDICATION",
+      "event_id": "WOL-EVT-ANCHOR-CI_CLM_IRGC_MINE_STRIKES_20261125_P01",
+      "event_type": "CANONICAL_CLAIM_ANCHOR",
+      "evidence_source_ids": [
+        "SRC-202611280044"
+      ],
+      "exact_statement": "Iran claimed two oil tankers struck mines in Hormuz.",
+      "first_observed_at": "2026-11-25",
+      "independently_sourced": null,
+      "lineage_roles": [
+        "ORIGINATES"
+      ],
+      "originating_claimant": "IRGC Navy",
+      "plain_english_verdict": "Claims Forensics records: UNRESOLVED; KNOWLEDGE NOT ESTABLISHED. Web of Lies preserves that adjudication as a canonical anchor and does not infer a stronger source-behavior, knowledge, or deception finding.",
+      "published_at": "2026-11-25",
+      "revenue_findings": [],
+      "source_id": "WOL-SRC-CLAIMANT-IRGC_NAVY",
+      "time_precision": "DATE_ONLY",
+      "translated_statement": null
+    },
+    {
+      "behavior_findings": [],
+      "canonical_claim_refs": [
+        "CI-CLM-IRGC-NOV29-TANKER-MINE-CLAIM-20261129-P01",
+        "CLM-IRGC-NOV29-TANKER-MINE-CLAIM-20261129",
+        "PROP-IRGC-NOV29-TANKER-MINE-CLAIM-20261129"
+      ],
+      "canonical_combined_assessment": "UNRESOLVED; KNOWLEDGE NOT ESTABLISHED",
+      "carrier_profile_ids": [],
+      "claim_family_id": "CH-IRGC-HORMUZ-MINE-CLAIMS-20261125",
+      "contrary_evidence_source_ids": [],
+      "correction_state": null,
+      "epistemic_posture": "CANONICAL_ADJUDICATION",
+      "event_id": "WOL-EVT-ANCHOR-CI_CLM_IRGC_NOV29_TANKER_MINE_CLAIM_20261129_P01",
+      "event_type": "CANONICAL_CLAIM_ANCHOR",
+      "evidence_source_ids": [
+        "SRC-202611300014",
+        "SRC-202611300018"
+      ],
+      "exact_statement": "The IRGC said two more tankers struck mines and caught fire in Hormuz.",
+      "first_observed_at": "2026-11-29",
+      "independently_sourced": null,
+      "lineage_roles": [
+        "ORIGINATES"
+      ],
+      "originating_claimant": "IRGC Navy",
+      "plain_english_verdict": "Claims Forensics records: UNRESOLVED; KNOWLEDGE NOT ESTABLISHED. Web of Lies preserves that adjudication as a canonical anchor and does not infer a stronger source-behavior, knowledge, or deception finding.",
+      "published_at": "2026-11-29",
+      "revenue_findings": [],
+      "source_id": "WOL-SRC-CLAIMANT-IRGC_NAVY",
+      "time_precision": "DATE_ONLY",
+      "translated_statement": null
+    }
+  ],
+  "notes": "Neutral current-ledger coverage anchor. public_ready=2; anchor_events=2; blocked_not_emitted=0. Anchor events are read-only Claims Forensics projections and never count as Hall incidents.",
+  "packet_id": "WOL-PKT-ANCHOR-CH_IRGC_HORMUZ_MINE_CLAIMS_20261125-20260920",
+  "promotion_flags": [],
+  "relationships": [],
+  "schema_version": "1.0",
+  "source_profiles": [
+    {
+      "authenticity_class": "UNKNOWN",
+      "behavior_classes": [
+        "UNKNOWN"
+      ],
+      "canonical_actor_id": null,
+      "canonical_outlet_profile_id": null,
+      "canonical_source_ids": [
+        "SRC-202611280044",
+        "SRC-202611300014",
+        "SRC-202611300018"
+      ],
+      "classification_basis_event_ids": [],
+      "country_region": null,
+      "display_name": "IRGC Navy",
+      "primary_platform": null,
+      "revenue_basis_event_ids": [],
+      "revenue_model": [
+        "UNKNOWN_REVENUE_MODEL"
+      ],
+      "source_entity_type": "UNKNOWN",
+      "source_id": "WOL-SRC-CLAIMANT-IRGC_NAVY"
+    }
+  ]
+}

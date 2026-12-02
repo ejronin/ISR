@@ -1,6 +1,11 @@
 'use strict';
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 const ia = require('../js/public-ia.js');
+const publicModel = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data/public-current-state.json'), 'utf8'));
+const hasSeq46NuclearRecord = (publicModel.datasets?.['gate3.diplomacy']?.payload?.records || [])
+  .some(item => item.diplomacy_id === 'DIP-IAEA-IRAN-SAFEGUARDS-20261119');
 const { assertFinalReaderHeading, expectedFinalReaderLabel, runFinalReaderTitleFixtures } = require('./public-reader-title-authority.js');
 
 const DEBUG = process.env.ATLAS_CDP || 'http://127.0.0.1:9222';
@@ -155,6 +160,55 @@ async function loadDirectRoute(cdp, route) {
       assert.equal(view.owner, route.owner, `wrong owner for ${route.key}`);
       assertFinalReaderHeading(route, view.h1, view.publicProductVersion, `heading structure failed for ${route.key}`);
       assert.deepEqual(view.machineTokens, [], `machine token exposed by ${route.key}`);
+      // The visible source-linked panel is populated from the newest accepted
+      // public records, so later append-only packets must not break this test
+      // merely by pushing November 23 records out of the top three cards.
+      const acceptedEvidenceRoutes = new Set([
+        'start.overview', 'timeline.war', 'timeline.chronology',
+        'hormuz.overview', 'hormuz.economy', 'hormuz.sanctions', 'hormuz.shipping',
+        'hormuz.talks', 'talks.overview', 'talks.regional', 'objectives.outcomes',
+        'objectives.positions', 'objectives.iran'
+      ]);
+      if (acceptedEvidenceRoutes.has(route.key)) {
+        const cards = await cdp.eval(`(() => ({
+          panel: document.querySelector('[data-recent-accepted-evidence="source-linked"]')?.dataset.acceptedRoute || '',
+          ids: [...document.querySelectorAll('[data-accepted-evidence-id]')].map(n => n.dataset.acceptedEvidenceId),
+          evidenceDrawerCount: document.querySelectorAll('[data-accepted-evidence-id] details').length,
+          text: document.querySelector('[data-recent-accepted-evidence="source-linked"]')?.innerText || ''
+        }))()`);
+        assert.equal(cards.panel, route.key, `recent accepted evidence panel absent from ${route.key}`);
+        assert(cards.ids.length >= 1 && cards.ids.length <= 3, `accepted records missing on ${route.key}`);
+        assert.equal(new Set(cards.ids).size, cards.ids.length, `duplicate public accepted record on ${route.key}`);
+        assert(cards.evidenceDrawerCount > 0, `source evidence missing from ${route.key}`);
+        assert(!/full evidence-review cutoff|gaps in the intervening dates|source-linked report|await review|being added individually/i.test(cards.text),
+          `internal update notation leaked into ${route.key}`);
+        assert(!cards.text.includes('CORE_WARTIME_EVENT'), `machine event type leaked into ${route.key}`);
+      }
+      if (route.key === 'hormuz.economy') {
+        const futures = await cdp.eval(`(() => ({
+          date: document.querySelector('[data-recent-oil-futures]')?.dataset.recentOilFutures || '',
+          hasSource: Boolean(document.querySelector('[data-recent-oil-futures] details')),
+          content: document.querySelector('[data-recent-oil-futures]')?.innerText || ''
+        }))()`);
+        assert(/^2026-/.test(futures.date), 'dated futures comparison is missing');
+        assert(futures.hasSource, 'oil futures comparison must retain source link');
+        assert(/Brent/.test(futures.content) && /WTI/.test(futures.content), 'oil benchmarks must be separate');
+      }
+      if (hasSeq46NuclearRecord && ['talks.nuclear','talks.regional'].includes(route.key)) {
+        const report = await cdp.eval(`(() => ({
+          section: document.querySelector('[data-recent-accepted-evidence="source-linked"]')?.dataset.acceptedRoute || '',
+          ids: [...document.querySelectorAll('[data-accepted-evidence-id]')].map(el => el.dataset.acceptedEvidenceId),
+          sourceCount: document.querySelectorAll('[data-accepted-evidence-id] details').length,
+        }))()`);
+        assert.equal(report.section, route.key, 'qualifying November diplomacy record not shown on '+route.key);
+        assert(report.sourceCount > 0, 'current nuclear/regional source links missing on '+route.key);
+        if (route.key === 'talks.nuclear') {
+          assert(report.ids.includes('DIP-IAEA-IRAN-SAFEGUARDS-20261119'), 'IAEA status absent from current Nuclear Talks reader');
+        }
+        if (route.key === 'talks.regional') {
+          assert(report.ids.includes('DIP-IRAQ-JURF-SAKHAR-COMMAND-COMPROMISE-20261119'), 'Iraq regional security update absent from current Regional Diplomacy reader');
+        }
+      }
       if (route.hiddenNav) {
         assert.equal(view.currentSecondary, undefined, `buried route leaked into secondary navigation: ${route.key}`);
       } else {
@@ -311,7 +365,26 @@ async function loadDirectRoute(cdp, route) {
       latest: document.querySelectorAll('.compact-record-list .chronology-card').length,
       metrics: document.querySelectorAll('.metric-card').length
     }))()`);
-    assert.match(overview.text, /How the conflict opened/);
+    const opening = await cdp.eval(`(() => {
+      const section = document.querySelector('[data-road-to-war]');
+      return section ? {
+        title: section.querySelector('h2')?.textContent,
+        id: section.id,
+        eventIds: [...section.querySelectorAll('.road-to-war-event')].map(row => row.dataset.eventId),
+        drawerCount: section.querySelectorAll('.road-to-war-event .evidence-drawer').length,
+        missingSourceLinks: [...section.querySelectorAll('.road-to-war-event')].filter(row => !row.querySelector('.evidence-drawer .source-link-list a[href^="https://"], .evidence-drawer .source-link-list a[href^="http://"]')).map(row => row.dataset.eventId)
+      } : null;
+    })()`);
+    assert(opening, 'registered road-to-war chronology must render on the overview');
+    assert.equal(opening.title, 'How the war started');
+    assert.equal(opening.id, 'conflict-opening', 'opening section must retain its deep link');
+    for (const id of ['PRE-20260130-CENTCOM-NAVIGATION-WARNING', 'PRE-20260203-IRGC-STENA-IMPERATIVE-THREAT', 'PRE-20260217-HORMUZ-RESTRICTION-ANNOUNCEMENT', 'PRE-20260219-US-NEGOTIATION-WINDOW', 'EV-20260228-001']) {
+      assert(opening.eventIds.includes(id), 'road-to-war event missing: ' + id);
+    }
+    assert.equal(opening.drawerCount, opening.eventIds.length, 'each opening event must expose evidence');
+    assert.equal(opening.eventIds.length, 20, 'full road-to-war chronology must render');
+    assert.deepEqual(opening.missingSourceLinks, [], 'each event must contain a resolved external source link');
+    assert.equal(new Set(opening.eventIds).size, opening.eventIds.length, 'opening chain contains a duplicate event');
     assert.match(overview.text, /Where things stand now/);
     assert.match(overview.text, /Where to go next/);
     assert.match(overview.text, /The June MOU is no longer in force; negotiations continue/);

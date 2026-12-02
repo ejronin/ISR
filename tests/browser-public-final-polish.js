@@ -44,7 +44,7 @@ async function route(cdp, routeKey) { await cdp.eval(`location.hash=${JSON.strin
         const position = node => node ? [...article.children].indexOf(node) : -1;
         const focusTarget = current?.querySelector('.orientation-actions a'); focusTarget?.focus(); const focusStyle = focusTarget ? getComputedStyle(focusTarget) : null;
         const articleText = article?.innerText || '';
-        const overflow = [...(article?.querySelectorAll(':scope > *') || [])].some(node => { const rect=node.getBoundingClientRect(); return rect.left < -1 || rect.right > innerWidth + 1 || node.scrollWidth > node.clientWidth + 1; });
+        const overflowNodes = [...(article?.querySelectorAll(':scope > *') || [])].filter(node => { const rect=node.getBoundingClientRect(); return rect.left < -1 || rect.right > innerWidth + 1 || node.scrollWidth > node.clientWidth + 1; }).map(node => { const rect=node.getBoundingClientRect(); const style=getComputedStyle(node); return {tag:node.tagName,id:node.id,className:node.className,heading:node.querySelector('h2,h3')?.textContent,rect:{left:rect.left,right:rect.right,width:rect.width},scrollWidth:node.scrollWidth,clientWidth:node.clientWidth,viewport:innerWidth,display:style.display,grid:style.gridTemplateColumns,children:[...node.querySelectorAll('*')].filter(child=>{const box=child.getBoundingClientRect();return box.width>0&&(box.right>rect.right+1||box.left<rect.left-1||child.scrollWidth>child.clientWidth+1);}).slice(0,15).map(child=>({tag:child.tagName,className:typeof child.className==='string'?child.className:'svg',id:child.id,text:child.textContent?.slice(0,100),width:child.getBoundingClientRect().width,right:child.getBoundingClientRect().right,scroll:child.scrollWidth,client:child.clientWidth}))}; }); const overflow = overflowNodes.length > 0;
         return {
           currentIndex: position(current), clockIndex: position(clocks), narrativeIndex: position(narratives), historicalIndex: position(historical), latestIndex: position(latest),
           domains, focusOutline: focusStyle?.outlineStyle || '',
@@ -56,7 +56,7 @@ async function route(cdp, routeKey) { await cdp.eval(`location.hash=${JSON.strin
           narrativeContractNull: window.ATLAS_PUBLIC_STATE?.narrativeContract === null,
           retiredNarrativeCount: article?.querySelectorAll('[data-war-in-90-seconds],[data-objective-orientation],[data-us-war-rationale],[data-hormuz-trajectory]').length || 0,
           internalPersonaText: /\\bROOK\\b|PR\\/CI/.test(articleText),
-          overflow,
+          overflow, overflowNodes,
           footer: document.querySelector('.page-footer')?.innerText || ''
         };
       })()`);
@@ -76,7 +76,7 @@ async function route(cdp, routeKey) { await cdp.eval(`location.hash=${JSON.strin
       assert.equal(start.narrativeContractNull, true, `retired privileged narrative contract remains active at ${width}px`);
       assert.equal(start.retiredNarrativeCount, 0, `retired narrative modules still render at ${width}px`);
       assert.equal(start.internalPersonaText, false, `public Overview exposes internal persona terminology at ${width}px`);
-      assert.equal(start.overflow, false, `Overview content escapes its viewport at ${width}px`);
+      assert.equal(start.overflow, false, `Overview content escapes its viewport at ${width}px: ${JSON.stringify(start.overflowNodes)}`);
       assert(start.domains.some(item => /strike advantage/i.test(item.title)), `reader-first military outcome is absent at ${width}px`);
       assert(start.domains.some(item => /not secured exclusive control of Hormuz/i.test(item.title)), `reader-first Hormuz outcome is absent at ${width}px`);
       assert(start.domains.some(item => /Economic pressure on Iran is severe/i.test(item.title)), `reader-first economy outcome is absent at ${width}px`);

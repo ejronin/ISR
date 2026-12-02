@@ -69,6 +69,9 @@ jobs:
           git cat-file -e "$base^{commit}"
           python scripts/rook_intake_status.py validate --compare-ref "$base"
           python tests/rook-intake-pipeline.test.py
+          python tests/test_rook_freshness_watchdog.py
+          python tests/test_rook_source_probe.py
+          python tests/test_atlas_recovery_queue.py
           python tests/release-change-classification.test.py
 
       - name: Validate qualification topology and immutable authority
@@ -216,6 +219,10 @@ jobs:
           python scripts/validate_public_runtime_inventory.py --site-root _site --require-build-info
           python scripts/validate_public_deployment.py --site-root _site --require-build-info
           python scripts/validate.py
+
+      - name: Check nonauthorizing browser diagnostics
+        shell: bash
+        run: bash tests/browser-diagnostic-inventory.test.sh
 
       - name: Exercise full current reader and accessibility behavior
         shell: bash
