@@ -71,7 +71,8 @@
         "projection_readiness": "SOURCE_DEPENDENT_NOT_PLOT_READY",
         "uncertainty_note": "No source-grounded strike coordinates or independently confirmed BDA",
         "source_url": "https://www.reuters.com/world/middle-east/yemens-houthis-advance-within-80-km-aden-sources-say-2026-11-02/"
-      }
+      },
+      "relationship": "PREVIOUS_REUTERS_REPORT_REITERATED_NO_NEW_INDEPENDENT_EVIDENCE"
     },
     {
       "occurrence_time": "2026-11-02_DATE_ONLY_TIME_UNVERIFIED",
@@ -89,7 +90,8 @@
       "geospatial": {
         "map_eligibility": "nonspatial",
         "projection_readiness": "NOT_APPLICABLE"
-      }
+      },
+      "relationship": "LATER_MEDIATION_STATEMENT_NO_SIGNED_AGREEMENT"
     }
   ],
   "claims_and_corrections": [
