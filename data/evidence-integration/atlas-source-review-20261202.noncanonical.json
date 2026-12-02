@@ -1,0 +1,247 @@
+{
+  "artifact_role": "NONCANONICAL_ATLAS_SOURCE_REVIEW",
+  "status": "SELECTIVE_SOURCE_REVIEW_PENDING_REGISTRATION_REPLAY",
+  "review_time": "2026-12-02T18:16:00Z",
+  "full_window_complete": false,
+  "scope": "Selective December 1–2 public-source review; no assertion of all-domain coverage.",
+  "sources": [
+    {
+      "source_id": "SRC-202612020001",
+      "outlet": "Saudi Press Agency",
+      "published_date": "2026-12-02",
+      "url": "https://www.spa.gov.sa/en/N2741073",
+      "source_role": "PRIMARY_OFFICIAL_STATEMENT",
+      "title": "Saudi–Qatar defence cooperation agreement"
+    },
+    {
+      "source_id": "SRC-202612020002",
+      "outlet": "Qatar News Agency",
+      "published_date": "2026-12-01",
+      "url": "https://qna.org.qa/en/news/news-details?date=1%2F12%2F2026&id=deputy-prime-minister-and-minister-of-defense-meets-saudi-defense-minister",
+      "source_role": "PRIMARY_OFFICIAL_STATEMENT",
+      "title": "Qatari confirmation of agreement"
+    },
+    {
+      "source_id": "SRC-202612020003",
+      "outlet": "The Peninsula Qatar",
+      "published_date": "2026-12-01",
+      "url": "https://thepeninsulaqatar.com/article/01/12/2026/deputy-prime-minister-and-minister-of-state-for-defense-affairs-meets-saudi-minister-of-defense",
+      "source_role": "STATEMENT_CARRIER",
+      "title": "Qatari defence minister meeting"
+    },
+    {
+      "source_id": "SRC-202612020004",
+      "outlet": "Reuters via Investing.com",
+      "published_date": "2026-12-01",
+      "url": "https://www.investing.com/news/commodities-news/trump-says-us-is-not-looking-for-an-agreement-with-iran-5059376",
+      "source_role": "STATEMENT_CARRIER",
+      "title": "Trump comments on agreement"
+    },
+    {
+      "source_id": "SRC-202612020005",
+      "outlet": "ABC News",
+      "published_date": "2026-12-01",
+      "url": "https://abcnews.com/International/live-updates/iran-live-updates-centcom-claims-strike-iranian-minelaying/?id=138525913",
+      "source_role": "CONFLICTING_STATEMENT_CARRIER",
+      "title": "Iranian claims and U.S. official denial"
+    },
+    {
+      "source_id": "SRC-202612020006",
+      "outlet": "Reuters",
+      "published_date": "2026-12-01",
+      "url": "https://www.reuters.com/world/middle-east/iran-will-soon-carry-out-plans-counter-us-blockade-guards-navy-official-says-2026-12-01/",
+      "source_role": "STATEMENT_CARRIER",
+      "title": "Iran announces intention to counter blockade"
+    },
+    {
+      "source_id": "SRC-202612020007",
+      "outlet": "Reuters",
+      "published_date": "2026-12-02",
+      "url": "https://www.reuters.com/world/middle-east/iran-says-tanker-catches-fire-after-hitting-sea-mine-strait-hormuz-2026-12-02/",
+      "source_role": "ATTRIBUTED_REPORT",
+      "title": "Iranian mine incident allegations"
+    },
+    {
+      "source_id": "SRC-202612020008",
+      "outlet": "Reuters",
+      "published_date": "2026-12-02",
+      "url": "https://www.reuters.com/world/middle-east/lng-tanker-hit-by-projectile-strait-hormuz-ukmto-says-2026-12-02/",
+      "source_role": "MARITIME_ADVISORY_AND_OFFICIAL_STATEMENT_CARRIER",
+      "title": "UKMTO and India report commercial tanker incident"
+    },
+    {
+      "source_id": "SRC-202612020009",
+      "outlet": "U.S. Treasury",
+      "published_date": "2026-12-02",
+      "url": "https://content.govdelivery.com/accounts/USTREAS/bulletins/434c81d?reqfrom=share",
+      "source_role": "PRIMARY_OFFICIAL_STATEMENT",
+      "title": "100 days of Operation Economic Outcast"
+    },
+    {
+      "source_id": "SRC-202612020010",
+      "outlet": "Washington Post",
+      "published_date": "2026-12-02",
+      "url": "https://www.washingtonpost.com/world/2026/12/02/100-days-into-us-pressure-campaign-iran-is-showing-signs-desperation-treasury-says/",
+      "source_role": "STATEMENT_CARRIER",
+      "title": "Treasury assessment of economic pressure"
+    },
+    {
+      "source_id": "SRC-202612020011",
+      "outlet": "Security Council Report",
+      "published_date": "2026-12-01",
+      "url": "https://www.securitycouncilreport.org/monthly-forecast/2026-12/iran-18.php",
+      "source_role": "SECONDARY_REPORT",
+      "title": "December Iran sanctions and safeguards forecast"
+    },
+    {
+      "source_id": "SRC-202612020012",
+      "outlet": "Anadolu Agency",
+      "published_date": "2026-12-02",
+      "url": "https://www.aa.com.tr/en/middle-east/tanker-hit-by-unknown-projectile-while-exiting-strait-of-hormuz-uk-maritime-agency-says/4145593",
+      "source_role": "MARITIME_ADVISORY_CARRIER",
+      "title": "UKMTO incident corroboration"
+    }
+  ],
+  "events": [
+    {
+      "event_id": "EVT-20261201-QATAR-SAUDI-DEFENCE-COOPERATION",
+      "event_date": "2026-12-01",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "DIPLOMATIC_OR_POLICY_EVENT",
+      "event_type": "DIPLOMATIC_OR_POLICY_EVENT",
+      "strike_countable": false,
+      "summary": "Saudi Arabia and Qatar announced the signing of a bilateral defence cooperation agreement on December 1.",
+      "source_ids": [
+        "SRC-202612020001",
+        "SRC-202612020002",
+        "SRC-202612020003"
+      ],
+      "game_knowledge_time": "2026-12-02T18:16:00Z"
+    },
+    {
+      "event_id": "EVT-20261201-US-AGREEMENT-STATEMENT",
+      "event_date": "2026-12-01",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "DIPLOMATIC_OR_POLICY_EVENT",
+      "event_type": "DIPLOMATIC_OR_POLICY_EVENT",
+      "strike_countable": false,
+      "summary": "Trump said the United States was not seeking an agreement with Iran and wanted a lasting rather than short-term end to the conflict.",
+      "source_ids": [
+        "SRC-202612020004",
+        "SRC-202612020005"
+      ],
+      "game_knowledge_time": "2026-12-02T18:16:00Z"
+    },
+    {
+      "event_id": "EVT-20261201-IRAN-BLOCKADE-INTENT",
+      "event_date": "2026-12-01",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "DIPLOMATIC_OR_POLICY_EVENT",
+      "event_type": "DIPLOMATIC_OR_POLICY_EVENT",
+      "strike_countable": false,
+      "summary": "An IRGC navy official announced an intention to counter the U.S. blockade.",
+      "source_ids": [
+        "SRC-202612020006"
+      ],
+      "game_knowledge_time": "2026-12-02T18:16:00Z"
+    },
+    {
+      "event_id": "EVT-20261201-MINE-CLAIMS-DISPUTE",
+      "event_date": "2026-12-01",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "STATE_SNAPSHOT",
+      "event_type": "MARITIME_SECURITY",
+      "strike_countable": false,
+      "summary": "Iranian authorities claimed multiple tanker mine incidents; a U.S. official disputed the December 1 claims. Vessel-level corroboration and mine attribution remain unresolved.",
+      "source_ids": [
+        "SRC-202612020005",
+        "SRC-202612020007"
+      ],
+      "game_knowledge_time": "2026-12-02T18:16:00Z"
+    },
+    {
+      "event_id": "EVT-20261202-COMMERCIAL-TANKER-INCIDENT",
+      "event_date": "2026-12-02",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "STATE_SNAPSHOT",
+      "event_type": "MARITIME_SECURITY",
+      "strike_countable": false,
+      "summary": "UKMTO reported a projectile incident involving a commercial LNG tanker. The crew were reported safe. India's shipping minister separately confirmed a tanker incident and crew safety. Attribution was not established.",
+      "source_ids": [
+        "SRC-202612020008",
+        "SRC-202612020012"
+      ],
+      "game_knowledge_time": "2026-12-02T18:16:00Z"
+    },
+    {
+      "event_id": "EVT-20261202-ECONOMIC-OUTCAST-100-DAYS",
+      "event_date": "2026-12-02",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "STATE_SNAPSHOT",
+      "event_type": "ECONOMIC_SNAPSHOT",
+      "strike_countable": false,
+      "summary": "Treasury issued its 100-day assessment of Operation Economic Outcast, attributing economic pressure and restrictions on Iran's financial networks to the campaign.",
+      "source_ids": [
+        "SRC-202612020009",
+        "SRC-202612020010"
+      ],
+      "game_knowledge_time": "2026-12-02T18:16:00Z"
+    },
+    {
+      "event_id": "EVT-20261201-UN-SANCTIONS-FORECAST",
+      "event_date": "2026-12-01",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "DIPLOMATIC_OR_POLICY_EVENT",
+      "event_type": "DIPLOMATIC_OR_POLICY_EVENT",
+      "strike_countable": false,
+      "summary": "Security Council Report published its December forecast, recapping November 13 IAEA safeguards findings and sanctions-monitoring developments. This is a new publication, not a new IAEA inspection or report.",
+      "source_ids": [
+        "SRC-202612020011"
+      ],
+      "game_knowledge_time": "2026-12-02T18:16:00Z"
+    }
+  ],
+  "entities": [],
+  "existing_source_refs": [],
+  "source_limitations": [
+    "SPA/QNA and Treasury indexed extracts were available; direct page retrieval was unsuccessful. Qatar Peninsula and Washington Post provide corroborating statement coverage. Do not claim full primary document inspection.",
+    "Reuters and ABC report attributed competing claims; the later December 2 verified incident does not independently establish the December 1 claim count or cause.",
+    "No exact casualty totals, coordinates, operational dispositions, or aggregate strike increments are inferred.",
+    "No claims of new IAEA findings beyond the November 13 report."
+  ],
+  "claims_referrals": [
+    {
+      "proposition": "Iran's announced intention establishes that the blockade has been defeated.",
+      "proposed_disposition": "UNSUBSTANTIATED",
+      "basis": "A declared intention is not a demonstrated outcome.",
+      "source_ids": [
+        "SRC-202612020006"
+      ],
+      "knowledge_of_falsehood": "NOT_ESTABLISHED"
+    },
+    {
+      "proposition": "The exact number of December 1 Iranian mine incidents is verified.",
+      "proposed_disposition": "UNSUBSTANTIATED",
+      "basis": "Iranian claims and U.S. denial conflict; subsequent verified projectile incident must be separated by date and mechanism.",
+      "source_ids": [
+        "SRC-202612020005",
+        "SRC-202612020007",
+        "SRC-202612020008",
+        "SRC-202612020012"
+      ],
+      "knowledge_of_falsehood": "NOT_ESTABLISHED"
+    },
+    {
+      "proposition": "Saudi Arabia and Qatar signed a defence cooperation agreement on December 1.",
+      "proposed_disposition": "SUPPORTED",
+      "basis": "Both governments' announcements corroborate signature. Text and effective date not established; no inferred automatic mutual-defence clause.",
+      "source_ids": [
+        "SRC-202612020001",
+        "SRC-202612020002",
+        "SRC-202612020003"
+      ],
+      "knowledge_of_falsehood": "NOT_APPLICABLE"
+    }
+  ],
+  "remaining": "Registration deduplication, exact-head qualification, acceptance of evidence and claims through respective authorities, full-window recovery, and production verification remain outstanding."
+}
