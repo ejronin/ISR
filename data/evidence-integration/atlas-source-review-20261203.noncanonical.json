@@ -1,0 +1,339 @@
+{
+  "artifact_role": "NONCANONICAL_ATLAS_SOURCE_REVIEW",
+  "status": "SELECTIVE_SOURCE_REVIEW_PENDING_REGISTRATION_REPLAY",
+  "review_time": "2026-12-03T20:57:00Z",
+  "full_window_complete": false,
+  "scope": "December 2–3 economic, diplomatic, maritime and civilian-impact observations.",
+  "sources": [
+    {
+      "source_id": "SRC-202612030001",
+      "outlet": "U.S. Treasury",
+      "published_date": "2026-12-02",
+      "url": "https://home.treasury.gov/news/press-releases/sb0701/",
+      "source_role": "PRIMARY_OFFICIAL_ASSESSMENT",
+      "title": "100 days of Operation Economic Outcast"
+    },
+    {
+      "source_id": "SRC-202612030002",
+      "outlet": "FinCEN",
+      "published_date": "2026-12-02",
+      "url": "https://www.fincen.gov/news/news-releases/operation-economic-outcast-targets-uae-branches-pakistan-based-bank/",
+      "source_role": "PRIMARY_OFFICIAL_PROPOSED_REGULATORY_ACTION",
+      "title": "Proposed UBL UAE correspondent banking restriction"
+    },
+    {
+      "source_id": "SRC-202612030003",
+      "outlet": "FinCEN",
+      "published_date": "2026-12-02",
+      "url": "https://www.fincen.gov/resources/statutes-regulations/federal-register-notices/proposal-special-measure-regarding-united-bank-limited-uae-financial-institution-operating-outside-united-states-primary-money-laundering-concern/",
+      "source_role": "PRIMARY_REGULATORY_NOTICE",
+      "title": "Notice of proposed rulemaking"
+    },
+    {
+      "source_id": "SRC-202612030004",
+      "outlet": "Radio Pakistan",
+      "published_date": "2026-12-03",
+      "url": "https://radio.gov.pk/03-12-2026/pm-to-visit-iran-tomorrow-to-attend-eco-summit",
+      "source_role": "OFFICIAL_STATE_BROADCAST",
+      "title": "Pakistan announces December 4 ECO summit participation"
+    },
+    {
+      "source_id": "SRC-202612030005",
+      "outlet": "Associated Press of Pakistan",
+      "published_date": "2026-12-03",
+      "url": "https://www.app.com.pk/national/pm-to-visit-iran-for-18th-eco-summit-in-tehran-on-dec-4/",
+      "source_role": "OFFICIAL_FOREIGN_OFFICE_STATEMENT_CARRIER",
+      "title": "Foreign Office announcement"
+    },
+    {
+      "source_id": "SRC-202612030006",
+      "outlet": "Reuters",
+      "published_date": "2026-12-03",
+      "url": "https://www.reuters.com/business/energy/oil-rises-third-day-gulf-shipping-attacks-increase-supply-worries-2026-12-03/",
+      "source_role": "INDEPENDENT_MARKET_REPORT",
+      "title": "December 3 crude futures settlement"
+    },
+    {
+      "source_id": "SRC-202612030007",
+      "outlet": "Reuters",
+      "published_date": "2026-12-02",
+      "url": "https://www.reuters.com/world/middle-east/iran-threatens-destroy-regional-energy-infrastructure-if-its-own-facilities-are-2026-12-02/",
+      "source_role": "ATTRIBUTED_OFFICIAL_STATEMENT",
+      "title": "Iran conditional energy infrastructure threat"
+    },
+    {
+      "source_id": "SRC-202612030008",
+      "outlet": "Washington Post",
+      "published_date": "2026-12-03",
+      "url": "https://www.washingtonpost.com/world/2026/12/03/iran-is-testing-limits-trumps-blockade-struggling-break-through/",
+      "source_role": "INDEPENDENT_REPORT_WITH_ATTRIBUTED_OFFICIAL_AND_ANALYST_ASSESSMENTS",
+      "title": "Blockade outcome and Iran trade assessment"
+    },
+    {
+      "source_id": "SRC-202612030009",
+      "outlet": "Reuters",
+      "published_date": "2026-12-03",
+      "url": "https://www.reuters.com/world/middle-east/loud-boom-heard-riyadh-smoke-seen-city-centre-2026-12-02/",
+      "source_role": "OFFICIAL_STATEMENT_CARRIER_AND_REPORTING",
+      "title": "Saudi civilian property damage and injuries"
+    },
+    {
+      "source_id": "SRC-202612030010",
+      "outlet": "Saudi Gazette",
+      "published_date": "2026-12-03",
+      "url": "https://saudigazette.com.sa/article/666707/saudi-arabia/4-injured-as-debris-from-intercepted-houthi-cruise-missile-falls-on-riyadh-office-tower",
+      "source_role": "CIVIL_DEFENSE_STATEMENT_CARRIER",
+      "title": "Saudi civilian impact report"
+    },
+    {
+      "source_id": "SRC-202612030011",
+      "outlet": "Associated Press",
+      "published_date": "2026-12-03",
+      "url": "https://apnews.com/article/be41149543a64bbe6f48dde616505b0d",
+      "source_role": "INDEPENDENT_REPORT",
+      "title": "Regional news and Riyadh civilian impact"
+    }
+  ],
+  "events": [
+    {
+      "event_id": "EVT-20261202-FINCEN-UBL-UAE-PROPOSAL",
+      "event_date": "2026-12-02",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "STATE_SNAPSHOT",
+      "event_type": "ECONOMIC_SNAPSHOT",
+      "strike_countable": false,
+      "summary": "FinCEN proposed restricting the UAE branches of United Bank Limited from access to U.S. correspondent banking. The measure is a proposed rule, not a completed restriction.",
+      "source_ids": [
+        "SRC-202612030002",
+        "SRC-202612030003"
+      ],
+      "game_knowledge_time": "2026-12-03T20:57:00Z"
+    },
+    {
+      "event_id": "EVT-20261203-PAKISTAN-ECO-ANNOUNCEMENT",
+      "event_date": "2026-12-03",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "DIPLOMATIC_OR_POLICY_EVENT",
+      "event_type": "DIPLOMATIC_OR_POLICY_EVENT",
+      "strike_countable": false,
+      "summary": "Pakistan announced that its prime minister would attend the ECO summit in Tehran on December 4, with regional trade, energy cooperation and connectivity on the agenda.",
+      "source_ids": [
+        "SRC-202612030004",
+        "SRC-202612030005"
+      ],
+      "game_knowledge_time": "2026-12-03T20:57:00Z"
+    },
+    {
+      "event_id": "EVT-20261203-OIL-FUTURES-SETTLEMENT",
+      "event_date": "2026-12-03",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "STATE_SNAPSHOT",
+      "event_type": "ECONOMIC_SNAPSHOT",
+      "strike_countable": false,
+      "summary": "Reuters reported December 3 futures settlements of $92.94 per barrel for Brent and $84.36 for WTI. The market report attributed the decline to rising U.S. supply and inventories despite regional shipping disruption.",
+      "source_ids": [
+        "SRC-202612030006"
+      ],
+      "game_knowledge_time": "2026-12-03T20:57:00Z"
+    },
+    {
+      "event_id": "EVT-20261202-IRAN-CONDITIONAL-ENERGY-THREAT",
+      "event_date": "2026-12-02",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "DIPLOMATIC_OR_POLICY_EVENT",
+      "event_type": "DIPLOMATIC_OR_POLICY_EVENT",
+      "strike_countable": false,
+      "summary": "Iran issued a conditional threat of retaliation against regional energy infrastructure if its own energy infrastructure is attacked. This records the official statement, not execution of the threat.",
+      "source_ids": [
+        "SRC-202612030007"
+      ],
+      "game_knowledge_time": "2026-12-03T20:57:00Z"
+    },
+    {
+      "event_id": "EVT-20261203-BLOCKADE-OUTCOME-REPORT",
+      "event_date": "2026-12-03",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "STATE_SNAPSHOT",
+      "event_type": "MARITIME_SECURITY",
+      "strike_countable": false,
+      "summary": "Independent reporting described substantial limits on Iranian oil exports and quoted CENTCOM saying Iran had not achieved its announced blockade breakthrough. The report also distinguished remaining refined-product trade from crude oil exports.",
+      "source_ids": [
+        "SRC-202612030008"
+      ],
+      "game_knowledge_time": "2026-12-03T20:57:00Z"
+    },
+    {
+      "event_id": "EVT-20261203-RIYADH-CIVILIAN-IMPACT",
+      "event_date": "2026-12-03",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "STATE_SNAPSHOT",
+      "event_type": "REGIONAL_SECURITY",
+      "strike_countable": false,
+      "summary": "Saudi authorities reported civilian injuries and damage to an office building in Riyadh following an intercepted Houthi attack. The civilian impact was independently reported.",
+      "source_ids": [
+        "SRC-202612030009",
+        "SRC-202612030010",
+        "SRC-202612030011"
+      ],
+      "game_knowledge_time": "2026-12-03T20:57:00Z"
+    }
+  ],
+  "entities": [
+    {
+      "entity_type": "economic",
+      "entity_id": "ECON-20261202-FINCEN-UBL-UAE-PROPOSAL",
+      "mode": "add",
+      "record": {
+        "economic_id": "ECON-20261202-FINCEN-UBL-UAE-PROPOSAL",
+        "date": "2026-12-02",
+        "knowledge_time": "2026-12-03T20:57:00Z",
+        "source_ids": [
+          "SRC-202612030002",
+          "SRC-202612030003"
+        ],
+        "event_refs": [
+          "EVT-20261202-FINCEN-UBL-UAE-PROPOSAL"
+        ],
+        "observed_state": "FinCEN proposed restricting the UAE branches of United Bank Limited from access to U.S. correspondent banking. The measure is a proposed rule, not a completed restriction.",
+        "metric": "FinCEN proposed Section 311 correspondent banking measure",
+        "status": "PROPOSED_RULE_NOT_FINAL"
+      }
+    },
+    {
+      "entity_type": "diplomacy",
+      "entity_id": "DIP-20261203-PAKISTAN-ECO-ANNOUNCEMENT",
+      "mode": "add",
+      "record": {
+        "diplomacy_id": "DIP-20261203-PAKISTAN-ECO-ANNOUNCEMENT",
+        "date": "2026-12-03",
+        "knowledge_time": "2026-12-03T20:57:00Z",
+        "source_ids": [
+          "SRC-202612030004",
+          "SRC-202612030005"
+        ],
+        "event_refs": [
+          "EVT-20261203-PAKISTAN-ECO-ANNOUNCEMENT"
+        ],
+        "observed_state": "Pakistan announced that its prime minister would attend the ECO summit in Tehran on December 4, with regional trade, energy cooperation and connectivity on the agenda."
+      }
+    },
+    {
+      "entity_type": "economic",
+      "entity_id": "ECON-20261203-OIL-FUTURES-SETTLEMENT",
+      "mode": "add",
+      "record": {
+        "economic_id": "ECON-20261203-OIL-FUTURES-SETTLEMENT",
+        "date": "2026-12-03",
+        "knowledge_time": "2026-12-03T20:57:00Z",
+        "source_ids": [
+          "SRC-202612030006"
+        ],
+        "event_refs": [
+          "EVT-20261203-OIL-FUTURES-SETTLEMENT"
+        ],
+        "observed_state": "Reuters reported December 3 futures settlements of $92.94 per barrel for Brent and $84.36 for WTI. The market report attributed the decline to rising U.S. supply and inventories despite regional shipping disruption.",
+        "metric": "December 3 Brent and WTI futures settlements (USD per barrel)",
+        "brent_futures_usd_per_bbl": 92.94,
+        "wti_futures_usd_per_bbl": 84.36,
+        "measurement_basis": "Reuters futures settlement; not spot-price series"
+      }
+    },
+    {
+      "entity_type": "diplomacy",
+      "entity_id": "DIP-20261202-IRAN-CONDITIONAL-ENERGY-THREAT",
+      "mode": "add",
+      "record": {
+        "diplomacy_id": "DIP-20261202-IRAN-CONDITIONAL-ENERGY-THREAT",
+        "date": "2026-12-02",
+        "knowledge_time": "2026-12-03T20:57:00Z",
+        "source_ids": [
+          "SRC-202612030007"
+        ],
+        "event_refs": [
+          "EVT-20261202-IRAN-CONDITIONAL-ENERGY-THREAT"
+        ],
+        "observed_state": "Iran issued a conditional threat of retaliation against regional energy infrastructure if its own energy infrastructure is attacked. This records the official statement, not execution of the threat."
+      }
+    },
+    {
+      "entity_type": "shipping",
+      "entity_id": "SHIP-20261203-BLOCKADE-OUTCOME-REPORT",
+      "mode": "add",
+      "record": {
+        "shipping_id": "SHIP-20261203-BLOCKADE-OUTCOME-REPORT",
+        "date": "2026-12-03",
+        "knowledge_time": "2026-12-03T20:57:00Z",
+        "source_ids": [
+          "SRC-202612030008"
+        ],
+        "event_refs": [
+          "EVT-20261203-BLOCKADE-OUTCOME-REPORT"
+        ],
+        "observed_state": "Independent reporting described substantial limits on Iranian oil exports and quoted CENTCOM saying Iran had not achieved its announced blockade breakthrough. The report also distinguished remaining refined-product trade from crude oil exports."
+      }
+    },
+    {
+      "entity_type": "economic",
+      "entity_id": "ECON-20261202-ECONOMIC-OUTCAST-100-DAYS",
+      "mode": "update",
+      "record": {
+        "economic_id": "ECON-20261202-ECONOMIC-OUTCAST-100-DAYS",
+        "date": "2026-12-02",
+        "knowledge_time": "2026-12-03T20:57:00Z",
+        "source_ids": [
+          "SRC-202612020009",
+          "SRC-202612020010",
+          "SRC-202612030001"
+        ],
+        "event_refs": [
+          "EVT-20261202-ECONOMIC-OUTCAST-100-DAYS"
+        ],
+        "observed_state": "Treasury issued its 100-day assessment of Operation Economic Outcast and reported more than 280 sanctioned targets under the operation, including 30 vessels. It reported that Iranian crude oil loadings had stopped after August 25 and described severe financial restrictions. These are attributed Treasury figures and claims; they are not a measurement of every category of Iranian exports.",
+        "metric": "Treasury 100-day economic-pressure assessment (attributed official statement)",
+        "reported_sanctioned_targets_lower_bound": 280,
+        "reported_sanctioned_vessels": 30,
+        "measurement_basis": "Treasury December 2 assessment; reported cumulative sanctions figures"
+      }
+    }
+  ],
+  "source_limitations": [
+    "Treasury's assessment is primary evidence of its published position. Its broad oil-trade claim must be reconciled with the independent report distinguishing crude oil from refined-product exports. Do not infer zero total petroleum-product trade.",
+    "FinCEN proposal and official announcement are not final implementation.",
+    "The ECO announcement concerns future participation on December 4; no completed meeting or signed agreement is asserted.",
+    "Reuters price report is a futures settlement, not spot-price series.",
+    "Riyadh event records civilian impact only, without strike totals or unverified attribution beyond the authorities' statements."
+  ],
+  "claims_referrals": [
+    {
+      "proposition": "Iran has achieved its announced blockade breakthrough.",
+      "proposed_disposition": "UNSUBSTANTIATED",
+      "basis": "December 3 independent reporting cites an official denial and continued severe limitations on exports. Exact scope of residual trade differs from crude exports; no claimant knowledge established.",
+      "source_ids": [
+        "SRC-202612030008",
+        "SRC-202612020006"
+      ],
+      "knowledge_of_falsehood": "NOT_ESTABLISHED"
+    },
+    {
+      "proposition": "The proposed UBL UAE restriction is already in force.",
+      "proposed_disposition": "FALSE_IF_ASSERTED",
+      "basis": "FinCEN identifies the action as proposed rulemaking. No attributed claimant identified; this is a classification guardrail, not a new public Lie Ledger entry.",
+      "source_ids": [
+        "SRC-202612030002",
+        "SRC-202612030003"
+      ],
+      "knowledge_of_falsehood": "NOT_ASSESSED"
+    },
+    {
+      "proposition": "Treasury's reported halt in oil trade establishes zero Iranian exports of every petroleum product.",
+      "proposed_disposition": "OVERBROAD_IF_ASSERTED",
+      "basis": "Treasury's primary statement and independent reporting use different commodity categories. Preserve scope and distinguish reported crude loading from residual product trade.",
+      "source_ids": [
+        "SRC-202612030001",
+        "SRC-202612030008"
+      ],
+      "knowledge_of_falsehood": "NOT_ESTABLISHED"
+    }
+  ],
+  "remaining": "Claims Forensics independent proposition adjudication, full-window collection, qualification and live attestation."
+}
