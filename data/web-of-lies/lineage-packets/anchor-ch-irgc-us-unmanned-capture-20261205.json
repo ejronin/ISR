@@ -1,0 +1,74 @@
+{
+  "artifact_role": "WEB_OF_LIES_LINEAGE_PACKET",
+  "as_of": "2026-09-20T18:45:00-04:00",
+  "basis_paths": [
+    "data/lie-ledger-v2-evidence-adjudications.json",
+    "data/claims-forensics/lie-ledger-semantic-overlay-20260919.json"
+  ],
+  "claim_family_id": "CH-IRGC-US-UNMANNED-CAPTURE-20261205",
+  "generation_mode": "CURRENT_CLAIMS_FORENSICS_CANONICAL_ANCHOR",
+  "information_events": [
+    {
+      "behavior_findings": [],
+      "canonical_claim_refs": [
+        "CI-CLM-IRGC-US-UNMANNED-CAPTURE-20261205-P01",
+        "CLM-IRGC-US-UNMANNED-CAPTURE-20261205",
+        "PROP-IRGC-US-UNMANNED-CAPTURE-20261205"
+      ],
+      "canonical_combined_assessment": "UNRESOLVED; KNOWLEDGE NOT ESTABLISHED",
+      "carrier_profile_ids": [],
+      "claim_family_id": "CH-IRGC-US-UNMANNED-CAPTURE-20261205",
+      "contrary_evidence_source_ids": [],
+      "correction_state": null,
+      "epistemic_posture": "CANONICAL_ADJUDICATION",
+      "event_id": "WOL-EVT-ANCHOR-CI_CLM_IRGC_US_UNMANNED_CAPTURE_20261205_P01",
+      "event_type": "CANONICAL_CLAIM_ANCHOR",
+      "evidence_source_ids": [
+        "SRC-202612050006",
+        "SRC-202612050007"
+      ],
+      "exact_statement": "The IRGC announced capture of a U.S. unmanned maritime vessel.",
+      "first_observed_at": "2026-12-05",
+      "independently_sourced": null,
+      "lineage_roles": [
+        "ORIGINATES"
+      ],
+      "originating_claimant": "IRGC Navy",
+      "plain_english_verdict": "Claims Forensics records: UNRESOLVED; KNOWLEDGE NOT ESTABLISHED. Web of Lies preserves that adjudication without inferring deception.",
+      "published_at": "2026-12-05",
+      "revenue_findings": [],
+      "source_id": "WOL-SRC-CLAIMANT-IRGC_NAVY",
+      "time_precision": "DATE_ONLY",
+      "translated_statement": null
+    }
+  ],
+  "notes": "Neutral current-ledger coverage anchor. public_ready=1; anchor_events=1; blocked_not_emitted=0. Anchor events are read-only Claims Forensics projections and never count as Hall incidents.",
+  "packet_id": "WOL-PKT-ANCHOR-CH_IRGC_US_UNMANNED_CAPTURE_20261205-20260920",
+  "promotion_flags": [],
+  "relationships": [],
+  "schema_version": "1.0",
+  "source_profiles": [
+    {
+      "authenticity_class": "UNKNOWN",
+      "behavior_classes": [
+        "UNKNOWN"
+      ],
+      "canonical_actor_id": null,
+      "canonical_outlet_profile_id": null,
+      "canonical_source_ids": [
+        "SRC-202612050006",
+        "SRC-202612050007"
+      ],
+      "classification_basis_event_ids": [],
+      "country_region": null,
+      "display_name": "IRGC Navy",
+      "primary_platform": null,
+      "revenue_basis_event_ids": [],
+      "revenue_model": [
+        "UNKNOWN_REVENUE_MODEL"
+      ],
+      "source_entity_type": "UNKNOWN",
+      "source_id": "WOL-SRC-CLAIMANT-IRGC_NAVY"
+    }
+  ]
+}
