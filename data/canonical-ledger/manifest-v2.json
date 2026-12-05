@@ -593,6 +593,17 @@
       "previous_lineage_sha256": "ed2b3a1f4911665cf2b75fe603123a209560fc52c79a606ae8ffafa78ce9928f",
       "sequence": 54,
       "sha256": "3ca7669c46f735ecfe720c164bfa287e4b0ac193d4be13bb06d30bcbca3888b7"
+    },
+    {
+      "acceptance_basis": "PACKET_STATUS_ACCEPTED",
+      "evidence_cutoff": "2026-11-12T13:00:00+00:00",
+      "known_at": "2026-12-05T14:37:00Z",
+      "lineage_sha256": "0c5f13a8bd869889b71ffe9c7639c722ab9b054464de7664d9b2e36ab23e697b",
+      "packet_id": "UPD-20261205-SELECTIVE-PUBLIC-EVIDENCE",
+      "path": "data/canonical-updates/UPD-20261205-SELECTIVE-PUBLIC-EVIDENCE.json",
+      "previous_lineage_sha256": "eacfaaa7479558db49583a97d0366b8c53177058f4322abe9abe3ddfca496e2d",
+      "sequence": 55,
+      "sha256": "4ed1461d074f3b1b71c09c8591d3a4122ac43157a695b12804f42054bdc30934"
     }
   ],
   "artifact_role": "APPEND_ONLY_CANONICAL_UPDATE_LEDGER_REGISTRY_V2",

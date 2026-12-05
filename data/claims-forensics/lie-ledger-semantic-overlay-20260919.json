@@ -717,18 +717,22 @@
       "public_include_in_accusation_count": true,
       "event_title": "Iranian claims of Hormuz tanker mine strikes",
       "event_baseline": "JMIC confirmed attacks on tankers but had no confirmation of the Iranian mine-strike claims as of November 26.",
-      "terminal_event_state": "Iran reported further tanker mine strikes on November 29. CENTCOM reported thwarting a mine-laying attempt. No independent vessel-level evidence confirms the new mine-strike claims.",
-      "plain_english_summary": "Iran reported further tanker mine strikes on November 29. CENTCOM reported thwarting a mine-laying attempt. No independent vessel-level evidence confirms the new mine-strike claims.",
+      "terminal_event_state": "The three-mine-strike claim is unsupported by independent incident evidence; do not add the claimed hull count to verified shipping losses.",
+      "plain_english_summary": "The three-mine-strike claim is unsupported by independent incident evidence; do not add the claimed hull count to verified shipping losses.",
       "how_we_know": [
         "Reuters carried the Iranian mine assertion.",
         "The JMIC incident record identified an unknown projectile rather than a verified mine.",
-        "The November 29 Iranian statements report two or three tankers; the reports do not establish distinct hulls or mine damage. CENTCOM's November 29 statement describes its separate interdiction."
+        "The November 29 Iranian statements report two or three tankers; the reports do not establish distinct hulls or mine damage. CENTCOM's November 29 statement describes its separate interdiction.",
+        "Tasnim carried the IRGC announcement.",
+        "The separately reported December 4 tanker attack involved an unidentified projectile; no verified mine mechanism or distinct three-hull record was supplied."
       ],
       "branches": [
         "SOURCE_STATEMENT",
         "OBSERVED_EVIDENCE"
       ],
-      "open_evidence_gaps": []
+      "open_evidence_gaps": [
+        "Authenticated incident reports identifying the three hulls and demonstrating mine causation."
+      ]
     },
     "CH-IRAN-FISHING-BOAT-ATTRIBUTION-20261129": {
       "classification": "ACCUSATION_CHAIN",
@@ -779,6 +783,57 @@
       ],
       "open_evidence_gaps": [
         "Authenticated underlying government documentation or independent evidence of the claimed military use, or evidence conclusively excluding it."
+      ]
+    },
+    "CH-IRAN-F16-ATTRIBUTION-20261205": {
+      "classification": "ACCUSATION_CHAIN",
+      "public_title": "Iranian claims about the December F-16 loss",
+      "public_finding": {
+        "key": "unresolved",
+        "label": "Unsupported"
+      },
+      "lie_ledger_accusation": true,
+      "public_include_in_accusation_count": true,
+      "event_title": "Iranian claims about the December F-16 loss",
+      "event_baseline": "The aircraft loss is confirmed; attribution remains unsupported. Conflicting statements and a withdrawal do not establish friendly fire or knowing deception.",
+      "terminal_event_state": "The aircraft loss is confirmed; attribution remains unsupported. Conflicting statements and a withdrawal do not establish friendly fire or knowing deception.",
+      "plain_english_summary": "The aircraft loss is confirmed; attribution remains unsupported. Conflicting statements and a withdrawal do not establish friendly fire or knowing deception.",
+      "how_we_know": [
+        "CENTCOM confirmed the aircraft loss and pilot recovery but said the cause was under investigation.",
+        "Mehr withdrew an earlier Iranian air-defence attribution.",
+        "The Iranian military's friendly-fire allegation has not been independently established."
+      ],
+      "branches": [
+        "SOURCE_STATEMENT",
+        "OBSERVED_EVIDENCE"
+      ],
+      "open_evidence_gaps": [
+        "An authenticated official investigation or independent incident evidence establishing the actual loss mechanism."
+      ]
+    },
+    "CH-IRGC-US-UNMANNED-CAPTURE-20261205": {
+      "classification": "ACCUSATION_CHAIN",
+      "public_title": "Iranian claim of a new U.S. unmanned vessel capture",
+      "public_finding": {
+        "key": "unresolved",
+        "label": "Unsupported"
+      },
+      "lie_ledger_accusation": true,
+      "public_include_in_accusation_count": true,
+      "event_title": "Iranian claim of a new U.S. unmanned vessel capture",
+      "event_baseline": "The statement is verified as a statement. The physical capture and identity are not independently established; do not add an equipment loss.",
+      "terminal_event_state": "The statement is verified as a statement. The physical capture and identity are not independently established; do not add an equipment loss.",
+      "plain_english_summary": "The statement is verified as a statement. The physical capture and identity are not independently established; do not add an equipment loss.",
+      "how_we_know": [
+        "Press TV and Tasnim carried the same IRGC announcement.",
+        "The reports describe the vehicle inconsistently; no independent confirmation of a distinct new loss was established."
+      ],
+      "branches": [
+        "SOURCE_STATEMENT",
+        "OBSERVED_EVIDENCE"
+      ],
+      "open_evidence_gaps": [
+        "Independent authenticated dated evidence identifying the captured vehicle or a U.S. confirmation of this specific loss."
       ]
     }
   },
@@ -5363,7 +5418,8 @@
         "Reuters reported U.S. intelligence and mainly defensive European/regional military support, while UK MOD later confirmed protective missions, logistics and refuelling support.",
         "JMIC reported 92 commercial transits November 8–11, open but risky shipping, and no independently established stable complete control of the approaches or major islands.",
         "MARAD advised U.S.-flagged vessels to disregard Houthi attempts to redirect or gather information about voyages; no recognized Houthi international shipping authority is established.",
-        "The Al Jazeera September 11 article and reproduced September 11 Reddit thread demonstrate source-specific claims and propagation; no verified first Facebook origin or prevalence denominator is in the record."
+        "The Al Jazeera September 11 article and reproduced September 11 Reddit thread demonstrate source-specific claims and propagation; no verified first Facebook origin or prevalence denominator is in the record.",
+        "Lloyd's List Intelligence reported 1,380 November transits, the highest monthly volume since December 2023."
       ],
       "analytic_inference": "The September claim used 'control' for maritime traffic, rather than merely Houthi control of Yemeni coast or ability to launch attacks. Observed continued independent passage, explicit resistance to Houthi passage directives, the October Saudi-backed counteroffensive and absence of verified complete approach control materially contradict the comprehensive control proposition. Threat/sea denial, territorial control and exclusive regulation of shipping are distinct. Knowledge at assertion time cannot be established merely because the proposition is false.",
       "credible_alternatives": [
@@ -5386,7 +5442,8 @@
         ],
         "factual_baseline": [
           "SRC-A9112600000C",
-          "SRC-A91126000008"
+          "SRC-A91126000008",
+          "SRC-202612050012"
         ],
         "contemporaneous_state": [
           "SRC-A91126000007",
@@ -5399,7 +5456,9 @@
           "SRC-A91126000006",
           "SRC-A91126000002",
           "SRC-A91126000008",
-          "SRC-A9112600000B"
+          "SRC-A9112600000B",
+          "SRC-202612050012",
+          "SRC-202612050013"
         ],
         "corrections": [],
         "repetitions": [
@@ -5411,7 +5470,8 @@
         "comparative_inference": [
           "SRC-A91126000006",
           "SRC-A91126000009",
-          "SRC-A91126000003"
+          "SRC-A91126000003",
+          "SRC-202612050012"
         ],
         "falsifier": []
       },
@@ -5427,7 +5487,9 @@
         "SRC-A91126000009",
         "SRC-A9112600000A",
         "SRC-A9112600000B",
-        "SRC-A9112600000C"
+        "SRC-A9112600000C",
+        "SRC-202612050012",
+        "SRC-202612050013"
       ],
       "statement_date": "2026-09-11",
       "event_time": "2026-09-11",
@@ -6362,6 +6424,232 @@
       "publication_status": "PUBLIC_READY",
       "publication_blockers": [],
       "rationale": "The original allegation is disputed. The underlying report and independent terminal-use evidence have not been made publicly available; neither the allegation nor the denial establishes the operational fact."
+    },
+    {
+      "claim_id": "CLM-IRGC-DEC4-TANKER-MINE-CLAIM-20261204",
+      "claim_instance_id": "CI-CLM-IRGC-DEC4-TANKER-MINE-CLAIM-20261204-P01",
+      "original_claim_id": "CLM-IRGC-DEC4-TANKER-MINE-CLAIM-20261204",
+      "proposition_id": "PROP-IRGC-DEC4-TANKER-MINE-CLAIM-20261204",
+      "chain_id": "CH-IRGC-HORMUZ-MINE-CLAIMS-20261125",
+      "actor": "IRGC Navy",
+      "claimant_type": "OFFICIAL_MILITARY_CLAIM",
+      "actor_role": "ORIGINATOR",
+      "claim": "The IRGC said three tankers struck naval mines.",
+      "source_proposition": "The IRGC said three tankers struck naval mines.",
+      "proposition": "Three tankers struck mines in the incidents described by the IRGC on December 4.",
+      "proposition_axis": "FACTUAL_ASSERTION",
+      "proposition_fidelity": "SOURCE_EQUIVALENT",
+      "truth_adjudication": "UNRESOLVED",
+      "truth_qualifier": "MATERIAL_FACT_NOT_INDEPENDENTLY_ESTABLISHED",
+      "knowledge_judgment": "NOT_ASSESSABLE",
+      "combined_assessment": "UNRESOLVED; KNOWLEDGE NOT ESTABLISHED",
+      "denominator_class": "UNIQUE_ATOMIC_PROPOSITION",
+      "counts_as_unique_proposition": true,
+      "observed_facts": [
+        "Tasnim carried the IRGC announcement.",
+        "The separately reported December 4 tanker attack involved an unidentified projectile; no verified mine mechanism or distinct three-hull record was supplied."
+      ],
+      "analytic_inference": "The three-mine-strike claim is unsupported by independent incident evidence; do not add the claimed hull count to verified shipping losses.",
+      "knowledge_indicators": [],
+      "credible_alternatives": [],
+      "comparative_assessment": "The three-mine-strike claim is unsupported by independent incident evidence; do not add the claimed hull count to verified shipping losses.",
+      "narrative_function": "Operational attribution or outcome claim",
+      "confidence": "MODERATE",
+      "falsifier": [
+        "Authenticated incident reports identifying the three hulls and demonstrating mine causation."
+      ],
+      "evidence_support": {
+        "what_was_said": [
+          "SRC-202612050008"
+        ],
+        "factual_baseline": [
+          "SRC-202612050009",
+          "SRC-202612050011"
+        ],
+        "contemporaneous_state": [
+          "SRC-202612050009",
+          "SRC-202612050011"
+        ],
+        "knowledge_access": [],
+        "knowledge_indicators": [],
+        "contrary_evidence": [],
+        "corrections": [],
+        "repetitions": [],
+        "credible_alternative": [],
+        "comparative_inference": [
+          "SRC-202612050009",
+          "SRC-202612050011"
+        ],
+        "falsifier": []
+      },
+      "source_ids": [
+        "SRC-202612050008",
+        "SRC-202612050009",
+        "SRC-202612050011"
+      ],
+      "statement_date": "2026-12-04",
+      "event_time": "2026-12-04",
+      "knowledge_time": "2026-12-05T14:37:00Z",
+      "assessment_time": "2026-12-05",
+      "statement_precision": "DATE_ONLY",
+      "relation_type": "ORIGINATION",
+      "adjudication_status": "EVIDENCE_ADJUDICATED",
+      "publication_status": "PUBLIC_READY",
+      "publication_blockers": [],
+      "rationale": "The three-mine-strike claim is unsupported by independent incident evidence; do not add the claimed hull count to verified shipping losses."
+    },
+    {
+      "claim_id": "CLM-IRAN-F16-FRIENDLYFIRE-20261205",
+      "claim_instance_id": "CI-CLM-IRAN-F16-FRIENDLYFIRE-20261205-P01",
+      "original_claim_id": "CLM-IRAN-F16-FRIENDLYFIRE-20261205",
+      "proposition_id": "PROP-IRAN-F16-FRIENDLYFIRE-20261205",
+      "chain_id": "CH-IRAN-F16-ATTRIBUTION-20261205",
+      "actor": "Iranian joint military command",
+      "claimant_type": "OFFICIAL_MILITARY_CLAIM",
+      "actor_role": "ORIGINATOR",
+      "claim": "Iran's military command said another U.S. F-16 caused the December 4 aircraft loss.",
+      "source_proposition": "Iran's military command said another U.S. F-16 caused the December 4 aircraft loss.",
+      "proposition": "A U.S. fighter caused the loss of the December 4 F-16 by friendly fire.",
+      "proposition_axis": "FACTUAL_ASSERTION",
+      "proposition_fidelity": "SOURCE_EQUIVALENT",
+      "truth_adjudication": "UNRESOLVED",
+      "truth_qualifier": "MATERIAL_FACT_NOT_INDEPENDENTLY_ESTABLISHED",
+      "knowledge_judgment": "NOT_ASSESSABLE",
+      "combined_assessment": "UNRESOLVED; KNOWLEDGE NOT ESTABLISHED",
+      "denominator_class": "UNIQUE_ATOMIC_PROPOSITION",
+      "counts_as_unique_proposition": true,
+      "observed_facts": [
+        "CENTCOM confirmed the aircraft loss and pilot recovery but said the cause was under investigation.",
+        "Mehr withdrew an earlier Iranian air-defence attribution.",
+        "The Iranian military's friendly-fire allegation has not been independently established."
+      ],
+      "analytic_inference": "The aircraft loss is confirmed; attribution remains unsupported. Conflicting statements and a withdrawal do not establish friendly fire or knowing deception.",
+      "knowledge_indicators": [],
+      "credible_alternatives": [],
+      "comparative_assessment": "The aircraft loss is confirmed; attribution remains unsupported. Conflicting statements and a withdrawal do not establish friendly fire or knowing deception.",
+      "narrative_function": "Operational attribution or outcome claim",
+      "confidence": "MODERATE",
+      "falsifier": [
+        "An authenticated official investigation or independent incident evidence establishing the actual loss mechanism."
+      ],
+      "evidence_support": {
+        "what_was_said": [
+          "SRC-202612050005"
+        ],
+        "factual_baseline": [
+          "SRC-202612050001",
+          "SRC-202612050002",
+          "SRC-202612050003",
+          "SRC-202612050004"
+        ],
+        "contemporaneous_state": [
+          "SRC-202612050001",
+          "SRC-202612050002",
+          "SRC-202612050003",
+          "SRC-202612050004"
+        ],
+        "knowledge_access": [],
+        "knowledge_indicators": [],
+        "contrary_evidence": [],
+        "corrections": [],
+        "repetitions": [],
+        "credible_alternative": [],
+        "comparative_inference": [
+          "SRC-202612050001",
+          "SRC-202612050002",
+          "SRC-202612050003",
+          "SRC-202612050004"
+        ],
+        "falsifier": []
+      },
+      "source_ids": [
+        "SRC-202612050005",
+        "SRC-202612050001",
+        "SRC-202612050002",
+        "SRC-202612050003",
+        "SRC-202612050004"
+      ],
+      "statement_date": "2026-12-05",
+      "event_time": "2026-12-05",
+      "knowledge_time": "2026-12-05T14:37:00Z",
+      "assessment_time": "2026-12-05",
+      "statement_precision": "DATE_ONLY",
+      "relation_type": "ORIGINATION",
+      "adjudication_status": "EVIDENCE_ADJUDICATED",
+      "publication_status": "PUBLIC_READY",
+      "publication_blockers": [],
+      "rationale": "The aircraft loss is confirmed; attribution remains unsupported. Conflicting statements and a withdrawal do not establish friendly fire or knowing deception."
+    },
+    {
+      "claim_id": "CLM-IRGC-US-UNMANNED-CAPTURE-20261205",
+      "claim_instance_id": "CI-CLM-IRGC-US-UNMANNED-CAPTURE-20261205-P01",
+      "original_claim_id": "CLM-IRGC-US-UNMANNED-CAPTURE-20261205",
+      "proposition_id": "PROP-IRGC-US-UNMANNED-CAPTURE-20261205",
+      "chain_id": "CH-IRGC-US-UNMANNED-CAPTURE-20261205",
+      "actor": "IRGC Navy",
+      "claimant_type": "OFFICIAL_MILITARY_CLAIM",
+      "actor_role": "ORIGINATOR",
+      "claim": "The IRGC announced capture of a U.S. unmanned maritime vessel.",
+      "source_proposition": "The IRGC announced capture of a U.S. unmanned maritime vessel.",
+      "proposition": "Iran captured a distinct U.S. unmanned vessel in the newly alleged December incident.",
+      "proposition_axis": "FACTUAL_ASSERTION",
+      "proposition_fidelity": "SOURCE_EQUIVALENT",
+      "truth_adjudication": "UNRESOLVED",
+      "truth_qualifier": "MATERIAL_FACT_NOT_INDEPENDENTLY_ESTABLISHED",
+      "knowledge_judgment": "NOT_ASSESSABLE",
+      "combined_assessment": "UNRESOLVED; KNOWLEDGE NOT ESTABLISHED",
+      "denominator_class": "UNIQUE_ATOMIC_PROPOSITION",
+      "counts_as_unique_proposition": true,
+      "observed_facts": [
+        "Press TV and Tasnim carried the same IRGC announcement.",
+        "The reports describe the vehicle inconsistently; no independent confirmation of a distinct new loss was established."
+      ],
+      "analytic_inference": "The statement is verified as a statement. The physical capture and identity are not independently established; do not add an equipment loss.",
+      "knowledge_indicators": [],
+      "credible_alternatives": [],
+      "comparative_assessment": "The statement is verified as a statement. The physical capture and identity are not independently established; do not add an equipment loss.",
+      "narrative_function": "Operational attribution or outcome claim",
+      "confidence": "MODERATE",
+      "falsifier": [
+        "Independent authenticated dated evidence identifying the captured vehicle or a U.S. confirmation of this specific loss."
+      ],
+      "evidence_support": {
+        "what_was_said": [
+          "SRC-202612050006",
+          "SRC-202612050007"
+        ],
+        "factual_baseline": [
+          "SRC-202612050003"
+        ],
+        "contemporaneous_state": [
+          "SRC-202612050003"
+        ],
+        "knowledge_access": [],
+        "knowledge_indicators": [],
+        "contrary_evidence": [],
+        "corrections": [],
+        "repetitions": [],
+        "credible_alternative": [],
+        "comparative_inference": [
+          "SRC-202612050003"
+        ],
+        "falsifier": []
+      },
+      "source_ids": [
+        "SRC-202612050006",
+        "SRC-202612050007",
+        "SRC-202612050003"
+      ],
+      "statement_date": "2026-12-05",
+      "event_time": "2026-12-05",
+      "knowledge_time": "2026-12-05T14:37:00Z",
+      "assessment_time": "2026-12-05",
+      "statement_precision": "DATE_ONLY",
+      "relation_type": "ORIGINATION",
+      "adjudication_status": "EVIDENCE_ADJUDICATED",
+      "publication_status": "PUBLIC_READY",
+      "publication_blockers": [],
+      "rationale": "The statement is verified as a statement. The physical capture and identity are not independently established; do not add an equipment loss."
     }
   ],
   "maintenance_sweep_path": "data/claims-forensics/claims-source-promotion-consumption-20260920.json",

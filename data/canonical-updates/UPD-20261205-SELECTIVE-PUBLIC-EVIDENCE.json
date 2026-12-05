@@ -1,0 +1,541 @@
+{
+  "schema_version": "2.0",
+  "status": "ACCEPTED",
+  "packet_id": "UPD-20261205-SELECTIVE-PUBLIC-EVIDENCE",
+  "known_at": "2026-12-05T14:37:00Z",
+  "evidence_cutoff": "2026-11-12T13:00:00+00:00",
+  "summary": "December 4–5 selective public retrospective reporting; no full-window cutoff advance.",
+  "sources": [
+    {
+      "source_id": "SRC-202612050001",
+      "outlet": "Associated Press",
+      "published_date": "2026-12-04",
+      "url": "https://apnews.com/article/96ed1f4b390d5e3e8be845d7e1181b46",
+      "source_role": "OFFICIAL_STATEMENT_CARRIER",
+      "title": "F-16 loss and personnel recovery"
+    },
+    {
+      "source_id": "SRC-202612050002",
+      "outlet": "CBS News",
+      "published_date": "2026-12-04",
+      "url": "https://www.cbsnews.com/news/f-16-downed-strait-of-hormuz-pilot-rescued-iran/",
+      "source_role": "OFFICIAL_STATEMENT_CARRIER",
+      "title": "F-16 rescue and ongoing cause investigation"
+    },
+    {
+      "source_id": "SRC-202612050003",
+      "outlet": "Al Jazeera",
+      "published_date": "2026-12-05",
+      "url": "https://www.aljazeera.com/news/2026/12/5/us-f-16-aircraft-downed-near-hormuz-what-happened-and-how",
+      "source_role": "INDEPENDENT_REPORT",
+      "title": "Competing accounts of F-16 loss"
+    },
+    {
+      "source_id": "SRC-202612050004",
+      "outlet": "Iran International",
+      "published_date": "2026-12-05",
+      "url": "https://www.iranintl.com/en/202612051432",
+      "source_role": "REPORT_OF_CORRECTION",
+      "title": "Mehr withdrew its original report"
+    },
+    {
+      "source_id": "SRC-202612050005",
+      "outlet": "Tasnim",
+      "published_date": "2026-12-05",
+      "url": "https://tasnimnews.ir/en/news/2026/12/05/3765385/iranian-spokesman-us-f-16s-shot-themselves-down-in-strait-of-hormuz",
+      "source_role": "OFFICIAL_STATEMENT_CARRIER",
+      "title": "Iranian joint command alleges friendly fire"
+    },
+    {
+      "source_id": "SRC-202612050006",
+      "outlet": "Press TV",
+      "published_date": "2026-12-05",
+      "url": "https://www.presstv.co.uk/Detail/2026/12/05/782374/irgc-navy-captures-us-unmanned-surface-vessel-in-strait-of-hormuz",
+      "source_role": "OFFICIAL_STATEMENT_CARRIER",
+      "title": "IRGC claims unmanned vessel capture"
+    },
+    {
+      "source_id": "SRC-202612050007",
+      "outlet": "Tasnim",
+      "published_date": "2026-12-05",
+      "url": "https://www.tasnimnews.ir/en/news/2026/12/05/3765454/irgc-captures-us-unmanned-vessel-in-strait-of-hormuz/amp",
+      "source_role": "OFFICIAL_STATEMENT_CARRIER",
+      "title": "IRGC capture claim and reported vehicle identification"
+    },
+    {
+      "source_id": "SRC-202612050008",
+      "outlet": "Tasnim",
+      "published_date": "2026-12-04",
+      "url": "https://newsmedia.tasnimnews.ir/en/news/2026/12/04/3764777/three-tankers-hit-sea-mines-in-strait-of-hormuz",
+      "source_role": "OFFICIAL_STATEMENT_CARRIER",
+      "title": "IRGC claims three tanker mine strikes"
+    },
+    {
+      "source_id": "SRC-202612050009",
+      "outlet": "Iran International",
+      "published_date": "2026-12-04",
+      "url": "https://www.iranintl.com/en/202612048750",
+      "source_role": "UKMTO_STATEMENT_CARRIER",
+      "title": "December 4 tanker projectile incident"
+    },
+    {
+      "source_id": "SRC-202612050010",
+      "outlet": "Iran International",
+      "published_date": "2026-12-05",
+      "url": "https://www.iranintl.com/en/202612056167",
+      "source_role": "UKMTO_STATEMENT_CARRIER",
+      "title": "Second tanker incident"
+    },
+    {
+      "source_id": "SRC-202612050011",
+      "outlet": "UKMTO",
+      "published_date": "2026-12-05",
+      "url": "https://www.ukmto.org/recent-incidents?gsid=de183c87-991a-45f4-ba50-ee0a2d51e556",
+      "source_role": "OFFICIAL_INDEX_SEARCH_EXTRACT",
+      "title": "Incident index"
+    },
+    {
+      "source_id": "SRC-202612050012",
+      "outlet": "Lloyd's List",
+      "published_date": "2026-12-04",
+      "url": "https://www.lloydslist.com/LL1159462/Red-Sea-transits-hit-post-crisis-highs-as-container-lines-return-despite-Houthi-port-threat",
+      "source_role": "PROVIDER_REPORTED_PRELIMINARY_DATA",
+      "title": "November Bab el Mandeb commercial transits"
+    },
+    {
+      "source_id": "SRC-202612050013",
+      "outlet": "Al Jazeera",
+      "published_date": "2026-12-05",
+      "url": "https://www.aljazeera.com/news/2026/12/5/how-are-ships-getting-through-bab-al-mandeb-despite-houthi-threat",
+      "source_role": "INDEPENDENT_REPORT_OF_PROVIDER_DATA",
+      "title": "November transit volume"
+    },
+    {
+      "source_id": "SRC-202612050014",
+      "outlet": "Pakistan Press Information Department",
+      "published_date": "2026-12-04",
+      "url": "https://pid.gov.pk/site/press_detail/35102",
+      "source_role": "PRIMARY_GOVERNMENT_STATEMENT",
+      "title": "Pakistan attends ECO summit and assumes chair"
+    },
+    {
+      "source_id": "SRC-202612050015",
+      "outlet": "Reuters",
+      "published_date": "2026-12-04",
+      "url": "https://www.reuters.com/world/asia-pacific/iranian-president-says-iran-is-ready-dialogue-with-us-2026-12-04/",
+      "source_role": "OFFICIAL_STATEMENT_CARRIER",
+      "title": "Iranian president offers dialogue"
+    },
+    {
+      "source_id": "SRC-202612050016",
+      "outlet": "Business Recorder",
+      "published_date": "2026-12-04",
+      "url": "https://www.brecorder.com/news/40445369",
+      "source_role": "OFFICIAL_STATEMENT_CARRIER",
+      "title": "Pakistan renews offer to host talks"
+    },
+    {
+      "source_id": "SRC-202612050017",
+      "outlet": "The Guardian",
+      "published_date": "2026-12-05",
+      "url": "https://www.theguardian.com/world/2026/dec/05/iran-reopen-strait-of-hormuz-us-accepts-nuclear-rights-says-un-secretary-general",
+      "source_role": "OFFICIAL_STATEMENT_CARRIER",
+      "title": "UN secretary-general comments on possible diplomatic compromise"
+    },
+    {
+      "source_id": "SRC-202612050018",
+      "outlet": "Associated Press",
+      "published_date": "2026-12-05",
+      "url": "https://apnews.com/article/1923daae07f4336cf22c9d811961d856",
+      "source_role": "INDEPENDENT_REPORT",
+      "title": "Doha Forum diplomatic contacts"
+    },
+    {
+      "source_id": "SRC-202612050019",
+      "outlet": "Al Jazeera",
+      "published_date": "2026-12-05",
+      "url": "https://www.aljazeera.com/news/2026/12/5/red-sea-port-targeted-by-houthis-as-fighting-continues-with-saudi-coalition",
+      "source_role": "COMPETING_OFFICIAL_STATEMENT_CARRIER",
+      "title": "Saudi and Yemeni civilian impacts"
+    },
+    {
+      "source_id": "SRC-202612050020",
+      "outlet": "Wall Street Journal",
+      "published_date": "2026-12-04",
+      "url": "https://www.wsj.com/finance/commodities-futures/oil-muted-as-positive-supply-signs-vie-with-war-risks-b239bb97",
+      "source_role": "MARKET_SETTLEMENT_REPORT",
+      "title": "December 4 crude futures settlement"
+    },
+    {
+      "source_id": "SRC-202612050021",
+      "outlet": "Jerusalem Post",
+      "published_date": "2026-12-05",
+      "url": "https://www.jpost.com/middle-east/iran-news/article-917170",
+      "source_role": "SECONDARY_REPORT_OF_COMMERCIAL_DATA",
+      "title": "Residual Iranian oil-product trade versus crude blockage"
+    }
+  ],
+  "events": [
+    {
+      "event_id": "EVT-20261204-US-F16-LOSS",
+      "event_date": "2026-12-04",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "STATE_SNAPSHOT",
+      "event_type": "REGIONAL_SECURITY",
+      "strike_countable": false,
+      "summary": "A U.S. F-16 was lost on December 4. The pilot was recovered in good condition. CENTCOM said the cause remained under investigation; preliminary reporting does not establish a confirmed hostile-fire or friendly-fire mechanism.",
+      "source_ids": [
+        "SRC-202612050001",
+        "SRC-202612050002",
+        "SRC-202612050003"
+      ],
+      "game_knowledge_time": "2026-12-05T14:37:00Z"
+    },
+    {
+      "event_id": "EVT-20261205-F16-CONFLICTING-ATTRIBUTIONS",
+      "event_date": "2026-12-05",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "STATE_SNAPSHOT",
+      "event_type": "REGIONAL_SECURITY",
+      "strike_countable": false,
+      "summary": "Mehr initially attributed the aircraft loss to Iranian air defence and then withdrew the report. Iran's joint military command subsequently alleged U.S. friendly fire. The cause remains unconfirmed.",
+      "source_ids": [
+        "SRC-202612050003",
+        "SRC-202612050004",
+        "SRC-202612050005"
+      ],
+      "game_knowledge_time": "2026-12-05T14:37:00Z"
+    },
+    {
+      "event_id": "EVT-20261205-IRGC-UNMANNED-VESSEL-CLAIM",
+      "event_date": "2026-12-05",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "STATE_SNAPSHOT",
+      "event_type": "REGIONAL_SECURITY",
+      "strike_countable": false,
+      "summary": "The IRGC announced that it captured a U.S. unmanned maritime vessel overnight. State-media descriptions differed; independent confirmation of the seizure and vehicle identity was not established.",
+      "source_ids": [
+        "SRC-202612050006",
+        "SRC-202612050007",
+        "SRC-202612050003"
+      ],
+      "game_knowledge_time": "2026-12-05T14:37:00Z"
+    },
+    {
+      "event_id": "EVT-20261204-IRGC-MINE-CLAIMS",
+      "event_date": "2026-12-04",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "STATE_SNAPSHOT",
+      "event_type": "MARITIME_SECURITY",
+      "strike_countable": false,
+      "summary": "The IRGC claimed three tanker mine strikes. Independent incident reporting has not established that count or cause.",
+      "source_ids": [
+        "SRC-202612050008",
+        "SRC-202612050009"
+      ],
+      "game_knowledge_time": "2026-12-05T14:37:00Z"
+    },
+    {
+      "event_id": "EVT-20261204-CIVILIAN-TANKER-ATTACK",
+      "event_date": "2026-12-04",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "STATE_SNAPSHOT",
+      "event_type": "MARITIME_SECURITY",
+      "strike_countable": false,
+      "summary": "UKMTO reported a tanker fire with crew injuries and subsequently classified the incident as an attack involving an unidentified projectile. Perpetrator not established.",
+      "source_ids": [
+        "SRC-202612050009",
+        "SRC-202612050011"
+      ],
+      "game_knowledge_time": "2026-12-05T14:37:00Z"
+    },
+    {
+      "event_id": "EVT-20261205-SECOND-CIVILIAN-TANKER-INCIDENT",
+      "event_date": "2026-12-05",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "STATE_SNAPSHOT",
+      "event_type": "MARITIME_SECURITY",
+      "strike_countable": false,
+      "summary": "A separate tanker incident was reported by UKMTO on December 5. No verified perpetrator or mine mechanism was established.",
+      "source_ids": [
+        "SRC-202612050010",
+        "SRC-202612050011"
+      ],
+      "game_knowledge_time": "2026-12-05T14:37:00Z"
+    },
+    {
+      "event_id": "EVT-20261204-BAB-EL-MANDEB-NOVEMBER-TRANSITS",
+      "event_date": "2026-12-04",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "STATE_SNAPSHOT",
+      "event_type": "MARITIME_SECURITY",
+      "strike_countable": false,
+      "summary": "Preliminary Lloyd's List Intelligence figures recorded 1,380 November vessel transits through Bab el-Mandeb, the highest monthly count since December 2023, despite continuing Houthi threats.",
+      "source_ids": [
+        "SRC-202612050012",
+        "SRC-202612050013"
+      ],
+      "game_knowledge_time": "2026-12-05T14:37:00Z"
+    },
+    {
+      "event_id": "EVT-20261204-ECO-SUMMIT-DIALOGUE",
+      "event_date": "2026-12-04",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "DIPLOMATIC_OR_POLICY_EVENT",
+      "event_type": "DIPLOMATIC_OR_POLICY_EVENT",
+      "strike_countable": false,
+      "summary": "The ECO summit convened in Tehran. Pakistan assumed the 2026–27 chairmanship and renewed its offer to host U.S.–Iran talks. Iran's president said Iran remained open to dialogue.",
+      "source_ids": [
+        "SRC-202612050014",
+        "SRC-202612050015",
+        "SRC-202612050016"
+      ],
+      "game_knowledge_time": "2026-12-05T14:37:00Z"
+    },
+    {
+      "event_id": "EVT-20261205-DOHA-FORUM-DIPLOMACY",
+      "event_date": "2026-12-05",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "DIPLOMATIC_OR_POLICY_EVENT",
+      "event_type": "DIPLOMATIC_OR_POLICY_EVENT",
+      "strike_countable": false,
+      "summary": "At the Doha Forum, the UN secretary-general discussed a possible nuclear-rights and maritime-access compromise. Iran's foreign minister held regional diplomatic contacts. No implemented settlement was announced in these reports.",
+      "source_ids": [
+        "SRC-202612050017",
+        "SRC-202612050018"
+      ],
+      "game_knowledge_time": "2026-12-05T14:37:00Z"
+    },
+    {
+      "event_id": "EVT-20261205-SAUDI-YEMEN-CIVILIAN-IMPACTS",
+      "event_date": "2026-12-05",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "STATE_SNAPSHOT",
+      "event_type": "REGIONAL_SECURITY",
+      "strike_countable": false,
+      "summary": "The Saudi-led coalition reported damage to a Saudi Red Sea port facility without casualties. Houthi-affiliated media separately reported civilian impacts from coalition attacks in Yemen. The accounts remain attributed to their respective parties.",
+      "source_ids": [
+        "SRC-202612050019"
+      ],
+      "game_knowledge_time": "2026-12-05T14:37:00Z"
+    },
+    {
+      "event_id": "EVT-20261204-OIL-FUTURES-SETTLEMENT",
+      "event_date": "2026-12-04",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "STATE_SNAPSHOT",
+      "event_type": "ECONOMIC_SNAPSHOT",
+      "strike_countable": false,
+      "summary": "Brent and WTI futures settled at $91.63 and $83.15 per barrel, respectively, according to the market report.",
+      "source_ids": [
+        "SRC-202612050020"
+      ],
+      "game_knowledge_time": "2026-12-05T14:37:00Z"
+    },
+    {
+      "event_id": "EVT-20261205-IRAN-RESIDUAL-PRODUCT-TRADE-REPORT",
+      "event_date": "2026-12-05",
+      "event_time_precision": "DATE_ONLY",
+      "event_class": "STATE_SNAPSHOT",
+      "event_type": "ECONOMIC_SNAPSHOT",
+      "strike_countable": false,
+      "summary": "Reporting based on commercial tracking data distinguished continued reduced petroleum-product exports from the blockade of regular large crude-tanker exports. Residual trade is not evidence that the previously claimed November crude-tanker convoy crossed.",
+      "source_ids": [
+        "SRC-202612050021"
+      ],
+      "game_knowledge_time": "2026-12-05T14:37:00Z"
+    }
+  ],
+  "entities": [
+    {
+      "entity_type": "shipping",
+      "entity_id": "SHIP-20261204-IRGC-MINE-CLAIMS",
+      "mode": "add",
+      "record": {
+        "shipping_id": "SHIP-20261204-IRGC-MINE-CLAIMS",
+        "date": "2026-12-04",
+        "knowledge_time": "2026-12-05T14:37:00Z",
+        "source_ids": [
+          "SRC-202612050008",
+          "SRC-202612050009"
+        ],
+        "event_refs": [
+          "EVT-20261204-IRGC-MINE-CLAIMS"
+        ],
+        "observed_state": "The IRGC claimed three tanker mine strikes. Independent incident reporting has not established that count or cause."
+      }
+    },
+    {
+      "entity_type": "shipping",
+      "entity_id": "SHIP-20261204-CIVILIAN-TANKER-ATTACK",
+      "mode": "add",
+      "record": {
+        "shipping_id": "SHIP-20261204-CIVILIAN-TANKER-ATTACK",
+        "date": "2026-12-04",
+        "knowledge_time": "2026-12-05T14:37:00Z",
+        "source_ids": [
+          "SRC-202612050009",
+          "SRC-202612050011"
+        ],
+        "event_refs": [
+          "EVT-20261204-CIVILIAN-TANKER-ATTACK"
+        ],
+        "observed_state": "UKMTO reported a tanker fire with crew injuries and subsequently classified the incident as an attack involving an unidentified projectile. Perpetrator not established."
+      }
+    },
+    {
+      "entity_type": "shipping",
+      "entity_id": "SHIP-20261205-SECOND-CIVILIAN-TANKER-INCIDENT",
+      "mode": "add",
+      "record": {
+        "shipping_id": "SHIP-20261205-SECOND-CIVILIAN-TANKER-INCIDENT",
+        "date": "2026-12-05",
+        "knowledge_time": "2026-12-05T14:37:00Z",
+        "source_ids": [
+          "SRC-202612050010",
+          "SRC-202612050011"
+        ],
+        "event_refs": [
+          "EVT-20261205-SECOND-CIVILIAN-TANKER-INCIDENT"
+        ],
+        "observed_state": "A separate tanker incident was reported by UKMTO on December 5. No verified perpetrator or mine mechanism was established."
+      }
+    },
+    {
+      "entity_type": "shipping",
+      "entity_id": "SHIP-20261204-BAB-EL-MANDEB-NOVEMBER-TRANSITS",
+      "mode": "add",
+      "record": {
+        "shipping_id": "SHIP-20261204-BAB-EL-MANDEB-NOVEMBER-TRANSITS",
+        "date": "2026-12-04",
+        "knowledge_time": "2026-12-05T14:37:00Z",
+        "source_ids": [
+          "SRC-202612050012",
+          "SRC-202612050013"
+        ],
+        "event_refs": [
+          "EVT-20261204-BAB-EL-MANDEB-NOVEMBER-TRANSITS"
+        ],
+        "observed_state": "Preliminary Lloyd's List Intelligence figures recorded 1,380 November vessel transits through Bab el-Mandeb, the highest monthly count since December 2023, despite continuing Houthi threats.",
+        "metric": "Preliminary November vessel transits",
+        "vessel_transits": 1380,
+        "period_start": "2026-11-01",
+        "period_end": "2026-11-30",
+        "provider": "Lloyd's List Intelligence"
+      }
+    },
+    {
+      "entity_type": "diplomacy",
+      "entity_id": "DIP-20261204-ECO-SUMMIT-DIALOGUE",
+      "mode": "add",
+      "record": {
+        "diplomacy_id": "DIP-20261204-ECO-SUMMIT-DIALOGUE",
+        "date": "2026-12-04",
+        "knowledge_time": "2026-12-05T14:37:00Z",
+        "source_ids": [
+          "SRC-202612050014",
+          "SRC-202612050015",
+          "SRC-202612050016"
+        ],
+        "event_refs": [
+          "EVT-20261204-ECO-SUMMIT-DIALOGUE"
+        ],
+        "observed_state": "The ECO summit convened in Tehran. Pakistan assumed the 2026–27 chairmanship and renewed its offer to host U.S.–Iran talks. Iran's president said Iran remained open to dialogue."
+      }
+    },
+    {
+      "entity_type": "diplomacy",
+      "entity_id": "DIP-20261205-DOHA-FORUM-DIPLOMACY",
+      "mode": "add",
+      "record": {
+        "diplomacy_id": "DIP-20261205-DOHA-FORUM-DIPLOMACY",
+        "date": "2026-12-05",
+        "knowledge_time": "2026-12-05T14:37:00Z",
+        "source_ids": [
+          "SRC-202612050017",
+          "SRC-202612050018"
+        ],
+        "event_refs": [
+          "EVT-20261205-DOHA-FORUM-DIPLOMACY"
+        ],
+        "observed_state": "At the Doha Forum, the UN secretary-general discussed a possible nuclear-rights and maritime-access compromise. Iran's foreign minister held regional diplomatic contacts. No implemented settlement was announced in these reports."
+      }
+    },
+    {
+      "entity_type": "economic",
+      "entity_id": "ECON-20261204-OIL-FUTURES-SETTLEMENT",
+      "mode": "add",
+      "record": {
+        "economic_id": "ECON-20261204-OIL-FUTURES-SETTLEMENT",
+        "date": "2026-12-04",
+        "knowledge_time": "2026-12-05T14:37:00Z",
+        "source_ids": [
+          "SRC-202612050020"
+        ],
+        "event_refs": [
+          "EVT-20261204-OIL-FUTURES-SETTLEMENT"
+        ],
+        "observed_state": "Brent and WTI futures settled at $91.63 and $83.15 per barrel, respectively, according to the market report.",
+        "metric": "December 4 futures settlements USD per barrel",
+        "brent_futures_usd_per_bbl": 91.63,
+        "wti_futures_usd_per_bbl": 83.15,
+        "measurement_basis": "Futures settlement; not spot price"
+      }
+    },
+    {
+      "entity_type": "economic",
+      "entity_id": "ECON-20261205-IRAN-RESIDUAL-PRODUCT-TRADE-REPORT",
+      "mode": "add",
+      "record": {
+        "economic_id": "ECON-20261205-IRAN-RESIDUAL-PRODUCT-TRADE-REPORT",
+        "date": "2026-12-05",
+        "knowledge_time": "2026-12-05T14:37:00Z",
+        "source_ids": [
+          "SRC-202612050021"
+        ],
+        "event_refs": [
+          "EVT-20261205-IRAN-RESIDUAL-PRODUCT-TRADE-REPORT"
+        ],
+        "observed_state": "Reporting based on commercial tracking data distinguished continued reduced petroleum-product exports from the blockade of regular large crude-tanker exports. Residual trade is not evidence that the previously claimed November crude-tanker convoy crossed.",
+        "metric": "Reported residual petroleum-product trade (not crude-tanker breakout)"
+      }
+    },
+    {
+      "entity_type": "material_loss",
+      "entity_id": "MAT-USA-F16-20261204",
+      "mode": "add",
+      "record": {
+        "loss_id": "MAT-USA-F16-20261204",
+        "side": "U.S./COALITION",
+        "owner": "United States",
+        "service": "U.S. Air Force",
+        "event_date": "2026-12-04",
+        "event_time_precision": "DATE_ONLY",
+        "accounting_category": "DURABLE_MATERIAL_DESTROYED",
+        "item": "F-16 fighter aircraft",
+        "quantity": 1,
+        "status": "DESTROYED",
+        "disposition": "Aircraft lost; pilot recovered in good condition",
+        "loss_mechanism": "UNRESOLVED",
+        "aggregation_type": "SINGLE_CONFIRMED_AIRFRAME_LOSS",
+        "confidence": "HIGH",
+        "source_ids": [
+          "SRC-202612050001",
+          "SRC-202612050002",
+          "SRC-202612050003"
+        ],
+        "knowledge_time": "2026-12-05T14:37:00Z",
+        "note": "Cause remains under investigation; no confirmed hostile-fire or friendly-fire attribution or published serial identity.",
+        "cost_status": "UNPRICED"
+      }
+    }
+  ],
+  "narrative_claims": [],
+  "upstream_provenance": {
+    "locker_artifacts": [
+      "data/evidence-integration/atlas-source-review-20261205.noncanonical.json"
+    ],
+    "scope": "SELECTIVE_SOURCE_QUALIFIED_ACCEPTANCE",
+    "notes": "Published reports and official statement carriers; attribution, source withdrawal and verified physical outcomes separated."
+  }
+}
