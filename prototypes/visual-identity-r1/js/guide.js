@@ -5,12 +5,19 @@
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
   /* Paper and night */
-  const root = document.documentElement, saved = store.get(window, 'localStorage')?.guideTheme;
-  if (saved) root.dataset.theme = saved;
-  const isNight = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  /* The device decides. The button is an exception that lasts only while it differs from the device. */
+  const root = document.documentElement, device = matchMedia('(prefers-color-scheme: dark)'), keep = store.get(window, 'localStorage');
+  if (keep?.guideTheme) root.dataset.theme = keep.guideTheme;
+  const isNight = () => root.dataset.theme ? root.dataset.theme === 'dark' : device.matches;
   $$('[data-theme-toggle]').forEach(b => {
     const say = () => b.setAttribute('aria-label', isNight() ? 'Switch to paper' : 'Switch to night'); say();
-    b.addEventListener('click', () => { root.dataset.theme = isNight() ? 'light' : 'dark'; store.set(store.get(window, 'localStorage') ?? {}, 'guideTheme', root.dataset.theme); say(); });
+    device.addEventListener('change', say);
+    b.addEventListener('click', () => {
+      const night = !isNight();
+      if (night === device.matches) { delete root.dataset.theme; try { keep.removeItem('guideTheme'); } catch { /* storage may be blocked */ } }
+      else { root.dataset.theme = night ? 'dark' : 'light'; store.set(keep ?? {}, 'guideTheme', root.dataset.theme); }
+      say();
+    });
   });
 
   /* The mark closes once per visit */
@@ -30,6 +37,19 @@
     const t = new URLSearchParams(location.search).get('t');           // ?t=600 freezes the reveal for screenshots
     if (t !== null) requestAnimationFrame(() => mark.getAnimations({ subtree: true }).forEach(a => { a.pause(); a.currentTime = +t; }));
   }
+
+  /* Charts: point near a mark to read it. The table under each chart holds the same values. */
+  $$('[data-readout]').forEach(out => {
+    const fig = out.closest('figure'), rest = out.textContent; let on;
+    const off = () => { on?.classList.remove('on'); on = null; out.textContent = rest; };
+    fig.addEventListener('pointermove', ev => {
+      let best = 24 ** 2, hit = null;
+      for (const m of $$('[data-tip]', fig)) { const r = m.getBoundingClientRect(); if (!r.width) continue; const d = (r.x + r.width / 2 - ev.clientX) ** 2 + (r.y + r.height / 2 - ev.clientY) ** 2; if (d < best) { best = d; hit = m; } }
+      if (hit === on) return; if (!hit) return off();
+      on?.classList.remove('on'); on = hit; on.classList.add('on'); out.textContent = hit.dataset.tip;
+    });
+    fig.addEventListener('pointerleave', off);
+  });
 
   if (!('site' in document.body.dataset)) return;
 

@@ -13,7 +13,17 @@
   {
    "check": "Reproducible: charts",
    "result": "PASS",
-   "detail": "charts: 9 files PASS | 174 days with entries + 84 none recorded = 258"
+   "detail": "charts: 7 files PASS"
+  },
+  {
+   "check": "Reproducible: economic charts",
+   "result": "PASS",
+   "detail": "economy charts: 15 files PASS"
+  },
+  {
+   "check": "Reproducible: maps",
+   "result": "PASS",
+   "detail": "maps: 8 files PASS"
   },
   {
    "check": "Reproducible: pages",
@@ -24,6 +34,11 @@
    "check": "Reproducible: aggregates match the release build",
    "result": "PASS",
    "detail": "aggregates.json PASS\nroutes.json PASS"
+  },
+  {
+   "check": "Reproducible: economic figures match the accepted records",
+   "result": "PASS",
+   "detail": "economy.json PASS"
   },
   {
    "check": "Contrast table: every token pair meets its requirement",
@@ -64,6 +79,26 @@
    "check": "Copied findings match the built site word for word",
    "result": "PASS",
    "detail": "[]"
+  },
+  {
+   "check": "Purchasing power is worked out correctly",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Unaccepted price series is labelled where it is drawn",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Headline: Iran's own inflation figure is the highest on record",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Headline: three neighbours' forecasts fell by more than Iran's",
+   "result": "PASS",
+   "detail": ""
   },
   {
    "check": "Invented records are labelled",
@@ -123,7 +158,7 @@
   {
    "check": "Enter opens the first result",
    "result": "PASS",
-   "detail": "http://127.0.0.1:58606/site.html#timeline"
+   "detail": "http://127.0.0.1:56743/site.html#timeline"
   },
   {
    "check": "Focus moves to the new heading",
@@ -201,6 +236,26 @@
    "detail": ""
   },
   {
+   "check": "Choosing the device's theme hands control back to the device",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Theme follows the device while the page is open",
+   "result": "FAIL",
+   "detail": "rgba(0, 0, 0, 0) to rgba(0, 0, 0, 0)"
+  },
+  {
+   "check": "Price chart reads out the mark under the pointer",
+   "result": "PASS",
+   "detail": "2 Oct: $135.51, spot"
+  },
+  {
+   "check": "Headline figures jump to their section",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
    "check": "Contents opens as a modal",
    "result": "PASS",
    "detail": ""
@@ -253,69 +308,69 @@
   {
    "check": "Slow phone (1.6 Mbit/s, 4x CPU): largest paint under 2.5 s, layout shift under 0.1",
    "result": "PASS",
-   "detail": "{'lcp': 1244, 'cls': 0.0012, 'bytes': 587919, 'nodes': 3062}"
+   "detail": "{'lcp': 1428, 'cls': 0.0012, 'bytes': 1267477, 'nodes': 4790}"
   },
   {
-   "check": "No sideways scrolling, 320 px to 1440 px and 200% text (68 page, width and theme combinations)",
+   "check": "No sideways scrolling, 320 px to 1440 px and 200% text (82 page, width and theme combinations)",
+   "result": "FAIL",
+   "detail": "[('site.html#economy 1280 light text200', 113)]"
+  },
+  {
+   "check": "Nothing spills past the edge (82 page, width and theme combinations)",
+   "result": "FAIL",
+   "detail": "[('site.html#economy 1280 light text200', ['LI.', 'LI.', 'LI.', 'LI.'])]"
+  },
+  {
+   "check": "Text contrast meets AA as rendered (82 page, width and theme combinations)",
    "result": "PASS",
    "detail": "[]"
   },
   {
-   "check": "Nothing spills past the edge (68 page, width and theme combinations)",
+   "check": "Chart labels at least 12 px on screen (82 page, width and theme combinations)",
+   "result": "FAIL",
+   "detail": "[('site.html#economy 1280 light text200', [1.5537683823529413, 1.5537683823529413])]"
+  },
+  {
+   "check": "Each chart shows exactly one drawing (82 page, width and theme combinations)",
    "result": "PASS",
    "detail": "[]"
   },
   {
-   "check": "Text contrast meets AA as rendered (68 page, width and theme combinations)",
+   "check": "Controls have names (82 page, width and theme combinations)",
    "result": "PASS",
    "detail": "[]"
   },
   {
-   "check": "Chart labels at least 12 px on screen (68 page, width and theme combinations)",
+   "check": "Images have text alternatives (82 page, width and theme combinations)",
    "result": "PASS",
    "detail": "[]"
   },
   {
-   "check": "Each chart shows exactly one drawing (68 page, width and theme combinations)",
+   "check": "No duplicate ids or broken references (82 page, width and theme combinations)",
    "result": "PASS",
    "detail": "[]"
   },
   {
-   "check": "Controls have names (68 page, width and theme combinations)",
+   "check": "One main heading, no skipped levels (82 page, width and theme combinations)",
    "result": "PASS",
    "detail": "[]"
   },
   {
-   "check": "Images have text alternatives (68 page, width and theme combinations)",
+   "check": "Targets at least 24 px, inline links aside (82 page, width and theme combinations)",
+   "result": "FAIL",
+   "detail": "[('site.html#economy 1440 light ', ['<a href=\"https://www.ft.com/content/ec74a5d7-9f38-4332-9ce8-9df6cebfbd96\" rel=\"n', '<a href=\"https://www.moneycontrol.com/world/iran-s-rial-hits-record-low-of-3-mil', '<a href=\"https://www.reuters.com/world/middle-east/iranian-rial-new-low-cenbank-', '<a href=\"https://www.reuters.com/world/middle-east/us-says-foreign-financial-ins', '<a href=\"https://ofac.treasury.gov/recent-actions/20261005\" rel=\"noreferrer\">US ', '<a href=\"https://www.imf.org/en/countries/irn\" rel=\"noreferrer\">IMF</a>', '<a href=\"https://www.reuters.com/world/middle-east/battered-by-war-i"
+  },
+  {
+   "check": "No console errors (82 page, width and theme combinations)",
    "result": "PASS",
    "detail": "[]"
   },
   {
-   "check": "No duplicate ids or broken references (68 page, width and theme combinations)",
-   "result": "PASS",
-   "detail": "[]"
-  },
-  {
-   "check": "One main heading, no skipped levels (68 page, width and theme combinations)",
-   "result": "PASS",
-   "detail": "[]"
-  },
-  {
-   "check": "Targets at least 24 px, inline links aside (68 page, width and theme combinations)",
-   "result": "PASS",
-   "detail": "[]"
-  },
-  {
-   "check": "No console errors (68 page, width and theme combinations)",
-   "result": "PASS",
-   "detail": "[]"
-  },
-  {
-   "check": "No outside requests (68 page, width and theme combinations)",
+   "check": "No outside requests (82 page, width and theme combinations)",
    "result": "PASS",
    "detail": "[]"
   }
  ],
- "texts_measured": 6141,
+ "texts_measured": 10785,
  "lowest_text_contrast": 5.39
 }

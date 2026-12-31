@@ -22,7 +22,7 @@ class Quiet(SimpleHTTPRequestHandler):
 srv = Server(("127.0.0.1", 0), functools.partial(Quiet, directory=str(ROOT))); threading.Thread(target=srv.serve_forever, daemon=True).start()
 BASE = f"http://127.0.0.1:{srv.server_address[1]}/"
 routes = J("data/routes.json")["r"]
-SITE = ["overview", "timeline", "claim-checks", "sample-document", "source-library", "methodology", "archive", "page-talks-mou", "page-military-losses", "page-start-actors"]
+SITE = ["overview", "economy", "page-hormuz-overview", "timeline", "claim-checks", "sample-document", "source-library", "methodology", "archive", "page-talks-mou", "page-military-losses", "page-start-actors"]
 PAGES = ["index.html", "brand.html", "motion.html", "directions.html", "compare.html"] + ["site.html#" + s for s in SITE]
 
 AUDIT = r"""() => {
@@ -94,6 +94,10 @@ def interactions(_):
         for s, l in (("supported", "Supported"), ("disputed", "Disputed"), ("unverified", "Unverified"), ("none-recorded", "None recorded")):
             pg.check(f"[value={s}]", force=True); add(f"Claim record shows {l}", pg.inner_text("[data-verdict-state]").strip() == l and pg.get_attribute(".meet", "data-state") == s)
         pg.click("[data-theme-toggle]"); add("Theme switches and is remembered", pg.evaluate("document.documentElement.dataset.theme") == "dark"); pg.reload(); add("Theme survives reload", pg.evaluate("document.documentElement.dataset.theme") == "dark")
+        pg.click("[data-theme-toggle]"); add("Choosing the device's theme hands control back to the device", pg.evaluate("!document.documentElement.dataset.theme && !localStorage.guideTheme"))
+        ground = lambda: pg.evaluate("getComputedStyle(document.documentElement).backgroundColor"); day = ground(); pg.emulate_media(color_scheme="dark"); pg.wait_for_timeout(100); night = ground(); add("Theme follows the device while the page is open", day != night and pg.get_attribute("[data-theme-toggle]", "aria-label") == "Switch to paper", f"{day} to {night}"); pg.emulate_media(color_scheme="light")
+        pg.goto(BASE + "site.html#economy"); m = pg.locator("#economy .wide [data-tip]").nth(38); m.scroll_into_view_if_needed(); m.hover(force=True); add("Price chart reads out the mark under the pointer", pg.inner_text("[data-readout]").startswith("2 Oct: $135.51"), pg.inner_text("[data-readout]"))
+        pg.click(".parts a >> nth=2"); pg.wait_for_timeout(200); add("Headline figures jump to their section", pg.evaluate("document.activeElement.id") == "eco-money" and pg.locator("#economy").is_visible())
         pg.set_viewport_size({"width": 390, "height": 844}); pg.goto(BASE + "site.html"); pg.click(".open-index"); add("Contents opens as a modal", pg.evaluate("document.querySelector('dialog').matches(':modal')"))
         add("Contents lists all 27 pages", pg.locator("dialog li").count() == len(routes) == 27, pg.locator("dialog li").count()); pg.fill("#find-small", "mou"); add("Contents can be searched", pg.locator("dialog li:visible").count() == 1)
         pg.keyboard.press("Escape"); add("Escape closes Contents and returns focus", not pg.evaluate("document.querySelector('dialog').open") and "Contents" in focus(), focus()); b.close()
@@ -110,8 +114,8 @@ def interactions(_):
 
 def static():
     py = sys.executable
-    cmds = [("tokens", ["build_tokens.py", "--check"]), ("marks", ["build_marks.py", "--check"]), ("charts", ["build_charts.py", "--check"]), ("pages", ["build_pages.py", "--check"])]
-    if OPT.model: cmds.append(("aggregates match the release build", ["derive_data.py", "--model", OPT.model, "--check"]))
+    cmds = [("tokens", ["build_tokens.py", "--check"]), ("marks", ["build_marks.py", "--check"]), ("charts", ["build_charts.py", "--check"]), ("economic charts", ["build_economy.py", "--check"]), ("maps", ["build_maps.py", "--check"]), ("pages", ["build_pages.py", "--check"])]
+    if OPT.model: cmds.append(("aggregates match the release build", ["derive_data.py", "--model", OPT.model, "--check"])); cmds.append(("economic figures match the accepted records", ["derive_economy.py", "--model", OPT.model, "--check"]))
     for n, c in cmds:
         r = subprocess.run([py, str(ROOT / "scripts" / c[0]), *c[1:]], capture_output=True, text=True, encoding="utf-8"); check(f"Reproducible: {n}", r.returncode == 0, (r.stdout + r.stderr).strip()[-200:])
     A, copy = J("data/aggregates.json"), J("data/approved-copy.json"); site = (ROOT / "site.html").read_text(encoding="utf-8"); d = A["coverage"]["days"]; month = lambda m: [x["records"] for x in d if x["date"][5:7] == m]
@@ -122,12 +126,15 @@ def static():
     check("Headline: three in four sources unclassified", .74 < A["source_families"]["Other / not classified"] / A["source_records"] < .76); check("Month links carry the right totals", all(f"{n}<span>{sum(month(m))} entries" in site for n, m in (("February", "02"), ("March", "03"), ("August", "08"))))
     if OPT.built_home:
         t = Path(OPT.built_home).read_text(encoding="utf-8"); miss = [s for s in [copy["summary"]] + [x["text"] for x in copy["standing"]] if s not in t]; check("Copied findings match the built site word for word", not miss, miss)
+    E = J("data/economy.json"); check("Purchasing power is worked out correctly", [b["left"] for b in E["buys"]] == [60.2, 43.9, 53.8, 50] and "54 of 100" in site and "<b>86%</b>" in site)
+    check("Unaccepted price series is labelled where it is drawn", "not yet accepted into the record" in site); check("Headline: Iran's own inflation figure is the highest on record", all(i["pct"] < 86 for i in E["inflation"] if i["what"] == "All prices" and i["side"] == "world"))
+    check("Headline: three neighbours' forecasts fell by more than Iran's", sum(r["change"] < -6.5 for r in E["gdp"]["rows"]) == 3)
     check("Invented records are labelled", site.count('class="fixture">Invented') == 3); man = J("fonts/manifest.json")
     check("Font files match the manifest and carry licenses", all(hashlib.sha256((ROOT / "fonts" / f["file"]).read_bytes()).hexdigest() == f["sha256"] for f in man) and len(list((ROOT / "fonts").glob("LICENSE*OFL.txt"))) == 2, f"{len(man)} files")
     html = "".join((ROOT / p).read_text(encoding="utf-8") for p in ("site.html", "index.html", "brand.html", "motion.html", "directions.html", "compare.html"))
     check("No inline style or inline script, as the site's content policy requires", ' style="' not in html and " onclick" not in html and "<style" not in html)
 
-jobs = [(p, w, s, "") for p in PAGES for w, s in ((1440, "light"), (390, "dark"), (320, "light"))] + [(p, w, "dark", "") for p in ("site.html#timeline", "site.html#claim-checks", "site.html#source-library", "brand.html", "site.html#overview") for w in (768, 1024, 1440)] + [(p, 1280, "light", x) for p in ("site.html#overview", "site.html#claim-checks", "site.html#archive", "index.html") for x in ("text200", "spacing")]
+jobs = [(p, w, s, "") for p in PAGES for w, s in ((1440, "light"), (390, "dark"), (320, "light"))] + [(p, w, "dark", "") for p in ("site.html#timeline", "site.html#claim-checks", "site.html#source-library", "site.html#economy", "site.html#page-hormuz-overview", "brand.html", "site.html#overview") for w in (768, 1024, 1440)] + [(p, 1280, "light", x) for p in ("site.html#overview", "site.html#economy", "site.html#claim-checks", "site.html#archive", "index.html") for x in ("text200", "spacing")]
 with ThreadPoolExecutor(6) as ex:
     inter = ex.submit(interactions, 0); st = ex.submit(static); audits = list(ex.map(view_job, jobs))
     for n, ok, d in inter.result(): check(n, ok, d)

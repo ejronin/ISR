@@ -25,7 +25,8 @@ STATES = {
     "zero": ("Zero reported", "A source counted and reported none."),
     "not-reviewed": ("Not yet reviewed", "Nobody has looked yet, so nothing can be concluded."),
 }
-VIEWS = {"start.overview": "overview", "timeline.war": "timeline", "evidence.claims": "claim-checks", "evidence.sources": "source-library", "evidence.method": "methodology", "evidence.archive": "archive"}
+ECO = J("data/economy.json")
+VIEWS = {"hormuz.economy": "economy", "start.overview": "overview", "timeline.war": "timeline", "evidence.claims": "claim-checks", "evidence.sources": "source-library", "evidence.method": "methodology", "evidence.archive": "archive"}
 anchor = lambda r: VIEWS.get(r["key"], "page-" + re.sub(r"[^a-z]+", "-", r["key"]))
 state = lambda s: f'<span class="state">{icon("state-" + s)}{STATES[s][0]}</span>'
 
@@ -42,14 +43,15 @@ def neighbours(r):
     return f'<nav class="pager" aria-label="Previous and next page">{link(a, "Previous")}{link(b, "Next")}</nav>'
 
 def plans():
-    out = ""
+    out = ""; two = lambda n: f'<figure class="map"><div class="fits-40"><div class="wide">{part(f"charts/{n}-wide.svg")}</div><div class="narrow">{part(f"charts/{n}-narrow.svg")}</div></div></figure>'
+    sheets = ('<section><h2>The region</h2>' + two("map-region") + '</section><section><h2>The Gulf, close up</h2>' + two("map-gulf") + '<p class="note">Coastlines at the 1:50 million source, and at the finer 1:10 million source for the Gulf. Land beyond the countries the Guide covers is drawn more coarsely and left unlabelled. The sheets are for finding your bearings: they show no sites, shipping lanes or events, and take no position on borders. Geography: Natural Earth 5.1.1, public domain.</p></section>')
     for r in ROUTES:
         if r["key"] in VIEWS: continue
         q, kind = PLANS["pages"][r["key"]]; steps = PLANS["layouts"][kind]
         related = "".join(f'<li><a class="bk" href="#{anchor(BY[k])}">{e(BY[k]["label"])}</a></li>' for k in r.get("related", []) if k in BY)
         sec = next(s["label"] for s in SECTIONS if s["id"] == r["primary"])
         out += (f'<article class="view" id="{anchor(r)}" data-title="{e(r["label"])}"><header class="head"><p class="crumb">{e(sec)}</p><h1 tabindex="-1">{e(r["label"])}</h1><p class="lede">{e(q)}</p>'
-                f'<p class="meta"><span class="fixture">Layout plan. The live page keeps its content.</span></p></header>'
+                f'<p class="meta"><span class="fixture">Layout plan. The live page keeps its content.</span></p></header>' + (sheets if r["key"] == "hormuz.overview" else "") +
                 f'<section><h2>Reading order</h2><ol class="chain">' + "".join(f"<li><div><h3>{e(h)}</h3><p class=\"quiet\">{e(t)}</p></div></li>" for h, t in steps) + "</ol></section>"
                 + (f'<section><h2>Related pages</h2><ul class="related">{related}</ul></section>' if related else "") + neighbours(r) + "</article>")
     return out
@@ -83,7 +85,17 @@ def strata():
     return f'<svg class="core" viewBox="0 0 150 {y:.0f}" preserveAspectRatio="none" role="img" aria-label="A core sample: 258 days stacked as bands, thicker where there are more entries"><g>{b}</g></svg>'
 
 fam, cty = A["source_families"], A["source_countries"]; days = A["coverage"]["days"]; have = sum(d["records"] > 0 for d in days)
+def eco_sources():
+    seen, out = set(), ""
+    for g in ECO["inflation"] + [ECO["rial"], ECO["crude"], ECO["hormuz"]] :
+        for s in g["sources"]:
+            if s["url"] in seen: continue
+            seen.add(s["url"]); host = s["url"].split("/")[2].removeprefix("www."); name = s["outlet"] or {"reuters.com": "Reuters", "ofac.treasury.gov": "US Treasury"}[host]
+            out += f'<li><a href="{e(s["url"])}" rel="noreferrer">{e(name)}</a>{", record " + s["id"] if s["id"] else ", Iran country page"}</li>'
+    return out + f'<li><a href="{e(ECO["brent"]["spot_source"])}" rel="noreferrer">US Energy Information Administration: Brent spot price</a> (research series, not yet accepted)</li>'
+
 PARTS = {
+    "not_held": "".join(f'<li>{icon("state-none-recorded")}{e(x)}</li>' for x in ECO["not_held"]), "eco_sources": eco_sources(), "pager_economy": neighbours(BY["hormuz.economy"]),
     "nav": index_list(), "plans": plans(), "records": records(), "strata": strata(), "swatches": swatches(), "contrast": contrast(),
     "summary": e(C["summary"]),
     "standing": "".join(f'<li><span class="quiet">{s["label"]}</span><h3>{e(s["text"])}</h3><a class="bk" href="#{anchor(BY[s["route"]])}">{e(BY[s["route"]]["label"])}</a></li>' for s in C["standing"]),
@@ -108,7 +120,7 @@ def fill(t, name):
         t = re.sub(r"\{\{(\w+)\}\}", lambda m: PARTS[m[1]], t)
     t = t.replace(f'<a class="bk" href="{name}">', f'<a class="bk" href="{name}" aria-current="page">')
     n = [0]                                     # inlined charts can appear twice on a page: keep their ids unique
-    def uniq(m): n[0] += 1; return re.sub(r'((?:id="|url\(#)|aria-labelledby=")([^"\)]+)', lambda q: q[1] + " ".join(f"{i}-{n[0]}" for i in q[2].split()), m[0])
+    def uniq(m): n[0] += 1; return re.sub(r'((?:id="|url\(#|href="#)|aria-labelledby=")([^"\)]+)', lambda q: q[1] + " ".join(f"{i}-{n[0]}" for i in q[2].split()), m[0])
     t = re.sub(r'<svg[^>]*class="chart".*?</svg>', uniq, t, flags=re.S)
     assert "{{" not in t, name
     return t.strip() + "\n"
