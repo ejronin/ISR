@@ -54,6 +54,14 @@ MAPLIBRE_SOURCE_ROOT = f"vendor/maplibre/{MAPLIBRE_VERSION}"
 ECHARTS_VERSION = "6.1.0"
 ECHARTS_SOURCE_ROOT = f"vendor/echarts/{ECHARTS_VERSION}"
 
+FONT_ASSET_SPECS = (
+    ("guide-gothic-regular", "assets/fonts/GuideGothicRegular.woff"),
+    ("guide-gothic-italic", "assets/fonts/GuideGothicItalic.woff"),
+    ("guide-gothic-semibold", "assets/fonts/GuideGothicSemiBold.woff"),
+    ("guide-roman-regular", "assets/fonts/GuideRomanRegular.woff"),
+    ("guide-roman-italic", "assets/fonts/GuideRomanItalic.woff"),
+    ("guide-roman-bold", "assets/fonts/GuideRomanBold.woff"),
+)
 FLAG_ASSET_SPECS = (
     ("ae", "United Arab Emirates"), ("au", "Australia"), ("bd", "Bangladesh"), ("bg", "Bulgaria"),
     ("bh", "Bahrain"), ("cn", "China"), ("dj", "Djibouti"), ("eg", "Egypt"), ("fr", "France"),
@@ -117,6 +125,41 @@ def materialize_asset(root: Path, role: str, name: str, source_path: str, extens
         "bytes": len(data),
         "hash_basis": "UTF8_LF_NORMALIZED",
     }
+
+
+def materialize_font(root: Path, name: str, source_path: str) -> dict[str, Any]:
+    """Copy one licensed WOFF byte for byte under a content-addressed name."""
+    source = root / source_path
+    if not source.is_file():
+        raise FileNotFoundError(f"Public font is missing: {source_path}")
+    data = source.read_bytes()
+    if data[:4] != b"wOFF":
+        raise ValueError(f"Public font is not WOFF 1.0: {source_path}")
+    digest = sha256(data)
+    relative_path = f"assets/releases/{name}.{digest}.woff"
+    output = root / relative_path
+    output.parent.mkdir(parents=True, exist_ok=True)
+    if not output.is_file() or output.read_bytes() != data:
+        output.write_bytes(data)
+    return {
+        "role": "font",
+        "name": name,
+        "source_path": source_path,
+        "path": relative_path,
+        "sha256": digest,
+        "integrity": sri_sha256(data),
+        "bytes": len(data),
+        "hash_basis": "BINARY_BYTES",
+    }
+
+
+def validate_font_references(root: Path, stylesheet: dict[str, Any], fonts: list[dict[str, Any]]) -> None:
+    """The shell stylesheet must name every signed font by its content-addressed file, and no other font."""
+    css = canonical_text_bytes(root / stylesheet["source_path"]).decode("utf-8")
+    named = sorted(re.findall(r'url\("([^"]+\.woff2?)"\)', css))
+    signed = sorted(f'./{PurePosixPath(font["path"]).name}' for font in fonts)
+    if named != signed:
+        raise ValueError(f"Stylesheet fonts differ from the signed release: named={named}; signed={signed}")
 
 
 def materialize_transformed_module(root: Path, role: str, name: str, source_path: str, replacements: dict[bytes, bytes]) -> dict[str, Any]:
@@ -438,6 +481,8 @@ def build_manifest(root: Path = ROOT) -> dict[str, Any]:
     version = validate_source_versions(root)
     asset_records = [materialize_asset(root, *spec) for spec in ASSET_SPECS]
     assets_by_role = {asset["role"]: asset for asset in asset_records}
+    fonts = [materialize_font(root, *spec) for spec in FONT_ASSET_SPECS]
+    validate_font_references(root, assets_by_role["stylesheet"], fonts)
     maplibre = materialize_maplibre_capability(root)
     echarts = materialize_echarts_capability(root)
     validate_document_shell(root, assets_by_role["bootstrap"])
@@ -471,6 +516,7 @@ def build_manifest(root: Path = ROOT) -> dict[str, Any]:
         maplibre["worker"],
         maplibre["stylesheet"],
         echarts["runtime"],
+        *fonts,
         *state_flags,
         *evidence_images,
     ]
@@ -529,6 +575,7 @@ def build_manifest(root: Path = ROOT) -> dict[str, Any]:
                 }
             },
             "evidence_images": [asset["path"] for asset in evidence_images],
+            "fonts": [asset["path"] for asset in fonts],
             "state_flags": state_flags,
             "asset_set_sha256": asset_set_sha256,
             "assets": application_assets,

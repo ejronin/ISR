@@ -134,7 +134,7 @@ def main() -> int:
         "echarts_runtime",
     }
     role_counts = {role: sum(asset.get("role") == role for asset in assets) for role in expected_roles}
-    if any(count != 1 for count in role_counts.values()) or any(asset.get("role") not in expected_roles | {"evidence_image", "state_flag"} for asset in assets):
+    if any(count != 1 for count in role_counts.values()) or any(asset.get("role") not in expected_roles | {"evidence_image", "font", "state_flag"} for asset in assets):
         fail("public release application asset inventory is incomplete")
     by_role = {asset["role"]: asset for asset in assets}
     validate_asset(site, bootstrap, "bootstrap", "js")
@@ -176,6 +176,16 @@ def main() -> int:
         fail("public release state-flag codes are duplicated")
     for asset in state_flags:
         validate_deployed_flag(site, asset)
+    fonts = [asset for asset in assets if asset.get("role") == "font"]
+    if application.get("fonts") != [asset.get("path") for asset in fonts]:
+        fail("public release font inventory mismatch")
+    for asset in fonts:
+        validate_asset(site, asset, "font", "woff", "BINARY_BYTES")
+        if (site / asset["path"]).read_bytes()[:4] != b"wOFF":
+            fail("deployed font is not WOFF 1.0")
+    shell_css = canonical_text_bytes(site / by_role["stylesheet"]["path"]).decode("utf-8")
+    if sorted(re.findall(r'url\("\./([^"]+\.woff)"\)', shell_css)) != sorted(asset["path"].rsplit("/", 1)[-1] for asset in fonts):
+        fail("deployed stylesheet and signed fonts do not match")
     if application.get("runtime") != [
         by_role["map_runtime"].get("path"),
         by_role["graph_runtime"].get("path"),

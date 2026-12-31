@@ -114,7 +114,7 @@ function fakeAuthorizedRuntime(sourceManifest = manifest) {
   [...fixedRoles, ...capabilityRoles].forEach(role => assert.equal(applicationAssets.filter(asset => asset.role === role).length, 1, `${role} must remain singular`));
   assert.equal(applicationAssets.filter(asset => asset.role === 'state_flag').length, manifest.application.state_flags.length);
   assert(manifest.application.state_flags.length >= 3, 'closed state-flag inventory must be present');
-  assert(applicationAssets.every(asset => fixedRoles.includes(asset.role) || capabilityRoles.includes(asset.role) || ['evidence_image', 'state_flag'].includes(asset.role)));
+  assert(applicationAssets.every(asset => fixedRoles.includes(asset.role) || capabilityRoles.includes(asset.role) || ['evidence_image', 'font', 'state_flag'].includes(asset.role)));
   assert.equal(manifest.application.capabilities.maplibre.version, '6.11.2');
   assert.equal(manifest.application.capabilities.maplibre.loading, 'lazy');
   assert.equal(manifest.application.capabilities.maplibre.fallback, 'leaflet');
@@ -151,6 +151,12 @@ function fakeAuthorizedRuntime(sourceManifest = manifest) {
   ]);
   assert.equal(manifest.application.stylesheet, app.assetForRole(manifest, 'stylesheet').path);
   for (const asset of [bootstrapAsset, ...applicationAssets]) {
+    if (asset.role === 'font') {
+      const bytes = fs.readFileSync(path.join(root, asset.path));
+      assert(bytes.equals(fs.readFileSync(path.join(root, asset.source_path))), `generated font bytes differ from source: ${asset.name}`);
+      assert.equal(require('node:crypto').createHash('sha256').update(bytes).digest('hex'), asset.sha256, `generated font hash mismatch: ${asset.name}`);
+      continue;
+    }
     const generated = read(asset.path);
     const source = read(asset.source_path);
     if (!['maplibre_runtime', 'maplibre_worker'].includes(asset.role)) {

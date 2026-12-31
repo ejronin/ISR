@@ -158,7 +158,7 @@
   {
    "check": "Enter opens the first result",
    "result": "PASS",
-   "detail": "http://127.0.0.1:56743/site.html#timeline"
+   "detail": "http://127.0.0.1:53256/site.html#timeline"
   },
   {
    "check": "Focus moves to the new heading",
@@ -242,8 +242,8 @@
   },
   {
    "check": "Theme follows the device while the page is open",
-   "result": "FAIL",
-   "detail": "rgba(0, 0, 0, 0) to rgba(0, 0, 0, 0)"
+   "result": "PASS",
+   "detail": "rgb(238, 242, 241) to rgb(11, 32, 39)"
   },
   {
    "check": "Price chart reads out the mark under the pointer",
@@ -308,17 +308,17 @@
   {
    "check": "Slow phone (1.6 Mbit/s, 4x CPU): largest paint under 2.5 s, layout shift under 0.1",
    "result": "PASS",
-   "detail": "{'lcp': 1428, 'cls': 0.0012, 'bytes': 1267477, 'nodes': 4790}"
+   "detail": "{'lcp': 1380, 'cls': 0.0012, 'bytes': 1267407, 'nodes': 4790}"
   },
   {
    "check": "No sideways scrolling, 320 px to 1440 px and 200% text (82 page, width and theme combinations)",
-   "result": "FAIL",
-   "detail": "[('site.html#economy 1280 light text200', 113)]"
+   "result": "PASS",
+   "detail": "[]"
   },
   {
    "check": "Nothing spills past the edge (82 page, width and theme combinations)",
-   "result": "FAIL",
-   "detail": "[('site.html#economy 1280 light text200', ['LI.', 'LI.', 'LI.', 'LI.'])]"
+   "result": "PASS",
+   "detail": "[]"
   },
   {
    "check": "Text contrast meets AA as rendered (82 page, width and theme combinations)",
@@ -327,8 +327,8 @@
   },
   {
    "check": "Chart labels at least 12 px on screen (82 page, width and theme combinations)",
-   "result": "FAIL",
-   "detail": "[('site.html#economy 1280 light text200', [1.5537683823529413, 1.5537683823529413])]"
+   "result": "PASS",
+   "detail": "[]"
   },
   {
    "check": "Each chart shows exactly one drawing (82 page, width and theme combinations)",
@@ -357,8 +357,8 @@
   },
   {
    "check": "Targets at least 24 px, inline links aside (82 page, width and theme combinations)",
-   "result": "FAIL",
-   "detail": "[('site.html#economy 1440 light ', ['<a href=\"https://www.ft.com/content/ec74a5d7-9f38-4332-9ce8-9df6cebfbd96\" rel=\"n', '<a href=\"https://www.moneycontrol.com/world/iran-s-rial-hits-record-low-of-3-mil', '<a href=\"https://www.reuters.com/world/middle-east/iranian-rial-new-low-cenbank-', '<a href=\"https://www.reuters.com/world/middle-east/us-says-foreign-financial-ins', '<a href=\"https://ofac.treasury.gov/recent-actions/20261005\" rel=\"noreferrer\">US ', '<a href=\"https://www.imf.org/en/countries/irn\" rel=\"noreferrer\">IMF</a>', '<a href=\"https://www.reuters.com/world/middle-east/battered-by-war-i"
+   "result": "PASS",
+   "detail": "[]"
   },
   {
    "check": "No console errors (82 page, width and theme combinations)",

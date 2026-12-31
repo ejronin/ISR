@@ -90,6 +90,8 @@ def workspace() -> Iterator[Path]:
             f"{release.ECHARTS_SOURCE_ROOT}/echarts.simple.min.js",
         ):
             copy(relative, target)
+        for _, font_path in release.FONT_ASSET_SPECS:
+            copy(font_path, target)
         for code, _ in release.FLAG_ASSET_SPECS:
             copy(f"assets/flags/{code}.svg", target)
         for relative in (

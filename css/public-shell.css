@@ -1,3 +1,12 @@
+/* Guide Gothic and Guide Roman: renamed subsets under the SIL Open Font License, see assets/fonts.
+   Each file is named by its SHA-256, as it sits beside this stylesheet in the signed release. */
+@font-face { font-family: "Guide Gothic"; src: url("./guide-gothic-regular.695bf3dbb8404bddbaa8de817c4febacef2097429cd19f47f42613d2c3010a13.woff") format("woff"); font-weight: 400 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Guide Gothic"; src: url("./guide-gothic-italic.13fc71c2e1a8a924927022c21c165155d5bbe173033c742e499dbc2d0a3778e0.woff") format("woff"); font-weight: 400 500; font-style: italic; font-display: swap; }
+@font-face { font-family: "Guide Gothic"; src: url("./guide-gothic-semibold.3af47342a5827d0be0f049ad6a7f27cc6062e82ad02aff695eb04c61ff1dc957.woff") format("woff"); font-weight: 600 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Guide Roman"; src: url("./guide-roman-regular.afca48499012dc4b38b248e829d19c7407c01043c387c99828f4c642d77fb8be.woff") format("woff"); font-weight: 400 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Guide Roman"; src: url("./guide-roman-italic.ba430f127db15915cb9202a50a67d01c63cb33c8a8d6d664730c01e89581c15a.woff") format("woff"); font-weight: 400 500; font-style: italic; font-display: swap; }
+@font-face { font-family: "Guide Roman"; src: url("./guide-roman-bold.4bbcc585f4f62bcb5484c5befedce36b929c5baed48b0ffa93bc4448f2f093da.woff") format("woff"); font-weight: 600 900; font-style: normal; font-display: swap; }
+
 :root {
   color-scheme: dark;
 
@@ -59,7 +68,7 @@
   --radius: var(--radius-md);
   --shadow: 0 18px 48px rgb(0 0 0 / 28%);
 
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: "Guide Gothic", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   background: var(--canvas);
   color: var(--text-primary);
 }
@@ -4713,4 +4722,12 @@ tbody tr:last-child td { border-bottom: 0; }
 @media (max-width: 37.49rem) {
   .overview-page[data-guide-archetype="overview"] :is(.orientation-grid, .record-list, .compact-record-list, .current-state-grid) { grid-template-columns: minmax(0,1fr); }
   .overview-page[data-guide-archetype="overview"] .evidence-drawer :is(dl, dd, li, a, p, small, span) { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+}
+
+/* Reading text is set in the roman; names, labels and figures stay in the gothic. */
+.public-page > .page-intro > p:not(.eyebrow),
+.lead-copy,
+.content-section > p:not([class]) {
+  font-family: "Guide Roman", "Times New Roman", Times, serif;
+  font-size: 1.125em;
 }
