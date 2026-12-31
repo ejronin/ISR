@@ -37,16 +37,17 @@ The owner's authority and its limits are in `prototypes/visual-identity-r1/HANDO
 
 Compared with the merged site on all 27 pages: no link, filter choice or record identifier was lost, and every map source and every chart table row is the same. The one added map source, `guide-reference-edge`, masks the area beyond the reference drawing and holds no record. Text differences are readable dates, menu words, map-key words, and the generic heading "Documented recent development", which was removed.
 
-- Twelve browser suites and the repository checks: see "Exceptions" for what did not pass here.
+- All twelve browser suites pass. So do the repository checks, `scripts/validate.py` and `build_public_release.py --check`, apart from the four tests under "Exceptions".
 - Contrast: 19,166 pieces of text in light and dark, none below WCAG AA.
 - Widths 320, 390, 720 and 1440: no sideways scrolling.
 
 **Two tests were edited because the design changed the words they look for:** the map view buttons in `tests/browser-public-phase9.js` and the route key in `tests/browser-public-parity-batch3.js`.
 
+Review page with pictures: https://claude.ai/artifact/TXhm5U5rwMeAe4tvbEchr3
+
 ## Exceptions
 
 - Four Rook and recovery-queue Python tests need the `America/New_York` time zone, which this Windows Python lacks. They do not touch the interface.
-- `python scripts/rook_intake_status.py` needs a command argument and was not a meaningful check.
 - On phones the day buttons in the timeline are narrower than 24 pixels. The date fields beside them do the same job.
 - Campaigns & Strikes repeats seven element identifiers, as the merged site does.
 - Chromium only. No screen reader, Firefox, Safari or real readers.
