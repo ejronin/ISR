@@ -56,7 +56,7 @@ body{margin:0;background:var(--ground)}.c{position:relative;width:960px;height:2
 con = {(k["use"], k["theme"]): k for k in json.loads(rd("tokens/contrast.json"))}
 put("README.md", f"""# In Brackets
 
-The design system of The 2026 Iran War Guide, a public historical record of what was said and what the documents show. Release candidate r1, for owner review.
+The design system of The 2026 Iran War Guide, a public historical record of what was said and what the documents show. Release candidate r1. The identity, the fonts and the device-led theme are approved.
 
 ## The idea
 
@@ -77,6 +77,10 @@ Two inks. **Rose is a statement**: what somebody said. **Petrol is the record**:
 
 Text is `ink`, or `quiet` for source lines. Links, focus rings and observed values are `record`. `statement` is a flat fill only; use `statement-text` for words and thin lines. `rule` divides and never outlines a control; `control` does that. All {len(con)} measured pairs meet WCAG AA in both themes; body text is {con[("Body text on the page", "paper")]["ratio"]:.1f} to 1 on paper and {con[("Body text on the page", "night")]["ratio"]:.1f} to 1 at night.
 
+## Paper and night
+
+The page follows the reader's device and changes with it. The button makes an exception, and choosing the device's theme again removes it.
+
 ## Layout
 
 Index, reading column, margin for sources. The margin folds under the text below 1280 pixels and the index becomes a Contents dialog below 1024. Entries are divided by rules. A panel appears only where a statement meets a record.
@@ -87,7 +91,11 @@ One beat is 120 ms. Hover and focus take one or two beats, a claim changing stat
 
 ## Pictures
 
-Pictures are evidence. Show them whole, in their own color, with a date, a source and what they cannot show. No tinting, backgrounds, stock or generated images. Reference maps carry country outlines and publisher counts only, never sites, routes or events.
+Pictures are evidence. Show them whole, in their own color, with a date, a source and what they cannot show. No tinting, backgrounds, stock or generated images.
+
+## Charts and maps
+
+One question for each chart, one scale for each panel, and a table behind it. Join points only when they measure the same thing. Hatch a month with no figure; print zero as 0. Maps carry countries, seas, capitals and a stated figure, never sites, routes or events.
 
 ## Words
 

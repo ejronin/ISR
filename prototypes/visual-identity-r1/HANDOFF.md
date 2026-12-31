@@ -1,6 +1,6 @@
 # Visual identity r1: handoff
 
-Candidate for owner review. Nothing in the shipped site changed: every file is under `prototypes/visual-identity-r1/`, which the release build does not read.
+Candidate for owner review. The owner approved the "In Brackets" identity, the fonts and a theme that follows the device on 2026-12-31. The branch has two parts: the prototype in `prototypes/visual-identity-r1/`, which the release build does not read, and the approved fonts in the site itself (see "Fonts in the release"). Nothing is merged or published.
 
 **Base revision:** `8c62a4b776f2039e84aee0878a20e889b103be47`, `main` on 2026-12-05. It counts as verified because its Deploy GitHub Pages run (47531594698) passed and it is the revision the live site was deployed from.
 
@@ -14,12 +14,14 @@ Serve this folder (`python -m http.server`) and open `index.html`. It links the 
 | Components | `css/guide.css`, `js/guide.js` |
 | Page source | `src/*.html`, assembled by `scripts/build_pages.py`. Do not edit the HTML in this folder's root |
 | Logo and icons | `logo/`, `icons/`: SVG, drawn by `scripts/build_marks.py`. `*-live.svg` take their color from CSS |
-| Charts | `scripts/build_charts.py` reads `data/aggregates.json`, `data/fixtures.json` and the repository's reviewed geography |
+| Charts | `scripts/build_charts.py` reads `data/aggregates.json` and `data/fixtures.json`; shared helpers are in `chartlib.py` |
+| Economic charts | `scripts/derive_economy.py` checks each figure against its accepted record and writes `data/economy.json`; `scripts/build_economy.py` draws |
+| Maps | `scripts/build_maps.py`, from the repository's reviewed geography plus `data/other-land.json` |
 | Brand book as design-system files | `scripts/build_design_system.py OUT` |
 | Fonts and licenses | `fonts/`, with upstream hashes in `manifest.json` |
 | Style layer for the current site | `integration/public-shell.identity.css` |
 
-Scripts need Python 3.12 or later and nothing else, except `build_fonts.py` (FontTools) and `qualify.py` (Playwright). Each generator takes `--check`.
+Scripts need Python 3.12 or later and nothing else, except `build_fonts.py` (FontTools), `derive_land.py` (Shapely) and `qualify.py` (Playwright). Each generator takes `--check`.
 
 ## Rules that carry meaning
 
@@ -44,9 +46,19 @@ Always print the site's own word. The shape never replaces or softens it. High, 
 
 ## Navigation and pages
 
-All 27 routes, six sections and existing labels are kept (`data/routes.json` is derived from `js/public-ia.js`). The two sideways menus become one index: a column from 64 rem, a Contents dialog below that. Seven views are built in full. The other 21 routes have a layout plan in `data/page-plans.json` using six patterns: ledger, measure, theme, document, directory, pictures. Existing economic charts, map points, routes and flags stay as they are until each page is moved.
+All 27 routes, six sections and existing labels are kept (`data/routes.json` is derived from `js/public-ia.js`). The two sideways menus become one index: a column from 64 rem, a Contents dialog below that. Eight views are built in full, and the Hormuz page has its maps. The other routes have a layout plan in `data/page-plans.json` using six patterns: ledger, measure, theme, document, directory, pictures. Existing economic charts, map points, routes and flags stay as they are until each page is moved.
 
 Worth an editorial look, not changed here: "Overview" appears in two sections, "Intelligence" can be read as spying, and "Lie Ledger" and "Web of Lies" judge before the reader has read.
+
+## Theme
+
+The page follows `prefers-color-scheme` and changes with it while open. The button sets an exception, stored only while it differs from the device; choosing the device's theme again clears it.
+
+## Economy and maps
+
+The economy page has three parts: Iran's economy, its access to the world market, and what money buys. Buying power is worked out as 100 divided by one plus the inflation rate, for income that stayed the same. Spot and futures prices are never joined, and months without a figure are hatched. Brent spot comes from the repository's research-only EIA series and is labelled as not accepted. The record holds no wages, household income, full monthly price series or reachable reserves, and the page lists those gaps.
+
+Maps use a Lambert conformal conic projection. The Gulf is drawn from 1:10m data and the region from 1:50m. Countries missing from the 1:50m layer are filled from 1:110m, so their coasts are coarser. The first version of this candidate showed those countries as sea; that is fixed. The maps mark countries, seas and capitals only.
 
 ## Breakpoints
 
@@ -55,9 +67,13 @@ Worth an editorial look, not changed here: "Overview" appears in two sections, "
 ## Moving it into the site
 
 1. **Style layer.** Load `tokens.css`, then `integration/public-shell.identity.css` after `public-shell.css`. Night theme only, because the shell has about 280 fixed dark colors.
-2. **Fonts, logo.** The signed release inventory lists no font files. Adding six WOFF files (about 204 KB) and the mark is a change to release logic and was not made. Until then the font stack falls back to system faces. The content policy already allows same-origin fonts.
+2. **Logo.** The fonts are in (below). The mark is not yet in the signed release.
 3. **Navigation.** Replace the two menus in `js/public-ia.js` with the index and dialog.
-4. **Pages.** Move one pattern at a time, paper theme with it.
+4. **Pages.** Move one pattern at a time, both themes with it. Until a page moves it stays dark, whatever the device asks for.
+
+### Fonts in the release
+
+Six WOFF files and their two licenses are in `assets/fonts/`. They have their own asset role, `font`, which the builder, both validators, the bootstrap and the app check. `css/public-shell.css` names each file by its SHA-256, and the build stops if the stylesheet and the signed list differ. To replace a font, change the file and its name in the stylesheet together. `tests/public-release-fonts.test.py` covers this and runs in the release workflow. The bootstrap changed, so `index.html` and its template carry its new hash.
 
 The site uses hash routes such as `#/war/timeline/`; the prototype uses plain names such as `#timeline`. Keep the site's.
 
@@ -67,7 +83,7 @@ The site uses hash routes such as `#/war/timeline/`; the prototype uses plain na
 
     python scripts/qualify.py --built-home <text of the built home page> --model <data/public-current-state.json>
 
-The existing build was checked too. A release build from this branch gives the same site, byte for byte, as one from the base revision, apart from the commit id in `build-info.json`. All 89 repository tests and validators pass; on Windows four need time-zone data on the Python path, and `gate3-v2-sep7-replay` needs to reach GitHub. `run_public_browser_qualification.sh` needs Linux and was not run here.
+The existing build was checked too. A release built from this branch passes assembly and both deployment validators, and differs from the base only by the fonts, the stylesheet that uses them and the role checks. The data model has the same bytes. All 90 repository tests and validators run here pass; on Windows four need time-zone data on the Python path, and `gate3-v2-sep7-replay` needs to reach GitHub. `run_public_browser_qualification.sh` needs Linux and was not run here.
 
 Limits: Chromium only; no screen-reader session and no test with readers; the accessibility checks are this repository's own and no third-party audit tool was run. The style layer was viewed on Home and Sources at two sizes, not on every page.
 

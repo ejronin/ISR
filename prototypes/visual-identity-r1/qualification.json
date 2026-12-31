@@ -158,7 +158,7 @@
   {
    "check": "Enter opens the first result",
    "result": "PASS",
-   "detail": "http://127.0.0.1:53256/site.html#timeline"
+   "detail": "http://127.0.0.1:53782/site.html#timeline"
   },
   {
    "check": "Focus moves to the new heading",
@@ -308,7 +308,7 @@
   {
    "check": "Slow phone (1.6 Mbit/s, 4x CPU): largest paint under 2.5 s, layout shift under 0.1",
    "result": "PASS",
-   "detail": "{'lcp': 1380, 'cls': 0.0012, 'bytes': 1267407, 'nodes': 4790}"
+   "detail": "{'lcp': 1344, 'cls': 0.0012, 'bytes': 1267410, 'nodes': 4790}"
   },
   {
    "check": "No sideways scrolling, 320 px to 1440 px and 200% text (82 page, width and theme combinations)",
@@ -371,6 +371,6 @@
    "detail": "[]"
   }
  ],
- "texts_measured": 10785,
+ "texts_measured": 10900,
  "lowest_text_contrast": 5.39
 }
