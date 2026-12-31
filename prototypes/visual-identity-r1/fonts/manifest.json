@@ -1,0 +1,68 @@
+[
+  {
+    "file": "GuideGothicRegular.woff",
+    "family": "Guide Gothic",
+    "weight": 400,
+    "style": "normal",
+    "upstream_file": "source-sans-pro-regular.ttf",
+    "upstream_sha256": "c1865d89d798bc2119872b17774361c7406974b9568121a617007e02af344981",
+    "sha256": "695bf3dbb8404bddbaa8de817c4febacef2097429cd19f47f42613d2c3010a13",
+    "bytes": 42036,
+    "license": "SIL OFL 1.1"
+  },
+  {
+    "file": "GuideGothicItalic.woff",
+    "family": "Guide Gothic",
+    "weight": 400,
+    "style": "italic",
+    "upstream_file": "source-sans-pro-italic.ttf",
+    "upstream_sha256": "d13268affb2204223a1b6b8483afd989a0e2b20bff853eae05fe5d0d32de8ed9",
+    "sha256": "13fc71c2e1a8a924927022c21c165155d5bbe173033c742e499dbc2d0a3778e0",
+    "bytes": 45288,
+    "license": "SIL OFL 1.1"
+  },
+  {
+    "file": "GuideGothicSemiBold.woff",
+    "family": "Guide Gothic",
+    "weight": 600,
+    "style": "normal",
+    "upstream_file": "source-sans-pro-semibold.ttf",
+    "upstream_sha256": "a53e27232eff5f0bc1ba1c0af7e0759f0aaaf5c0636370b4c54f83c4652ba924",
+    "sha256": "3af47342a5827d0be0f049ad6a7f27cc6062e82ad02aff695eb04c61ff1dc957",
+    "bytes": 42256,
+    "license": "SIL OFL 1.1"
+  },
+  {
+    "file": "GuideRomanRegular.woff",
+    "family": "Guide Roman",
+    "weight": 400,
+    "style": "normal",
+    "upstream_file": "STIXGeneral.ttf",
+    "upstream_sha256": "167378031e2dddc6216d67819c9260e9a06ffc4c478e4e23cb98a6fd44b183c2",
+    "sha256": "afca48499012dc4b38b248e829d19c7407c01043c387c99828f4c642d77fb8be",
+    "bytes": 24688,
+    "license": "SIL OFL 1.1"
+  },
+  {
+    "file": "GuideRomanItalic.woff",
+    "family": "Guide Roman",
+    "weight": 400,
+    "style": "italic",
+    "upstream_file": "STIXGeneralItalic.ttf",
+    "upstream_sha256": "6cfcb333d22b7c3c623bdfd40174f14c85c3d6731ca6166c1edc80140eae8527",
+    "sha256": "ba430f127db15915cb9202a50a67d01c63cb33c8a8d6d664730c01e89581c15a",
+    "bytes": 25292,
+    "license": "SIL OFL 1.1"
+  },
+  {
+    "file": "GuideRomanBold.woff",
+    "family": "Guide Roman",
+    "weight": 700,
+    "style": "normal",
+    "upstream_file": "STIXGeneralBol.ttf",
+    "upstream_sha256": "e8533dc7083fa346bda1933d60ea4a83b67d0945bceaf1b3541f82b4a0e2c6a0",
+    "sha256": "4bbcc585f4f62bcb5484c5befedce36b929c5baed48b0ffa93bc4448f2f093da",
+    "bytes": 24080,
+    "license": "SIL OFL 1.1"
+  }
+]

@@ -1,0 +1,95 @@
+/* Generated from tokens/tokens.json by scripts/build_tokens.py. Do not edit. */
+@font-face { font-family: "Guide Gothic"; src: url("../fonts/GuideGothicRegular.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Guide Gothic"; src: url("../fonts/GuideGothicItalic.woff") format("woff"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Guide Gothic"; src: url("../fonts/GuideGothicSemiBold.woff") format("woff"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Guide Roman"; src: url("../fonts/GuideRomanRegular.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Guide Roman"; src: url("../fonts/GuideRomanItalic.woff") format("woff"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Guide Roman"; src: url("../fonts/GuideRomanBold.woff") format("woff"); font-weight: 700; font-style: normal; font-display: swap; }
+:root {
+  color-scheme: light;
+  --ground: #eef2f1;
+  --sheet: #ffffff;
+  --ink: #0c2830;
+  --quiet: #4b6167;
+  --rule: #c3cecc;
+  --control: #667a7f;
+  --record: #00606d;
+  --statement: #e97f91;
+  --statement-text: #9c2c45;
+  --met: #06323d;
+  --statement-wash: #fbe9ec;
+  --record-wash: #dcecee;
+  --gothic: "Guide Gothic", "Source Sans 3", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --roman: "Guide Roman", "STIX Two Text", "Times New Roman", Times, serif;
+  --size-finding: clamp(2.25rem, 1.35rem + 3.6vw, 4.25rem);
+  --line-finding: 1.02;
+  --size-title: clamp(1.625rem, 1.3rem + 1.3vw, 2.375rem);
+  --line-title: 1.12;
+  --size-heading: 1.3125rem;
+  --line-heading: 1.25;
+  --size-reading: 1.1875rem;
+  --line-reading: 1.6;
+  --size-interface: 1rem;
+  --line-interface: 1.45;
+  --size-note: 0.9375rem;
+  --line-note: 1.45;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 7rem;
+  --grid-index: 16.5rem;
+  --grid-measure: 40rem;
+  --grid-margin: 17rem;
+  --grid-page: 84rem;
+  --grid-gutter: clamp(1rem, 3vw, 2.5rem);
+  --radius: 0;
+  --bracket: 3px;
+  --target: 2.75rem;
+  --motion-beat: 120ms;
+  --motion-quick: 120ms;
+  --motion-turn: 240ms;
+  --motion-close: 480ms;
+  --motion-reveal: 960ms;
+  --motion-settle: cubic-bezier(0.2, 0, 0, 1);
+  --motion-leave: cubic-bezier(0.4, 0, 1, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ground: #0b2027;
+    --sheet: #122c35;
+    --ink: #eaf1f0;
+    --quiet: #a9bdc0;
+    --rule: #2f4c55;
+    --control: #849da2;
+    --record: #7fccd4;
+    --statement: #e97f91;
+    --statement-text: #f5b8c2;
+    --met: #f7fbfa;
+    --statement-wash: #38303a;
+    --record-wash: #17404a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #0b2027;
+  --sheet: #122c35;
+  --ink: #eaf1f0;
+  --quiet: #a9bdc0;
+  --rule: #2f4c55;
+  --control: #849da2;
+  --record: #7fccd4;
+  --statement: #e97f91;
+  --statement-text: #f5b8c2;
+  --met: #f7fbfa;
+  --statement-wash: #38303a;
+  --record-wash: #17404a;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-quick: 0.01ms; --motion-turn: 0.01ms; --motion-close: 0.01ms; --motion-reveal: 0.01ms; }
+}

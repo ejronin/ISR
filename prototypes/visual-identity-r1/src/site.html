@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The 2026 Iran War Guide: design prototype</title>
+<meta name="claude:search" content="Working prototype of the redesigned Iran War Guide site: home, timeline, claim checks, reading view, archive and sources">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/GuideGothicSemiBold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/guide.css">
+<script src="js/guide.js" defer></script>
+</head>
+<body data-site>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+  <a class="home" href="#overview" aria-label="The 2026 Iran War Guide, home">{{svg:logo/lockup-live.svg}}</a>
+  <div class="find" role="search">
+    {{icon:find}}
+    <label class="vh" for="find">Find a page</label>
+    <input id="find" type="search" autocomplete="off" placeholder="Find a page" aria-describedby="find-help">
+    <span id="find-help" class="vh">Matching pages appear below as links. Press the down arrow to reach them.</span>
+    <ul class="found" id="found" hidden></ul>
+  </div>
+  <button class="button icon-only" type="button" data-theme-toggle aria-label="Switch between paper and night">{{icon:theme}}</button>
+  <button class="button open-index" type="button" aria-haspopup="dialog">{{icon:contents}}Contents</button>
+</header>
+<div class="shell">
+  <nav class="index" aria-label="All pages">{{nav}}<p class="note back"><a href="index.html">Back to the design review</a></p></nav>
+  <main id="content" tabindex="-1">
+
+  <article class="view" id="overview" data-title="Overview">
+    <header class="head">
+      <h1 tabindex="-1">{{summary}}</h1>
+      <p class="lede">A public record of the 2026 war: what was said, what the documents show, and what is still unknown.</p>
+    </header>
+    <section aria-labelledby="stand-h"><h2 id="stand-h">Where it stands</h2><ul class="standing">{{standing}}</ul></section>
+    <section aria-labelledby="reg-h"><h2 id="reg-h">{{days}} days reviewed, {{have}} with an entry</h2>
+      <figure>
+        <div class="wide">{{svg:charts/register-wide.svg}}</div><div class="narrow">{{svg:charts/calendar-narrow.svg}}</div>
+        <figcaption>
+          <ul class="key"><li><i class="k-bar"></i>Entries that day</li><li><i class="k-gap wide-only"></i><i class="k-none narrow-only"></i>Reviewed, none recorded ({{none}} days)</li><li><i class="k-hatch"></i>Not yet closed</li></ul>
+          <p class="note">More ink means more entries, not a worse day. Source: the Guide's own chronology, {{first}} to {{last}}. <a href="#timeline">Read the months as a table</a></p>
+        </figcaption>
+      </figure>
+    </section>
+    <section aria-labelledby="ways-h"><h2 id="ways-h">Start with what you have</h2>
+      <div class="ways">
+        <div><h3>A date</h3><ul class="months"><li><a href="#timeline">February<span>18 entries</span></a></li><li><a href="#timeline">March<span>101 entries</span></a></li><li><a href="#timeline">August<span>85 entries</span></a></li><li><a href="#timeline">All months<span>{{since}} entries</span></a></li></ul></div>
+        <div><h3>Something you heard</h3><p>Check who said it and what the record shows.</p><p><a class="button" href="#claim-checks">Open claim checks</a></p></div>
+        <div><h3>A document or source</h3><p>Search by title, publisher or state.</p><p><a class="button" href="#archive">Search the archive</a></p></div>
+      </div>
+    </section>
+    <section aria-labelledby="states-h"><h2 id="states-h">How to read the brackets</h2><p class="reading">A bracket holds what is known. Where the two sides close, the statement and the record agree. Where they stay open, something is missing.</p><ul class="states">{{states}}</ul></section>
+  </article>
+
+  <article class="view" id="timeline" data-title="Timeline">
+    <header class="head"><p class="crumb">War</p><h1 tabindex="-1">April was the quietest month on record</h1><p class="lede">22 of its 30 days were reviewed and have nothing recorded. That is a fact about the record. It does not show that nothing happened.</p></header>
+    <section aria-labelledby="cal-h"><h2 id="cal-h">Every day, by number of entries</h2>
+      <figure><div class="wide">{{svg:charts/calendar-wide.svg}}</div><div class="narrow">{{svg:charts/calendar-narrow.svg}}</div>
+        <figcaption><ul class="key"><li><i class="k-1"></i>1 entry</li><li><i class="k-2"></i>2 to 3</li><li><i class="k-3"></i>4 to 7</li><li><i class="k-4"></i>8 or more</li><li><i class="k-none"></i>Reviewed, none recorded</li><li><i class="k-hatch"></i>Not yet closed</li></ul>
+        <p class="note">Source: the Guide's own chronology. Coverage is closed to {{last}}. A further {{after}} entries fall after that date and are not counted as covered days. {{before}} background entries, dated before the war, are left out of this chart. In all the record holds {{entries}}.</p></figcaption></figure>
+      <details class="disclose"><summary>{{icon:open}}Read this as a table</summary><div class="scroll" tabindex="0" role="region" aria-label="Entries by month">{{svg:charts/register-table.html}}</div></details>
+    </section>
+    {{pager_timeline}}
+  </article>
+
+  <article class="view" id="claim-checks" data-title="Claim Checks">
+    <header class="head"><p class="crumb">Intelligence</p><h1 tabindex="-1">What was said, beside what the record shows</h1><p class="meta"><span class="fixture">Invented example: Northmoor Library, 1974</span></p></header>
+    <section aria-label="Example claim record">
+      <fieldset class="choices"><legend>See the same record in another state</legend>{{states5}}</fieldset>
+      <div class="meet" data-state="partial">
+        <div class="side is-statement"><h2 class="h3">The statement</h2><blockquote>“The spring catalogue covers every shelf in the reading room.”</blockquote><p class="quiet">Cataloguing office, notice of 9 March 1974</p></div>
+        <div class="side is-record"><h2 class="h3">The record</h2><blockquote data-record>The shelf list matches the catalogue for eleven of fourteen bays. Three bays have no list.</blockquote><p class="quiet" data-record-source>Shelf ledger, entries of 4 to 9 March 1974</p></div>
+        <div class="verdict" aria-live="polite"><span class="state" data-verdict-state>{{icon:state-partial}}Partially supported</span><p data-verdict>Eleven bays are borne out. The remaining three cannot be checked from the documents found so far.</p></div>
+      </div>
+    </section>
+    <div class="two">
+      <section><h2>What would settle it</h2><ul class="chain plain"><li>The shelf lists for bays 12 to 14</li><li>The cataloguing office's working notes for March</li></ul></section>
+      <section><h2>Where this comes from</h2><ol class="chain"><li><div><a href="#sample-document">Shelf ledger, March 1974</a><br><span class="quiet">Original record, read in full, copy held</span></div></li><li><div>Notice to readers, 9 March 1974<br><span class="quiet">Issued by the claimant, so not independent</span></div></li></ol></section>
+    </div>
+    <section><h2>Six ways a count can be known</h2>
+      <figure class="intervals"><div class="wide">{{svg:charts/intervals-wide.svg}}</div><div class="narrow">{{svg:charts/intervals-narrow.svg}}</div>
+      <figcaption><p class="note">Invented counts. A closed block is one agreed figure, a bracketed bar is a range, and brackets facing away are two figures nobody has reconciled. Zero is a count. “None recorded” is not.</p></figcaption></figure></section>
+    {{pager_claims}}
+  </article>
+
+  <article class="view" id="sample-document" data-title="Sample document">
+    <header class="head"><p class="crumb"><a href="#archive">Archive</a></p><h1 tabindex="-1">Letter from the annexe keeper</h1><p class="meta"><span class="fixture">Invented document: Northmoor Library, 1974</span></p></header>
+    <div class="doc">
+      <div class="reading"><p>The keeper writes that fifty-five boxes reached the annexe. The transfer ledger for the same day lists eighteen. Neither writer refers to the other. <a class="cite" id="c1" href="#note-one" aria-label="Note 1">[1]</a></p></div>
+      <aside class="margin" id="note-one" tabindex="-1"><p><b>[1]</b> Transfer ledger, 5 March 1974, line 7. Read from the original. <a href="#c1" data-stay>Back to the text</a></p><p>{{state:disputed}}</p></aside>
+      <h2>The letter</h2>
+      <div class="sheet" lang="en"><p>Northmoor, 5 March 1974</p><p>Dear Miss Alder,</p><p>The van came twice. By my count fifty-five boxes are now in the annexe, stacked by the north wall and dry. <span class="lost"><span>two lines illegible</span></span> I have not opened any of them.</p><p>I should be glad of a list when there is one.</p><p>The keeper</p></div>
+      <aside class="margin"><p>One sheet, handwritten, both sides. Lower edge water-damaged.</p><p>Hatching marks what cannot be read. Nothing has been guessed.</p></aside>
+      <h2>How this copy reached the archive</h2>
+      <div class="reading"><ol class="chain"><li><div>Written 5 March 1974<br><span class="quiet">Date on the letter</span></div></li><li><div>Filed with the transfer papers<br><span class="quiet">Date not recorded</span></div></li><li><div>Copied 12 June 1974<br><span class="quiet">Stamp on the reverse</span></div></li></ol></div>
+    </div>
+  </article>
+
+  <article class="view" id="source-library" data-title="Source Library">
+    <header class="head"><p class="crumb">Sources</p><h1 tabindex="-1">Three in four sources still need a type</h1><p class="lede">{{unclassified}} of {{sources}} source entries are not yet classified. Until they are, this page can't say how the record splits between official papers and reporting.</p></header>
+    <section class="narrowish"><h2>Source entries by type</h2>{{families}}<p class="note">Source: the Guide's own source register. A type describes the publisher. It doesn't rate the truth of an article.</p></section>
+    <section><h2>Where the publishers are based</h2>
+      <div class="sheet-map">
+        <figure class="frame"><div class="wide">{{svg:charts/geography-wide.svg}}</div><div class="narrow">{{svg:charts/geography-narrow.svg}}</div></figure>
+        <table><caption>Not on this sheet</caption><thead><tr><th scope="col">Publisher country</th><th scope="col">Entries</th></tr></thead><tbody>{{outside}}</tbody></table>
+      </div>
+      <p class="note">Tinted countries have at least one publisher in the register; the number is source entries. Outlines are for reference and take no position on borders. The sheet shows no sites, routes or events. Geography: Natural Earth 5.1.1, public domain.</p>
+    </section>
+    {{pager_sources}}
+  </article>
+
+  <article class="view" id="methodology" data-title="Methodology">
+    <header class="head"><p class="crumb">Sources</p><h1 tabindex="-1">A statement is not a fact because someone important made it</h1></header>
+    <section><h2>How an entry is made</h2><ol class="steps"><li><h3>Someone says something</h3><p>The words are kept as they were said, with the speaker and the date.</p></li><li><h3>The record is searched</h3><p>Documents, reporting and data are listed with who published them and when.</p></li><li><h3>The two are compared</h3><p>The finding says how far they meet, and what is still missing.</p></li></ol></section>
+    <section><h2>Seven states, always written out</h2><ul class="states">{{states}}</ul></section>
+    {{pager_method}}
+  </article>
+
+  <article class="view" id="archive" data-title="Archive">
+    <header class="head"><p class="crumb">Sources</p><h1 tabindex="-1">Archive</h1><p class="meta"><span class="fixture">Invented records: Northmoor Library, 1974</span></p></header>
+    <section aria-label="Search the archive">
+      <form class="filters" id="filters"><label><span>Search titles, people and record numbers</span><input type="search" name="q" autocomplete="off"></label><label><span>State</span><select name="state"><option value="">Any state</option>{{state_options}}</select></label></form>
+      <p class="count" role="status" id="count">12 of 12 records</p>
+      <ul class="results" id="results">{{records}}</ul>
+      <div class="empty" id="empty" hidden><h2>No record matches</h2><p>That means nothing in this sample fits the search. It doesn't mean the thing never happened.</p><p><button class="button" type="button" id="clear">Clear the search</button></p></div>
+    </section>
+    {{pager_archive}}
+  </article>
+  {{plans}}
+  </main>
+</div>
+<footer class="foot"><div><p>Design prototype. Counts come from the verified build of 5 December 2026. Example records are invented and labelled.</p><p><a href="index.html">Design review</a></p></div></footer>
+<dialog id="contents" aria-labelledby="contents-h"><div class="bar"><h2 id="contents-h" class="h3">Contents</h2><button class="button icon-only" type="button" data-close aria-label="Close contents">{{icon:close}}</button></div>
+  <div class="index"><label class="dialog-find"><span>Find a page</span><input type="text" id="find-small" autocomplete="off"></label><p class="note" id="none-found" hidden>No page has that name.</p>{{nav}}<p class="note back"><a href="index.html">Back to the design review</a></p></div></dialog>
+<script type="application/json" id="routes">{{routes_json}}</script>
+</body>
+</html>

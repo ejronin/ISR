@@ -1,0 +1,311 @@
+{
+ "checks": [
+  {
+   "check": "Reproducible: tokens",
+   "result": "PASS",
+   "detail": "css/tokens.css PASS\ntokens/contrast.json PASS\ncontrast: 36/36 pairs pass; lowest margin 1.20x"
+  },
+  {
+   "check": "Reproducible: marks",
+   "result": "PASS",
+   "detail": "marks: 30 files PASS"
+  },
+  {
+   "check": "Reproducible: charts",
+   "result": "PASS",
+   "detail": "charts: 9 files PASS | 174 days with entries + 84 none recorded = 258"
+  },
+  {
+   "check": "Reproducible: pages",
+   "result": "PASS",
+   "detail": "pages: 6 files PASS"
+  },
+  {
+   "check": "Reproducible: aggregates match the release build",
+   "result": "PASS",
+   "detail": "aggregates.json PASS\nroutes.json PASS"
+  },
+  {
+   "check": "Contrast table: every token pair meets its requirement",
+   "result": "PASS",
+   "detail": "36 pairs"
+  },
+  {
+   "check": "Counts add up: days",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Counts add up: entries",
+   "result": "PASS",
+   "detail": "covered days + after coverage + background before the war"
+  },
+  {
+   "check": "Counts add up: source types and countries",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Headline: April is the quietest full month",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Headline: three in four sources unclassified",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Month links carry the right totals",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Copied findings match the built site word for word",
+   "result": "PASS",
+   "detail": "[]"
+  },
+  {
+   "check": "Invented records are labelled",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Font files match the manifest and carry licenses",
+   "result": "PASS",
+   "detail": "6 files"
+  },
+  {
+   "check": "No inline style or inline script, as the site's content policy requires",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Skip link is first",
+   "result": "PASS",
+   "detail": "Skip to content"
+  },
+  {
+   "check": "Skip link is visible on focus",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Skip link moves to content",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Skip link keeps the view",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Every tab stop has a visible focus ring clear of the header",
+   "result": "PASS",
+   "detail": "44 stops []"
+  },
+  {
+   "check": "Find lists matching pages",
+   "result": "PASS",
+   "detail": "2"
+  },
+  {
+   "check": "Down arrow reaches results",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Escape closes results and returns",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Enter opens the first result",
+   "result": "PASS",
+   "detail": "http://127.0.0.1:55980/site.html#timeline"
+  },
+  {
+   "check": "Focus moves to the new heading",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Page title changes",
+   "result": "PASS",
+   "detail": "Timeline: The 2026 Iran War Guide (prototype)"
+  },
+  {
+   "check": "Back returns to the earlier view",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Find explains an empty result",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Archive search filters and announces",
+   "result": "PASS",
+   "detail": "2 of 12 records"
+  },
+  {
+   "check": "Archive empty state",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Clear restores all records",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "State filter",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Count is a live region",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Claim record shows Supported",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Claim record shows Disputed",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Claim record shows Unverified",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Claim record shows None recorded",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Theme switches and is remembered",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Theme survives reload",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Contents opens as a modal",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Contents lists all 27 pages",
+   "result": "PASS",
+   "detail": "27"
+  },
+  {
+   "check": "Contents can be searched",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Escape closes Contents and returns focus",
+   "result": "PASS",
+   "detail": "Contents"
+  },
+  {
+   "check": "Reduced motion: nothing animates",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Reduced motion: replay stays still",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Logo reveal plays on first page",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Nothing keeps moving after 1.9 seconds",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Reveal plays once per visit",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Without scripts every view is readable",
+   "result": "PASS",
+   "detail": "28"
+  },
+  {
+   "check": "Slow phone (1.6 Mbit/s, 4x CPU): largest paint under 2.5 s, layout shift under 0.1",
+   "result": "PASS",
+   "detail": "{'lcp': 1212, 'cls': 0.0012, 'bytes': 577696, 'nodes': 3027}"
+  },
+  {
+   "check": "No sideways scrolling, 320 px to 1440 px and 200% text (68 page, width and theme combinations)",
+   "result": "PASS",
+   "detail": "[]"
+  },
+  {
+   "check": "Nothing spills past the edge (68 page, width and theme combinations)",
+   "result": "PASS",
+   "detail": "[]"
+  },
+  {
+   "check": "Text contrast meets AA as rendered (68 page, width and theme combinations)",
+   "result": "PASS",
+   "detail": "[]"
+  },
+  {
+   "check": "Controls have names (68 page, width and theme combinations)",
+   "result": "PASS",
+   "detail": "[]"
+  },
+  {
+   "check": "Images have text alternatives (68 page, width and theme combinations)",
+   "result": "PASS",
+   "detail": "[]"
+  },
+  {
+   "check": "No duplicate ids or broken references (68 page, width and theme combinations)",
+   "result": "PASS",
+   "detail": "[]"
+  },
+  {
+   "check": "One main heading, no skipped levels (68 page, width and theme combinations)",
+   "result": "PASS",
+   "detail": "[]"
+  },
+  {
+   "check": "Targets at least 24 px, inline links aside (68 page, width and theme combinations)",
+   "result": "PASS",
+   "detail": "[]"
+  },
+  {
+   "check": "No console errors (68 page, width and theme combinations)",
+   "result": "PASS",
+   "detail": "[]"
+  },
+  {
+   "check": "No outside requests (68 page, width and theme combinations)",
+   "result": "PASS",
+   "detail": "[]"
+  }
+ ],
+ "texts_measured": 6137,
+ "lowest_text_contrast": 5.39
+}

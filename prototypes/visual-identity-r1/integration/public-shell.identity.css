@@ -1,0 +1,44 @@
+/* In Brackets on the existing shell. Load after css/public-shell.css. No markup or script changes.
+   Proof of compatibility, not the full redesign: the finding-aid navigation and page layouts need the component work in HANDOFF.md.
+   Expects tokens.css to be loaded first for the font faces. */
+:root {
+  color-scheme: dark;
+  --canvas: #0b2027; --surface-1: #0f262e; --surface-2: #122c35; --surface-3: #17404a; --surface-raised: #122c35; --surface-hover: #17404a;
+  --border-subtle: #2f4c55; --border-divider: #2f4c55; --border-strong: #849da2;
+  --text-primary: #eaf1f0; --text-secondary: #a9bdc0; --accent-blue: #7fccd4; --accent-blue-strong: #7fccd4;
+  --status-warn: #f5b8c2; --status-danger: #f5b8c2; --status-good: #7fccd4;
+  --radius-xs: 0; --radius-sm: 0; --radius-md: 0; --radius-lg: 0; --shadow: none;
+  font-family: "Guide Gothic", "Segoe UI", system-ui, sans-serif;
+}
+body { font-size: 1.0625rem; line-height: 1.5; }
+h1:focus, h1:focus-visible { outline: 0; }
+
+/* Masthead: the mark beside the existing name, sentence case as in the page title */
+.guide-chrome { background: #122c35; backdrop-filter: none; }
+.guide-masthead { min-height: 4rem; }
+.brand { gap: .75rem; }
+.brand::before { content: ""; width: 2.25rem; height: 2.25rem; background: url("../logo/mark-night.svg") center/contain no-repeat; }
+.brand-title { font-size: 1.125rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.primary-nav ul { gap: 1.1rem; } .context-nav-list { gap: 1rem; }
+.primary-nav a, .context-nav a { position: relative; border-bottom: 0; font-size: 1rem; font-weight: 400; padding-inline: .75rem; }
+.context-nav a { min-height: 2.75rem; }
+.context-nav-host { background: #0b2027; border-top: 1px solid var(--border-divider); }
+.primary-nav a[aria-current="page"], .context-route[aria-current="page"] { font-weight: 600; }
+:is(.primary-nav, .context-nav) a::before, :is(.primary-nav, .context-nav) a::after { content: ""; position: absolute; top: calc(50% - .7rem); height: 1.4rem; width: .4rem; border: 2px solid var(--accent-blue); opacity: 0; transition: transform 240ms cubic-bezier(.2, 0, 0, 1), opacity 120ms linear; }
+:is(.primary-nav, .context-nav) a::before { left: 0; border-right: 0; transform: translateX(-4px); }
+:is(.primary-nav, .context-nav) a::after { right: 0; border-left: 0; transform: translateX(4px); }
+:is(.primary-nav, .context-nav) a:is(:hover, :focus-visible, [aria-current="page"])::before, :is(.primary-nav, .context-nav) a:is(:hover, :focus-visible, [aria-current="page"])::after { opacity: 1; transform: none; }
+
+/* Type */
+.public-page > .page-intro h1 { max-width: 20ch; font-size: clamp(2.25rem, 1.35rem + 3.6vw, 4.25rem); font-weight: 600; line-height: 1.02; letter-spacing: -.022em; }
+.public-page > .page-intro > p:not(.eyebrow) { max-width: 36rem; font: 400 1.4rem/1.45 "Guide Roman", "Times New Roman", serif; color: var(--text-primary); }
+.public-page h2 { font-weight: 600; letter-spacing: -.014em; }
+.eyebrow { text-transform: none; letter-spacing: 0; font-size: 1rem; font-weight: 400; }
+.lead-copy, .content-section > p { max-width: 40rem; font: 400 1.1875rem/1.6 "Guide Roman", "Times New Roman", serif; }
+
+/* Records become ruled entries instead of boxes inside boxes */
+.record-list > *, .story-grid > *, .orientation-grid > * { border-width: 1px 0 0; border-radius: 0; background: none; padding-inline: 0; box-shadow: none; }
+.page-contents-rail { border-left: 3px solid var(--accent-blue); }
+.page-contents-rail h2 { text-transform: none; letter-spacing: 0; font-size: 1rem; }
+@media (prefers-reduced-motion: reduce) { :is(.primary-nav, .context-nav) a::before, :is(.primary-nav, .context-nav) a::after { transition: none; } }
+.guide-migrated-page > .page-intro, .guide-summary-strip, .guide-summary-strip .orientation-grid > * { border: 0; border-radius: 0; background: none; padding-inline: 0; }
