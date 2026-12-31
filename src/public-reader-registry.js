@@ -180,6 +180,14 @@
     ).slice(0, 3);
   }
 
+  // A page answers its own question first. The newest records follow that answer.
+  function placeRecentEvidence(article, panel) {
+    if (typeof article.querySelector !== 'function') return;
+    const list = article.querySelector(':scope > .pager');
+    const answer = list || [...article.children].find(child => child !== panel && !child.classList.contains('page-intro') && /^(SECTION|DETAILS|DIV)$/.test(child.tagName));
+    if (answer && typeof answer.after === 'function') answer.after(panel);
+  }
+
   function addRecentAcceptedEvidence(article, context, routeKey) {
     if (!RECENT_ACCEPTED_ROUTES.has(routeKey)) return;
     const selected = newestAcceptedRecords(context.model, routeKey);
@@ -187,6 +195,7 @@
     const panel = section(article, 'Recent developments');
     panel.dataset.recentAcceptedEvidence = 'source-linked';
     panel.dataset.acceptedRoute = routeKey;
+    placeRecentEvidence(article, panel);
     const grid = add(panel, 'div', 'orientation-grid');
     for (const item of selected) {
       const key = acceptedRecordId(item);
@@ -199,9 +208,10 @@
         /KHASAB|TANKER/.test(key) ? 'Merchant shipping incident' :
         /OIL|BRENT|WTI/.test(key) ? 'Oil-market observation' :
         /SAUDI|HOUTHI|INTERCEPT/.test(key) ? 'Regional military report' :
-        'Documented recent development'));
+        ''));
       const body = base.publicNarrative(item.observed_state || item.summary || item.event?.summary || item.timeline?.summary);
-      const content = card(grid, heading, body, acceptedRecordDate(item));
+      const day = base.recordDay(acceptedRecordDate(item));
+      const content = heading ? card(grid, heading, body, day) : card(grid, day, body);
       content.dataset.acceptedEvidenceId = acceptedRecordId(item);
       evidence(content, context, item, 'Sources');
     }
@@ -409,7 +419,7 @@
         if (!date || !body) continue;
         const entry = add(list, 'li', 'road-to-war-event');
         entry.dataset.eventId = row.event_id || ev.event_id;
-        const time = add(entry, 'time', '', date);
+        const time = add(entry, 'time', '', base.recordDay?.(date) || date);
         time.dateTime = date;
         add(entry, 'p', '', body);
         const refs = [row.source_references, row.source_refs, ev.source_references, ev.source_refs]
@@ -1472,6 +1482,7 @@
         shell.contextHost.replaceChildren(baseRuntime.PublicNavigation.renderContext(doc,route));
         const contents=baseRuntime.PublicNavigation.renderContentsRail(doc,route);
         shell.contentsHost.replaceChildren(...(contents?[contents]:[]));
+        shell.allPagesHost?.replaceChildren(baseRuntime.PublicNavigation.renderContents(doc,route));
         const owner=baseRuntime.PAGE_OWNERS[route.owner];invariant(typeof owner==='function','READER_PAGE_OWNER_MISSING',`Reader page owner is unavailable: ${route.owner}`);
         const page=owner(context);shell.main.replaceChildren(page);
         shell.footer.replaceChildren();add(shell.footer,'span','',`Evidence current through ${access.model?.release?.current_osint_cutoff_display||access.model?.release?.current_osint_cutoff||'the latest evidence date'}. `);

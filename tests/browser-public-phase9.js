@@ -617,7 +617,7 @@ async function route(cdp, hash, key) {
     assert.equal(shippingVisual.renderer, 'maplibre-gl-js');
     assert.equal(shippingVisual.rendererVersion, '6.11.2');
     assert(shippingVisual.routeCount >= 4, 'supported oil/shipping route geometry is not rendered in the MapLibre proof');
-    assert.deepEqual(shippingVisual.cameraModes, ['THEATER', 'GULF', 'HORMUZ']);
+    assert.deepEqual(shippingVisual.cameraModes, ['Whole region', 'The Gulf', 'Hormuz']);
     assert(shippingVisual.labels.length > 0, 'continuous map lacks progressive geographic or route labels');
     assert(/\/assets\/releases\/maplibre-gl-worker\.[a-f0-9]{64}\.js$/.test(new URL(shippingVisual.worker).pathname), 'MapLibre worker is not same-origin content-addressed');
     assert.match(shippingVisual.text, /\bschematic\b/i, 'Shipping presentation does not identify route geometry as schematic');

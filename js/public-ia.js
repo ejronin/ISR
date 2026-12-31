@@ -17,8 +17,8 @@
     { id: 'home', slug: 'home', label: 'Home' },
     { id: 'war', slug: 'war', label: 'War' },
     { id: 'themes', slug: 'themes', label: 'Themes' },
-    { id: 'diplomacy', slug: 'diplomacy', label: 'Diplomacy & Outcomes' },
-    { id: 'intelligence', slug: 'intelligence', label: 'Intelligence' },
+    { id: 'diplomacy', slug: 'diplomacy', label: 'Diplomacy & Outcomes', short: 'Diplomacy' },
+    { id: 'intelligence', slug: 'intelligence', label: 'Intelligence', short: 'Intel' },
     { id: 'sources', slug: 'sources', label: 'Sources' }
   ]);
 
@@ -1889,10 +1889,50 @@
     if (/(HORMUZ|SHIPPING|VESSEL|MARITIME|OIL)/.test(type) || /Hormuz/i.test(place)) links.push({ key: 'hormuz.shipping', label: 'Related Hormuz record' });
     if (/(DIPLOMACY|TALK|NEGOTIATION|AGREEMENT|MEDIATION|MOU)/.test(type)) links.push({ key: 'talks.overview', label: 'Related talks record' }); return links;
   }
+  // A calendar day in words. A value that is not a plain day or a UTC time is shown exactly as recorded.
+  function recordDay(value) {
+    const matched = String(value || '').match(/^(\d{4}-\d{2}-\d{2})(?:T(\d{2}:\d{2})(?::\d{2})?Z)?$/);
+    return matched ? `${readableDate(matched[1])}${matched[2] ? `, ${matched[2]} UTC` : ''}` : String(value || '');
+  }
+
+  // The words a reader can search in one record: its values, never the names of its fields.
+  function searchText(value) {
+    if (value === null || value === undefined) return '';
+    if (Array.isArray(value)) return value.map(searchText).join(' ');
+    if (typeof value === 'object') return Object.values(value).map(searchText).join(' ');
+    return String(value);
+  }
+
+  function editDistance(left, right) {
+    let row = Array.from({ length: right.length + 1 }, (_, index) => index);
+    for (let i = 1; i <= left.length; i += 1) {
+      const next = [i];
+      for (let j = 1; j <= right.length; j += 1) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (left[i - 1] === right[j - 1] ? 0 : 1));
+      row = next;
+    }
+    return row[right.length];
+  }
+
+  // Marks every place where a searched word appears in the visible text of a record.
+  function markWords(host, terms) {
+    if (!terms.length || !host || !host.ownerDocument || typeof host.ownerDocument.createTextNode !== 'function') return;
+    const documentObject = host.ownerDocument; const text = host.textContent; const lower = text.toLowerCase(); const parts = []; let at = 0;
+    while (at < text.length) {
+      const hit = terms.map(term => ({ term, index: lower.indexOf(term, at) })).filter(match => match.index >= 0).sort((a, b) => a.index - b.index || b.term.length - a.term.length)[0];
+      if (!hit) break;
+      if (hit.index > at) parts.push(documentObject.createTextNode(text.slice(at, hit.index)));
+      parts.push(element(documentObject, 'mark', '', text.slice(hit.index, hit.index + hit.term.length)));
+      at = hit.index + hit.term.length;
+    }
+    if (!parts.length) return;
+    if (at < text.length) parts.push(documentObject.createTextNode(text.slice(at)));
+    host.replaceChildren(...parts);
+  }
+
   function renderEventCard(host, item, context, options) {
     const event = item.event || {}; const timeline = item.timeline || {}; const card = append(host, 'article', 'record-card chronology-card'); card.id = `event-${String(item.event_id).replace(/[^A-Za-z0-9_-]/g, '-')}`; card.dataset.eventId = item.event_id;
-    const meta = append(card, 'div', 'record-meta'); append(meta, 'span', '', timeline.date || event.event_date || 'Date unresolved'); if (options && options.topic) append(meta, 'span', 'topic-chip', options.topic); if (options && options.detail) append(meta, 'span', 'record-class-chip', plainLabel(event.record_class || timeline.record_class, 'Record class not specified'));
-    const knownBy = event.first_verified || timeline.first_verified || event.first_reported || timeline.first_reported; if (knownBy) append(meta, 'span', '', `Known by ${knownBy}`);
+    const meta = append(card, 'div', 'record-meta'); append(meta, 'span', 'record-date', recordDay(timeline.date || event.event_date) || 'Date unresolved'); if (options && options.topic) append(meta, 'span', 'topic-chip', options.topic); if (options && options.detail) append(meta, 'span', 'record-class-chip', plainLabel(event.record_class || timeline.record_class, 'Record class not specified'));
+    const knownBy = event.first_verified || timeline.first_verified || event.first_reported || timeline.first_reported; if (knownBy) append(meta, 'span', 'record-known', `Known by ${recordDay(knownBy)}`);
     append(card, 'h3', '', publicNarrative(timeline.summary || event.summary || event.target, item.event_id)); const actors = eventActors(item); if (actors.length) { const actorRow = append(card, 'div', 'actor-row'); actors.forEach(actor => actorRow.append(context.services.actorIdentity.create(context.documentObject, actor))); }
     card.append(EvidenceStatus.create(context.documentObject, { support: event.evidence_support || event.evidence_status || 'UNKNOWN', dispute: event.dispute_posture || event.disputed_by }));
     if (options && options.detail && event.observed_fact && event.observed_fact !== timeline.summary) append(card, 'p', '', publicNarrative(event.observed_fact));
@@ -2300,9 +2340,16 @@
   function ChronologyPage(context) {
     const frame = pageFrame(context, 'Browse the complete chronology by date, actor, event type and evidence status. Record IDs and source IDs remain available for precise lookup, but the reading view leads with what happened.');
     const coverage = recordArray(modelData(context.model, 'gate3.daily_coverage')); const conflictStart = coverage[0] && coverage[0].date || '2026-02-28'; const conflictEnd = coverage[coverage.length - 1] && coverage[coverage.length - 1].date || String(context.model.release.current_osint_cutoff).slice(0, 10); const controls = append(frame.article, 'form', 'chronology-controls'); controls.addEventListener('submit', event => event.preventDefault());
-    const searchLabel = append(controls, 'label', '', 'Search'); const search = append(searchLabel, 'input'); search.type = 'search'; search.placeholder = 'Event, location, actor, or text'; search.value = context.route.params.event || ''; const periodLabel = append(controls, 'label', '', 'Period'); const period = append(periodLabel, 'select'); [['', 'All records'], ['wartime', 'Wartime'], ['prewar', 'Prewar context']].forEach(([value, label]) => { const option = append(period, 'option', '', label); option.value = value; }); const fromLabel = append(controls, 'label', '', 'From'); const fromDate = append(fromLabel, 'input'); fromDate.type = 'date'; const throughLabel = append(controls, 'label', '', 'Through'); const throughDate = append(throughLabel, 'input'); throughDate.type = 'date'; const typeLabel = append(controls, 'label', '', 'Event type'); const typeSelect = append(typeLabel, 'select'); append(typeSelect, 'option', '', 'All event types').value = ''; Array.from(new Set(context.model.chronology.map(eventType).filter(Boolean))).sort().forEach(type => { const option = append(typeSelect, 'option', '', publicNarrative(type)); option.value = type; }); const actorLabel = append(controls, 'label', '', 'Actor'); const actorSelect = append(actorLabel, 'select'); append(actorSelect, 'option', '', 'All actors').value = ''; Array.from(new Set(context.model.chronology.flatMap(eventActors))).sort().forEach(actor => { const option = append(actorSelect, 'option', '', context.services.actorIdentity.resolve(actor).label); option.value = actor; }); const sourceLabel = append(controls, 'label', '', 'Source ID'); const source = append(sourceLabel, 'input'); source.type = 'search'; source.placeholder = 'SRC-…'; const evidenceLabel = append(controls, 'label', '', 'Evidence'); const evidence = append(evidenceLabel, 'select'); append(evidence, 'option', '', 'All evidence categories').value = ''; ['VERIFIED', 'CONFIRMED', 'SUPPORTED', 'UNVERIFIED', 'UNKNOWN'].forEach(status => { const option = append(evidence, 'option', '', displayTerm(status)); option.value = status; }); const knownByLabel = append(controls, 'label', '', 'Known by'); const knownBy = append(knownByLabel, 'input'); knownBy.type = 'date';
-    const list = append(frame.article, 'div', 'record-list'); const pager = append(frame.article, 'div', 'pager'); const previous = append(pager, 'button', 'action', 'Previous page'); previous.type = 'button'; const count = append(pager, 'span'); const next = append(pager, 'button', 'action', 'Next page'); next.type = 'button'; const pageSize = 40; let page = 1;
-    const draw = () => { const query = search.value.trim().toLowerCase(); const actor = actorSelect.value; const sourceQuery = source.value.trim().toUpperCase(); const evidenceValue = evidence.value; const knownDate = knownBy.value; const periodValue = period.value; const occurrenceFrom = fromDate.value; const occurrenceThrough = throughDate.value; const selectedType = typeSelect.value; const rows = context.model.chronology.filter(item => { const event = item.event || {}; const occurrence = String(item.timeline && item.timeline.date || event.event_date || ''); if (periodValue === 'wartime' && (occurrence < conflictStart || occurrence > conflictEnd)) return false; if (periodValue === 'prewar' && occurrence >= conflictStart) return false; if (occurrenceFrom && occurrence < occurrenceFrom) return false; if (occurrenceThrough && occurrence > occurrenceThrough) return false; if (selectedType && eventType(item) !== selectedType) return false; if (actor && !eventActors(item).includes(actor)) return false; if (sourceQuery && !(item.source_ids || []).some(id => id.includes(sourceQuery))) return false; if (evidenceValue) { const status = String(event.evidence_support || event.evidence_status || 'UNKNOWN'); if (evidenceValue === 'UNKNOWN' ? status !== 'UNKNOWN' : !status.includes(evidenceValue)) return false; } const firstKnown = event.first_verified || item.timeline && item.timeline.first_verified || event.first_reported || item.timeline && item.timeline.first_reported; if (knownDate && firstKnown && firstKnown > knownDate) return false; if (!query) return true; return JSON.stringify({ id: item.event_id, event, timeline: item.timeline, sources: item.source_ids }).toLowerCase().includes(query); }).slice().reverse(); const pageTotal = Math.max(1, Math.ceil(rows.length / pageSize)); if (page > pageTotal) page = pageTotal; const start = (page - 1) * pageSize; list.replaceChildren(); rows.slice(start, start + pageSize).forEach(item => renderEventCard(list, item, context, { detail: true })); count.textContent = `${rows.length.toLocaleString()} matching records · page ${page.toLocaleString()} of ${pageTotal.toLocaleString()}`; previous.disabled = page <= 1; next.disabled = page >= pageTotal; if (!rows.length) append(list, 'div', 'empty-state', 'No chronology records match these filters.'); };
+    const searchLabel = append(controls, 'label', '', 'Search'); const search = append(searchLabel, 'input'); search.type = 'search'; search.placeholder = 'Event, location, actor, or text'; search.value = context.route.params.event || ''; const count = append(controls, 'p', 'chronology-count'); count.setAttribute('role', 'status'); const near = append(controls, 'p', 'chronology-near'); near.hidden = true; const filters = append(controls, 'details', 'chronology-filters'); const filterName = append(filters, 'summary', '', 'Filters'); const fields = append(filters, 'div', 'chronology-filter-fields'); const periodLabel = append(fields, 'label', '', 'Period'); const period = append(periodLabel, 'select'); [['', 'All records'], ['wartime', 'Wartime'], ['prewar', 'Prewar context']].forEach(([value, label]) => { const option = append(period, 'option', '', label); option.value = value; }); const fromLabel = append(fields, 'label', '', 'From'); const fromDate = append(fromLabel, 'input'); fromDate.type = 'date'; const throughLabel = append(fields, 'label', '', 'Through'); const throughDate = append(throughLabel, 'input'); throughDate.type = 'date'; const typeLabel = append(fields, 'label', '', 'Event type'); const typeSelect = append(typeLabel, 'select'); append(typeSelect, 'option', '', 'All event types').value = ''; Array.from(new Set(context.model.chronology.map(eventType).filter(Boolean))).sort().forEach(type => { const option = append(typeSelect, 'option', '', publicNarrative(type)); option.value = type; }); const actorLabel = append(fields, 'label', '', 'Actor'); const actorSelect = append(actorLabel, 'select'); append(actorSelect, 'option', '', 'All actors').value = ''; Array.from(new Set(context.model.chronology.flatMap(eventActors))).sort().forEach(actor => { const option = append(actorSelect, 'option', '', context.services.actorIdentity.resolve(actor).label); option.value = actor; }); const sourceLabel = append(fields, 'label', '', 'Source ID'); const source = append(sourceLabel, 'input'); source.type = 'search'; source.placeholder = 'SRC-…'; const evidenceLabel = append(fields, 'label', '', 'Evidence'); const evidence = append(evidenceLabel, 'select'); append(evidence, 'option', '', 'All evidence categories').value = ''; ['VERIFIED', 'CONFIRMED', 'SUPPORTED', 'UNVERIFIED', 'UNKNOWN'].forEach(status => { const option = append(evidence, 'option', '', displayTerm(status)); option.value = status; }); const knownByLabel = append(fields, 'label', '', 'Known by'); const knownBy = append(knownByLabel, 'input'); knownBy.type = 'date'; const clear = append(fields, 'button', 'action', 'Clear filters'); clear.type = 'button';
+    const list = append(frame.article, 'div', 'record-list'); const pager = append(frame.article, 'div', 'pager'); const previous = append(pager, 'button', 'action', 'Previous page'); previous.type = 'button'; const pageCount = append(pager, 'span'); const next = append(pager, 'button', 'action', 'Next page'); next.type = 'button'; const pageSize = 40; let page = 1;
+    const searchable = new Map(); const wordsOf = item => { if (!searchable.has(item)) searchable.set(item, foldText(searchText([item.event_id, item.event, item.timeline, item.source_ids, eventActors(item).map(actor => context.services.actorIdentity.resolve(actor).label), publicNarrative(eventType(item)), recordDay(item.timeline && item.timeline.date)]))); return searchable.get(item); };
+    const suggest = terms => { const known = new Set(); context.model.chronology.forEach(item => (wordsOf(item).match(/[a-z]{4,}/g) || []).forEach(word => known.add(word))); const lost = terms.find(term => /^[a-z]{4,}$/.test(term) && !Array.from(known).some(word => word.includes(term))); if (!lost) return null; const best = Array.from(known).filter(word => Math.abs(word.length - lost.length) < 3).map(word => [editDistance(lost, word), word]).sort((a, b) => a[0] - b[0] || a[1].localeCompare(b[1]))[0]; return best && best[0] <= Math.max(1, Math.floor(lost.length / 3)) ? { lost, word: best[1] } : null; };
+    const draw = () => { const terms = foldText(search.value).split(/\s+/).filter(Boolean); const actor = actorSelect.value; const sourceQuery = source.value.trim().toUpperCase(); const evidenceValue = evidence.value; const knownDate = knownBy.value; const periodValue = period.value; const occurrenceFrom = fromDate.value; const occurrenceThrough = throughDate.value; const selectedType = typeSelect.value; const rows = context.model.chronology.filter(item => { const event = item.event || {}; const occurrence = String(item.timeline && item.timeline.date || event.event_date || ''); if (periodValue === 'wartime' && (occurrence < conflictStart || occurrence > conflictEnd)) return false; if (periodValue === 'prewar' && occurrence >= conflictStart) return false; if (occurrenceFrom && occurrence < occurrenceFrom) return false; if (occurrenceThrough && occurrence > occurrenceThrough) return false; if (selectedType && eventType(item) !== selectedType) return false; if (actor && !eventActors(item).includes(actor)) return false; if (sourceQuery && !(item.source_ids || []).some(id => id.includes(sourceQuery))) return false; if (evidenceValue) { const status = String(event.evidence_support || event.evidence_status || 'UNKNOWN'); if (evidenceValue === 'UNKNOWN' ? status !== 'UNKNOWN' : !status.includes(evidenceValue)) return false; } const firstKnown = event.first_verified || item.timeline && item.timeline.first_verified || event.first_reported || item.timeline && item.timeline.first_reported; if (knownDate && firstKnown && firstKnown > knownDate) return false; const words = terms.length ? wordsOf(item) : ''; return terms.every(term => words.includes(term)); }).slice().reverse(); const pageTotal = Math.max(1, Math.ceil(rows.length / pageSize)); if (page > pageTotal) page = pageTotal; const start = (page - 1) * pageSize; list.replaceChildren(); rows.slice(start, start + pageSize).forEach(item => { const card = renderEventCard(list, item, context, { detail: true }); if (terms.length) Array.from(card.children).filter(child => /^(H3|P)$/.test(child.tagName)).forEach(child => markWords(child, terms)); });
+      const active = [period, fromDate, throughDate, typeSelect, actorSelect, source, evidence, knownBy].filter(control => control.value).length; filterName.textContent = active ? `Filters (${active} on)` : 'Filters'; clear.hidden = !active;
+      const whole = context.model.chronology.length; count.textContent = rows.length === whole ? `${whole.toLocaleString()} records, newest first` : `${rows.length.toLocaleString()} of ${whole.toLocaleString()} records, newest first`; pageCount.textContent = `${rows.length.toLocaleString()} matching records · page ${page.toLocaleString()} of ${pageTotal.toLocaleString()}`;
+      const hint = !rows.length && terms.length ? suggest(terms) : null; near.replaceChildren(); near.hidden = !hint; if (hint) { append(near, 'span', '', 'Did you mean '); const use = append(near, 'button', 'action', hint.word); use.type = 'button'; use.addEventListener('click', () => { search.value = foldText(search.value).replace(hint.lost, hint.word); page = 1; draw(); search.focus(); }); }
+      previous.disabled = page <= 1; next.disabled = page >= pageTotal; if (!rows.length) append(list, 'div', 'empty-state', 'No records match. Try fewer words, or clear a filter.'); };
+    clear.addEventListener('click', () => { [period, fromDate, throughDate, typeSelect, actorSelect, source, evidence, knownBy].forEach(control => { control.value = ''; }); page = 1; draw(); search.focus(); });
     [search, source, knownBy, fromDate, throughDate].forEach(control => control.addEventListener('input', () => { page = 1; draw(); })); [period, typeSelect, actorSelect, evidence].forEach(control => control.addEventListener('change', () => { page = 1; draw(); })); previous.addEventListener('click', () => { page = Math.max(1, page - 1); draw(); list.scrollIntoView({ block: 'start' }); }); next.addEventListener('click', () => { page += 1; draw(); list.scrollIntoView({ block: 'start' }); }); draw(); renderRelatedLinks(frame.article, context); return frame.article;
   }
 
@@ -5480,6 +5527,149 @@ function applyVisualSweep(article, context) {
     return link;
   }
 
+  // Words, keys and name placement shared by the charts and maps.
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const isDay = value => /^\d{4}-\d{2}-\d{2}$/.test(String(value));
+  const isMonth = value => /^\d{4}-\d{2}$/.test(String(value));
+  const monthName = value => `${MONTHS[Number(String(value).slice(5, 7)) - 1]} ${String(value).slice(0, 4)}`;
+  const dayName = value => `${MONTHS[Number(String(value).slice(5, 7)) - 1]} ${Number(String(value).slice(8, 10))}`;
+  const shown = row => row.display === undefined ? Number(row.value).toLocaleString('en-US') : String(row.display);
+
+  // Every step between the first and last label, so a stretch with no record keeps its place on the axis.
+  function calendar(first, last, unit) {
+    const steps = []; const at = new Date(`${first}${unit === 'month' ? '-01' : ''}T12:00:00Z`);
+    for (let guard = 0; guard < 5000; guard += 1) {
+      const label = at.toISOString().slice(0, unit === 'month' ? 7 : 10);
+      steps.push(label);
+      if (label >= last) break;
+      if (unit === 'month') at.setUTCMonth(at.getUTCMonth() + 1); else at.setUTCDate(at.getUTCDate() + 1);
+    }
+    return steps;
+  }
+
+  const FACILITY_WORDS = { RED: 'Whole base inoperable', YELLOW: 'Damaged, parts inoperable', BLUE: 'Damaged, operable', GREEN: 'Untouched', PRESUMED_OPERABLE: 'Presumed operating, not verified', PREWAR_DRAWDOWN: 'Withdrawn before the war' };
+
+  // The key names only what this map shows.
+  function createLegend(section, routes, points) {
+    const kinds = new Set(points.map(point => point.properties.kind));
+    const states = new Set(points.map(point => point.properties.operationalStatus).filter(Boolean));
+    const modes = new Set(routes.map(route => String(route.mode || '').toLowerCase()));
+    const entries = [['military', 'Military or strike'], ['shipping', 'Shipping'], ['facility', 'Facility or loss']].filter(([kind]) => kinds.has(kind))
+      .concat(Object.entries(FACILITY_WORDS).filter(([state]) => states.has(state)).map(([state, label]) => [`state-${state.toLowerCase().replace(/_/g, '-')}`, label]))
+      .concat([['maritime', 'Sea route, schematic'], ['pipeline', 'Pipeline, schematic'], ['rail', 'Rail, schematic']].filter(([mode]) => modes.has(mode)));
+    if (!entries.length) return;
+    const legend = append(section, 'div', 'visualization-legend map-legend');
+    legend.setAttribute('role', 'group');
+    legend.setAttribute('aria-label', 'Map legend');
+    entries.forEach(([mark, label]) => {
+      const item = append(legend, 'span', 'visualization-legend-item');
+      const sign = append(item, 'i', `map-key map-key--${mark}`); sign.setAttribute('aria-hidden', 'true');
+      append(item, 'span', '', label);
+    });
+  }
+
+  // Shows as many place names as fit without covering each other. The most important go first.
+  function placeNames(map, names, points) {
+    const zoom = map.getZoom(); const { clientWidth: width = 0, clientHeight: height = 0 } = map.getContainer() || {};
+    const budget = zoom < 3.2 ? (width <= 480 ? 4 : 7) : zoom < 5.2 ? (width <= 480 ? 9 : 18) : names.length;
+    // The strait is what most of these maps are about, so its name is placed before any other.
+    const rank = row => /Strait of Hormuz/.test(row.node.textContent) ? -1 : row.priority;
+    const taken = []; const named = []; let count = 0;
+    const dots = points.map(point => map.project(point.geometry.coordinates)).map(at => [at.x - 8, at.y - 8, at.x + 8, at.y + 8]);
+    const hits = (box, others) => others.some(other => box[0] < other[2] && box[2] > other[0] && box[1] < other[3] && box[3] > other[1]);
+    names.slice().sort((a, b) => rank(a) - rank(b)).forEach(row => {
+      const eligible = (row.priority <= 2 || zoom >= 5.2) && (row.priority <= 0 || count < budget);
+      // One place gets one name, so "Israel" and "Israel / Palestinian territories" never stand together.
+      const text = row.node.textContent; const twice = named.some(other => other.startsWith(text) || text.startsWith(other));
+      row.node.hidden = !eligible || twice;
+      if (row.node.hidden) return;
+      const at = map.project(row.marker.getLngLat()); const w = row.node.offsetWidth / 2 + 3; const h = row.node.offsetHeight / 2 + 2;
+      // A name may step aside a little to leave a marker or another name clear.
+      const places = [[0, 0], [0, -h - 6], [0, h + 6], [w + 8, 0], [-w - 8, 0]]
+        .map(([dx, dy]) => ({ dx, dy, box: [at.x + dx - w, at.y + dy - h, at.x + dx + w, at.y + dy + h] }))
+        .filter(({ box }) => box[0] >= 0 && box[1] >= 0 && box[2] <= width && box[3] <= height && !hits(box, taken));
+      const place = places.find(({ box }) => !hits(box, dots)) || places[0];
+      row.node.hidden = !place;
+      if (!place) return;
+      row.marker.setOffset([place.dx, place.dy]);
+      taken.push(place.box); named.push(text);
+      if (row.priority > 0) count += 1;
+    });
+  }
+
+  function appendChartEquivalent(section, rows, options) {
+    const details = append(section, 'details', 'visualization-text-equivalent');
+    const equivalentKey = options && options.key || 'chart-values';
+    details.dataset.phase1ChartEquivalent = equivalentKey;
+    details.dataset.phase5ChartEquivalent = equivalentKey;
+    append(details, 'summary', '', options && options.valuesLabel || 'Numeric values for this chart');
+    if (options && options.numericNote) append(details, 'p', '', options.numericNote);
+    const table = append(details, 'table');
+    append(table, 'caption', '', options && options.tableCaption || options && options.title || 'Chart values');
+    const thead = append(table, 'thead');
+    const hr = append(thead, 'tr');
+    const ch = append(hr, 'th', '', options && options.categoryLabel || 'Category'); ch.scope = 'col';
+    const vh = append(hr, 'th', '', options && options.valueLabel || 'Value'); vh.scope = 'col';
+    const tbody = append(table, 'tbody');
+    asArray(rows).forEach(row => {
+      const tr = append(tbody, 'tr');
+      const th = append(tr, 'th', '', String(row.label)); th.scope = 'row';
+      append(tr, 'td', '', row.display === undefined ? String(row.value) : String(row.display));
+    });
+    return details;
+  }
+
+  function appendTextEquivalent(section, context, records, routes, ia, relatedRecords, imagery, recordTitle) {
+    const equivalent = append(section, 'details');
+    equivalent.dataset.phase5MapEquivalent = 'locations';
+    equivalent.dataset.phase6MapEquivalent = 'geography';
+    const mapped = [];
+    asArray(records).forEach(record => {
+      const point = ia.MapView.pointFromRecord(record, context.services.locationResolver, asArray(relatedRecords));
+      if (point && Number.isFinite(Number(point.lat)) && Number.isFinite(Number(point.lon))) mapped.push({ record, point });
+    });
+    append(equivalent, 'summary', '', `Text equivalent for this map (${mapped.length} locations)`);
+    const list = append(equivalent, 'ul');
+    mapped.forEach(item => append(list, 'li', '', `${String(item.point.label || recordTitle(item.record))} · ${String(item.point.precision || 'recorded location')} · ${recordTitle(item.record)}`));
+    asArray(routes).forEach(route => {
+      const authority = String(route.authority_class || '').replaceAll('_', ' ').toLowerCase();
+      append(list, 'li', '', `${String(route.name || route.id || route.route_id || 'Route')} · ${authority || 'route'} · ${String(route.note || route.description || '')}`.trim());
+    });
+    asArray(imagery).forEach(item => {
+      const placement = item.tier === 'A'
+        ? 'image available at mapped location'
+        : item.tier === 'B'
+          ? 'mapped site footprint'
+          : item.tier === 'C'
+            ? 'location confirmed; source links available'
+            : 'source links available; location not confirmed';
+      append(list, 'li', '', `${item.evidenceRecord && item.evidenceRecord.observation_id ? 'Physical damage observation' : String(item.record && item.record.imagery_type || 'Imagery evidence')} · ${recordTitle(item.evidenceRecord)} · ${placement}${item.point ? ` · ${item.point.label} · ${item.point.precision}` : ''}`);
+    });
+    return equivalent;
+  }
+
+  function imageryControlLabel(item, recordTitle) {
+    const record = item && item.record || {};
+    const evidence = item && item.evidenceRecord || {};
+    const nested = evidence.event && typeof evidence.event === 'object' ? evidence.event : {};
+    const date = String(
+      record.capture_date || record.publication_date || record.imagery_date || record.date ||
+      evidence.imagery_date || evidence.date || evidence.event_date || nested.event_date || ''
+    ).trim();
+    const kind = evidence.observation_id
+      ? 'Physical damage observation'
+      : String(record.imagery_type || evidence.imagery_type || 'Imagery evidence');
+    // A record without a written title is named by its place. Its identifier stays in the text equivalent.
+    const title = recordTitle(evidence); const place = item && item.point && item.point.label;
+    return [date, kind, place && /^[A-Z0-9-]+$/.test(title) ? place : title].filter(Boolean).join(' · ');
+  }
+
+  const VisualAid = Object.freeze({ appendChartEquivalent, appendTextEquivalent, imageryControlLabel, isDay, isMonth, monthName, dayName, shown, calendar, createLegend, placeNames });
+
+  function foldText(value) {
+    return String(value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '');
+  }
+
   const PublicNavigation = Object.freeze({
     renderPrimary(documentObject, currentRoute) {
       const nav = element(documentObject, 'nav', 'primary-nav');
@@ -5489,6 +5679,8 @@ function applyVisualSweep(article, context) {
         const item = append(list, 'li');
         const defaultRoute = routesForPrimary(primary.id)[0];
         const link = navigationLink(documentObject, { ...defaultRoute, label: primary.label }, currentRoute);
+        link.dataset.place = primary.id;
+        link.dataset.short = primary.short || primary.label;
         if (primary.id === currentRoute.primary) link.setAttribute('aria-current', 'page');
         item.append(link);
       });
@@ -5525,6 +5717,38 @@ function applyVisualSweep(article, context) {
         item.append(sectionLink(documentObject, currentRoute, definition));
       });
       return nav;
+    },
+    // Every page of the Guide in one panel, with this page's own sections first.
+    renderContents(documentObject, currentRoute) {
+      const body = element(documentObject, 'div', 'contents-body');
+      const findLabel = append(body, 'label', 'contents-find', 'Find a page');
+      const find = append(findLabel, 'input');
+      find.type = 'search'; find.autocomplete = 'off';
+      const none = append(body, 'p', 'contents-none', 'No page has that name.');
+      none.hidden = true; none.setAttribute('role', 'status');
+      const groups = append(body, 'div', 'contents-groups');
+      const group = (title, links, className) => {
+        const section = append(groups, 'section', className || '');
+        append(section, 'h3', '', title);
+        const list = append(section, 'ul');
+        links.forEach(link => append(list, 'li').append(link));
+        return { section, title, items: links.map(link => ({ link, item: link.parentNode })) };
+      };
+      const sections = pageSectionsFor(currentRoute);
+      const made = sections.length ? [group(`On this page: ${currentRoute.label}`, sections.map(definition => sectionLink(documentObject, currentRoute, definition)), 'contents-here')] : [];
+      PRIMARY_SECTIONS.forEach(primary => made.push(group(primary.label, routesForPrimary(primary.id).map(route => navigationLink(documentObject, route, currentRoute)))));
+      find.addEventListener('input', () => {
+        const wanted = foldText(find.value.trim());
+        let any = false;
+        made.forEach(({ section, title, items }) => {
+          const whole = foldText(title).includes(wanted);
+          let shown = 0;
+          items.forEach(({ link, item }) => { const match = whole || foldText(link.textContent).includes(wanted); if (item) item.hidden = !match; if (match) shown += 1; });
+          section.hidden = !shown; any = any || shown > 0;
+        });
+        none.hidden = any;
+      });
+      return body;
     },
     renderSecondary(documentObject, currentRoute) { return this.renderContext(documentObject, currentRoute); },
     renderMobile(documentObject, currentRoute) { return this.renderContext(documentObject, currentRoute); }
@@ -5570,10 +5794,41 @@ function applyVisualSweep(article, context) {
       brand.href = routeHref(DEFAULT_ROUTE_KEY);
       append(brand, 'span', 'brand-title', 'The 2026 Iran War Guide');
       const primaryHost = append(masthead, 'div', 'primary-nav-host');
+      const search = append(masthead, 'form', 'guide-search');
+      search.setAttribute('role', 'search');
+      const searchLabel = append(search, 'label', 'guide-search-label');
+      append(searchLabel, 'span', 'visually-hidden', 'Search all events');
+      const searchField = append(searchLabel, 'input');
+      searchField.type = 'search'; searchField.placeholder = 'Search all events'; searchField.autocomplete = 'off';
+      search.addEventListener('submit', event => {
+        event.preventDefault();
+        const wanted = String(searchField.value || '').trim();
+        if (root.location) root.location.hash = routeHref('timeline.chronology', wanted ? { event: wanted } : {});
+      });
+      const contentsButton = append(masthead, 'button', 'contents-toggle', 'Contents');
+      contentsButton.type = 'button';
+      contentsButton.setAttribute('aria-haspopup', 'dialog');
+      const contentsPanel = append(app, 'dialog', 'contents-panel');
+      contentsPanel.setAttribute('aria-label', 'Contents');
+      const contentsHead = append(contentsPanel, 'div', 'contents-head');
+      append(contentsHead, 'h2', '', 'Contents');
+      const contentsClose = append(contentsHead, 'button', 'contents-close', 'Close');
+      contentsClose.type = 'button';
+      const allPagesHost = append(contentsPanel, 'div', 'contents-host');
+      const closeContents = () => { if (contentsPanel.open && typeof contentsPanel.close === 'function') contentsPanel.close(); };
+      contentsButton.addEventListener('click', () => {
+        if (contentsPanel.open || typeof contentsPanel.showModal !== 'function') return;
+        contentsPanel.showModal();
+        contentsPanel.querySelector('input')?.focus?.();
+      });
+      contentsClose.addEventListener('click', closeContents);
+      contentsPanel.addEventListener('click', event => {
+        if (event.target === contentsPanel || event.target?.closest?.('a')) closeContents();
+      });
       const themeButton = append(masthead, 'button', 'theme-toggle');
       themeButton.type = 'button';
       const currentlyDark = () => { const set = documentObject.documentElement && documentObject.documentElement.dataset && documentObject.documentElement.dataset.theme; return set ? set === 'dark' : ThemeChoice.device(); };
-      const nameTheme = () => { themeButton.textContent = currentlyDark() ? 'Light theme' : 'Dark theme'; };
+      const nameTheme = () => { themeButton.textContent = currentlyDark() ? 'Light' : 'Dark'; themeButton.setAttribute('aria-label', currentlyDark() ? 'Light theme' : 'Dark theme'); };
       nameTheme();
       themeButton.addEventListener('click', () => {
         ThemeChoice.choose(documentObject, !currentlyDark());
@@ -5595,17 +5850,17 @@ function applyVisualSweep(article, context) {
         focusMain();
       });
       const footer = append(app, 'footer', 'page-footer');
-      return { app, primaryHost, contextHost, main, contentsHost, footer };
+      return { app, primaryHost, contextHost, main, contentsHost, allPagesHost, footer };
     }
   });
 
   function mount(options) {
     const settings = options || {}; const documentObject = settings.documentObject || root.document; const windowObject = settings.windowObject || root; const rootElement = settings.rootElement; const routeRuntime = settings.routeRuntime; const state = settings.state; invariant(documentObject && rootElement && routeRuntime && typeof routeRuntime.forRoute === 'function', 'Public IA mount requires a document, root element, and guarded route runtime'); const firstRoute = parseRoute(windowObject.location && windowObject.location.hash); const firstAccess = routeRuntime.forRoute(firstRoute); if (rootElement.__atlasRouteController) rootElement.__atlasRouteController.destroy(); const shell = AppShell.create(documentObject); rootElement.replaceChildren(shell.app); rootElement.className = 'atlas-ready'; rootElement.dataset.status = 'ready'; rootElement.setAttribute('aria-busy', 'false'); let previousRouteKey = null; let currentServices = firstAccess.services;
-    const renderRoute = (focusHeading, prepared) => { const route = parseRoute(windowObject.location && windowObject.location.hash); const access = prepared && prepared.routeKey === route.key ? prepared.access : routeRuntime.forRoute(route); const model = access.model; currentServices = access.services; if (!route.canonical && windowObject.history && windowObject.location) windowObject.history.replaceState(null, '', routeHref(route.key, route.params)); const context = { documentObject, windowObject, model, services: access.services, state, route }; shell.primaryHost.replaceChildren(PublicNavigation.renderPrimary(documentObject, route)); shell.contextHost.replaceChildren(PublicNavigation.renderContext(documentObject, route)); const contents = PublicNavigation.renderContentsRail(documentObject, route); shell.contentsHost.replaceChildren(...(contents ? [contents] : [])); const page = PAGE_OWNERS[route.owner](context); shell.main.replaceChildren(page); shell.footer.replaceChildren(); append(shell.footer, 'span', '', `Evidence current through ${formatEvidenceClock(model.release.current_osint_cutoff)}. Historical review fixed at ${formatEvidenceClock(model.release.gate2_evidence_cutoff)}. `); const archive = append(shell.footer, 'a', '', 'Archive'); archive.href = routeHref('evidence.archive'); state.routeKey = route.key; state.pageOwner = route.owner; state.primarySection = route.primaryLabel; state.secondaryPage = route.label; documentObject.title = `${route.title} · The 2026 Iran War Guide`; if (focusHeading && previousRouteKey && previousRouteKey !== route.key) { const heading = shell.main.querySelector('h1'); if (heading) heading.focus(); } previousRouteKey = route.key; return route; };
+    const renderRoute = (focusHeading, prepared) => { const route = parseRoute(windowObject.location && windowObject.location.hash); const access = prepared && prepared.routeKey === route.key ? prepared.access : routeRuntime.forRoute(route); const model = access.model; currentServices = access.services; if (!route.canonical && windowObject.history && windowObject.location) windowObject.history.replaceState(null, '', routeHref(route.key, route.params)); const context = { documentObject, windowObject, model, services: access.services, state, route }; shell.primaryHost.replaceChildren(PublicNavigation.renderPrimary(documentObject, route)); shell.contextHost.replaceChildren(PublicNavigation.renderContext(documentObject, route)); const contents = PublicNavigation.renderContentsRail(documentObject, route); shell.contentsHost.replaceChildren(...(contents ? [contents] : [])); shell.allPagesHost.replaceChildren(PublicNavigation.renderContents(documentObject, route)); const page = PAGE_OWNERS[route.owner](context); shell.main.replaceChildren(page); shell.footer.replaceChildren(); append(shell.footer, 'span', '', `Evidence current through ${formatEvidenceClock(model.release.current_osint_cutoff)}. Historical review fixed at ${formatEvidenceClock(model.release.gate2_evidence_cutoff)}. `); const archive = append(shell.footer, 'a', '', 'Archive'); archive.href = routeHref('evidence.archive'); state.routeKey = route.key; state.pageOwner = route.owner; state.primarySection = route.primaryLabel; state.secondaryPage = route.label; documentObject.title = `${route.title} · The 2026 Iran War Guide`; if (focusHeading && previousRouteKey && previousRouteKey !== route.key) { const heading = shell.main.querySelector('h1'); if (heading) heading.focus(); } previousRouteKey = route.key; return route; };
     const onHashChange = () => renderRoute(true); windowObject.addEventListener('hashchange', onHashChange); const initialRoute = renderRoute(false, { routeKey: firstRoute.key, access: firstAccess }); const controller = Object.freeze({ render: () => renderRoute(false), current: () => parseRoute(windowObject.location && windowObject.location.hash), services: () => currentServices, destroy: () => windowObject.removeEventListener('hashchange', onHashChange), initialRoute }); rootElement.__atlasRouteController = controller; return controller;
   }
 
   return Object.freeze({
-    themeTone, DEFAULT_ROUTE_KEY, PRIMARY_SECTIONS, ROUTE_DEFINITIONS, ROUTES, ROUTE_ALIASES, PAGE_SECTION_DEFINITIONS, DATASET_LABELS, DISPLAY_TERMS, AFFILIATED_ACTORS, PERSON_PROFILES, PAGE_OWNERS, ThemeChoice, AppShell, PublicNavigation, EvidenceDrawer, ActorIdentity, EvidenceStatus, MapView, eventTemporalValues, eventEvidenceValues, formatEvidenceClock, propositionStatusLabel, knowledgeJudgmentDisplay, objectiveChangeLabel, lossQuantityLabel, materialAssetClass, displayTerm, publicNarrative, routeHref, parseRoute, routesForPrimary, pageSectionsFor, modelData, recordArray, sortActorDirectory, validateRegistry, mount
+    themeTone, DEFAULT_ROUTE_KEY, PRIMARY_SECTIONS, ROUTE_DEFINITIONS, ROUTES, ROUTE_ALIASES, PAGE_SECTION_DEFINITIONS, DATASET_LABELS, DISPLAY_TERMS, AFFILIATED_ACTORS, PERSON_PROFILES, PAGE_OWNERS, ThemeChoice, AppShell, PublicNavigation, EvidenceDrawer, ActorIdentity, EvidenceStatus, MapView, eventTemporalValues, eventEvidenceValues, formatEvidenceClock, propositionStatusLabel, knowledgeJudgmentDisplay, objectiveChangeLabel, lossQuantityLabel, materialAssetClass, displayTerm, publicNarrative, recordDay, VisualAid, routeHref, parseRoute, routesForPrimary, pageSectionsFor, modelData, recordArray, sortActorDirectory, validateRegistry, mount
   });
 }));

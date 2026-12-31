@@ -51,9 +51,11 @@ Authorized by the owner on 2026-12-31, after pull request 408 merged at `243face
 
 **It must leave untouched** current-conflict maps, pins, routes, forecasts, the operational timeline and its analysis, and any targeting-relevant data. It does not gather evidence, change data, schemas or release logic, widen permissions, add paid dependencies, or publish the live site.
 
-**A later message, held on one point.** On the same day the owner sent a second brief. It confirms the authority above and asks for an updated design system, a change matrix and qualification evidence. It also names "the operational maps and documents of military record". The first brief says to leave the conflict maps untouched, and the sentence can be read as adding the maps to the work or as adding them to what must be protected. Until the owner says which, the maps and military records stay untouched.
+**Widened the same day.** The owner sent a second brief that names "the operational maps and documents of military record", then an addendum (2026-12-31, 14:16 UTC): "You are the design and visual authority for ISR. Do not treat the previous implementation as a constraint." It allows whole components, layouts, navigation, typography, palettes, "non-operational and operational chart designs" and interactions to be replaced, and it asks to keep factual integrity, source attribution, accessibility and release qualification.
 
-**It ends** as a separate candidate and review page for the owner. Moving any of it into the live pages needs a new decision.
+**How that is read.** The look of the live site's pages, including its maps, operational charts and military-record pages, may be redesigned. The limit on data stays in full: no point, route, figure, record, source, forecast, schema, permission or release rule changes, and nothing is published. The result is on branch `design/site-rebuild-r3`; read `prototypes/site-r3/HANDOFF.md`.
+
+**It ends** as a separate branch and review page for the owner. Merging it needs a new decision.
 
 ## Rules that carry meaning
 
