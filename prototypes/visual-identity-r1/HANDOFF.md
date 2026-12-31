@@ -37,6 +37,22 @@ On 2026-12-31 the owner approved moving the whole site to this design. All 27 pa
 
 **Plain language first.** Say what a chart means in one or two ordinary sentences, then show it. Where a summary makes a strong claim, follow it with attributed, dated, linked quotations from sources already in the record. Say what the record cannot show. `tests/public-content-redesign.test.js` checks quotation length, links and figures.
 
+## Second visual pass: scope and authority
+
+Authorized by the owner on 2026-12-31, after pull request 408 merged at `243face12a7fd6b8b63699aa7b826e381a4fd1f8` and that revision went live. This section records what the design team may and may not do. The work is in `prototypes/archive-r2/` on the branch `design/visual-pass-r2`.
+
+**Why.** All 27 live pages share the theme, but only eight prototype views were built in full and the existing renderers stayed. The second pass rebuilds components instead of recoloring them.
+
+**The design team may** replace general interface components, layout, typography, colors, navigation and restrained motion. It may choose the palette after comparing the current one with one alternative. Routine aesthetic choices need no further approval.
+
+**It covers** document search, general navigation, responsive reading, timelines of neutral historical documents, and aggregate financial charts that carry no operational information. All of it is shown with labelled synthetic fixtures.
+
+**It must keep** source and provenance labels, uncertainty, existing data, existing interfaces and current access permissions.
+
+**It must leave untouched** current-conflict maps, pins, routes, forecasts, the operational timeline and its analysis, and any targeting-relevant data. It does not gather evidence, change data, schemas or release logic, widen permissions, add paid dependencies, or publish the live site.
+
+**It ends** as a separate candidate and review page for the owner. Moving any of it into the live pages needs a new decision.
+
 ## Rules that carry meaning
 
 - **Rose is a statement, petrol is a record.** Never use either for good, bad, or a party to the war.
