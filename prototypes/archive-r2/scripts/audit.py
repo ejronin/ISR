@@ -41,13 +41,15 @@ with sync_playwright() as p:
     np.click("[data-contents]"); np.wait_for_timeout(200); places.append(np.locator("dialog .folders a").count()); np.keyboard.press("Escape")
     apart = [legacy_count(lw, "boxes annexe"), new_count(nw, "boxes annexe")]
     typo = [legacy_count(lw, "anexe"), new_count(nw, "anexe")]; hint = nw.locator("[data-near]").inner_text()
-    legacy_count(lw, "Fifty-five"); lw.locator(".chronology-card details.evidence-drawer summary").first.click(); lw.wait_for_timeout(200)
-    lw.locator(".chronology-card").first.scroll_into_view_if_needed(); lw.evaluate("scrollTo(0, document.querySelector('.chronology-card').getBoundingClientRect().top + scrollY - 90)"); lw.wait_for_timeout(200); save(lw, "before-doc")
-    save(new(b, "doc/2-2-01.html", *W), "after-doc")
-    legacy_count(lw, "long table by"); lw.evaluate("scrollTo(0, document.querySelector('.chronology-card').getBoundingClientRect().top + scrollY - 420)"); lw.wait_for_timeout(200); save(lw, "before-time")
-    save(new(b, "timeline.html", *W), "after-time", dict(x=0, y=0, width=1440, height=900))
-    a = open_legacy(b, "accounts", *W); save(a, "before-money")
-    m = new(b, "accounts.html", *W); m.evaluate("scrollTo(0, 440)"); m.wait_for_timeout(200); save(m, "after-money")
+    for tag, size, old in (("", W, lw), ("-phone", P, lp)):
+        up = 90 if tag == "" else 130
+        to_card = lambda gap: (old.evaluate("gap => scrollTo(0, document.querySelector('.chronology-card').getBoundingClientRect().top + scrollY - gap)", gap), old.wait_for_timeout(200))
+        legacy_count(old, "Fifty-five"); old.locator(".chronology-card details.evidence-drawer summary").first.click(); old.wait_for_timeout(200); to_card(up); save(old, "before-doc" + tag)
+        g = new(b, "doc/2-2-01.html", *size); g.evaluate("y => scrollTo(0, y)", 0 if tag == "" else 420); g.wait_for_timeout(150); save(g, "after-doc" + tag); g.close()
+        legacy_count(old, "long table by"); to_card(420 if tag == "" else up); save(old, "before-time" + tag)
+        g = new(b, "timeline.html", *size); g.evaluate("y => scrollTo(0, y)", 0 if tag == "" else 540); g.wait_for_timeout(150); save(g, "after-time" + tag); g.close()
+        a = open_legacy(b, "accounts", *size); save(a, "before-money" + tag)
+        m = new(b, "accounts.html", *size); m.evaluate("y => scrollTo(0, y)", 440 if tag == "" else 830); m.wait_for_timeout(200); save(m, "after-money" + tag); m.close()
     b.close()
 
 tasks = [

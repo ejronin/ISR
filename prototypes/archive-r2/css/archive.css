@@ -169,6 +169,10 @@ table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nu
 .prose { max-width: 44rem; } .prose > * + * { margin-top: var(--s3); } .prose ul { list-style: square; padding-left: 1.2rem; } .prose li + li { margin-top: .4rem; }
 .ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--s5); margin-top: var(--s6); } .ways a { display: block; padding: var(--s5) 0 var(--s4); border-top: 3px solid var(--ink); text-decoration: none; } .ways b { display: block; font-size: 1.5rem; line-height: 1.2; } .ways span { display: block; margin-top: .5rem; }
 .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); gap: var(--s4); } .swatches > div { padding: var(--s5); } .swatches > div > * + * { margin-top: var(--s4); } .chipset { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; font-size: var(--t-mark); } .chipset i { display: block; height: 3rem; border: 1px solid var(--control); }
+/* Change matrix: the word carries the decision, the fill groups it. */
+.matrix { table-layout: fixed; min-width: 46rem; } .matrix th:nth-child(1) { width: 21%; } .matrix th:nth-child(2) { width: 14%; } .matrix th:nth-child(3) { width: 32%; } .matrix :is(th, td) { text-align: left; vertical-align: top; white-space: normal; }
+.call { display: inline-block; padding: .1rem .55rem; border: 2px solid var(--ink); font-weight: 600; } .call-replace { background: var(--ink); color: var(--ground); } .call-new, .call-combine { background: var(--note); color: #0c2830; border-color: var(--note); } .call-not { border: 1px dashed var(--control); font-weight: 400; }
+.pair + .pair { margin-top: var(--s5); }
 .c-ink { background: var(--ink); } .c-record { background: var(--record); } .c-statement { background: var(--statement); } .c-note { background: var(--note); } .swatches .slip { grid-template-columns: 1fr; }
 
 @media (max-width: 75rem) { .slip { grid-template-columns: 7rem minmax(0, 1fr); } .slip > .state { grid-column: 2; margin-top: .25rem; } .find { gap: var(--s5) var(--s6); } }

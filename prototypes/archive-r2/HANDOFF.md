@@ -16,6 +16,7 @@ Serve the repository root, then open `prototypes/archive-r2/index.html`. The pag
 | `timeline.html` | Dates with their doubt |
 | `accounts.html` | Four money charts, meaning first |
 | `audit.html` | Before and after, on the same invented data |
+| `changes.html` | Change matrix: kept, replaced, combined, new or not touched, with the reason and the old code. Source: `data/changes.json` |
 | `palettes.html` | In Brackets against Carbon Set. Add `?palette=carbon` to any page to see it there |
 
 ## Rebuild and check
@@ -27,6 +28,7 @@ python scripts/fixtures.py       # data/archive.json, data/accounts.json
 python scripts/build_tokens.py   # css/tokens.css, tokens/measured.json
 python scripts/build.py          # all pages and js/index.js
 python scripts/audit.py  http://127.0.0.1:PORT/prototypes/archive-r2/   # compare/, data/audit.json; then build.py again
+python scripts/export_design_system.py FOLDER   # adds this pass to a copy of the design system
 python scripts/qualify.py http://127.0.0.1:PORT/prototypes/archive-r2/  # qualification.json
 ```
 

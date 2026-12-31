@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 A = json.loads((ROOT / "data/archive.json").read_text("utf-8"))
 M = json.loads((ROOT / "data/accounts.json").read_text("utf-8"))
 MEASURED = json.loads((ROOT / "tokens/measured.json").read_text("utf-8"))
+CHANGES = json.loads((ROOT / "data/changes.json").read_text("utf-8"))
 AUDIT = json.loads((ROOT / "data/audit.json").read_text("utf-8")) if (ROOT / "data/audit.json").exists() else None
 R1 = ROOT.parent / "visual-identity-r1"
 DOCS, STATE = A["documents"], F.STATE
@@ -57,7 +58,7 @@ def shell(path, title, body, plate, here="", root="", js=True):
 <main id="main" tabindex="-1">
 {body}
 </main>
-<footer class="foot"><span>Design candidate, second pass. Not the live site.</span><a href="{root}index.html">Review start page</a><a href="{root}audit.html">What was wrong before</a><a href="{root}palettes.html">Colors compared</a></footer>
+<footer class="foot"><span>Design candidate, second pass. Not the live site.</span><a href="{root}index.html">Review start page</a><a href="{root}audit.html">What was wrong before</a><a href="{root}changes.html">Change matrix</a><a href="{root}palettes.html">Colors compared</a></footer>
 </div>
 </body>
 </html>
@@ -210,7 +211,8 @@ def audit():
     if not AUDIT: return
     t = AUDIT
     pic = lambda n, alt: f'<img src="compare/{n}.webp" alt="{e(alt)}" width="{t["images"][n][0]}" height="{t["images"][n][1]}">'
-    pair = lambda title, a, b, text, cls="": f'<section class="sec"><h2>{title}</h2><p class="prose">{text}</p><div class="pair {cls}"><figure><figcaption><b>Before</b>: merged components</figcaption>{pic(a[0], a[1])}</figure><figure><figcaption><b>After</b>: this candidate</figcaption>{pic(b[0], b[1])}</figure></div></section>'
+    small = lambda n: f'<div class="pair phones"><figure><figcaption><b>Before</b>, on a phone</figcaption>{pic("before-" + n + "-phone", "The merged component on a phone")}</figure><figure><figcaption><b>After</b>, on a phone</figcaption>{pic("after-" + n + "-phone", "The new page on a phone")}</figure></div>'
+    pair = lambda title, a, b, text, cls="", phone="": f'<section class="sec"><h2>{title}</h2><p class="prose">{text}</p><div class="pair {cls}"><figure><figcaption><b>Before</b>: merged components</figcaption>{pic(a[0], a[1])}</figure><figure><figcaption><b>After</b>: this candidate</figcaption>{pic(b[0], b[1])}</figure></div>{small(phone) if phone else ""}</section>'
     rows = "".join(f'<tr><th scope="row">{e(r["task"])}</th><td>{e(r["before"])}</td><td>{e(r["after"])}</td></tr>' for r in t["tasks"])
     finds = "".join(f'<li><b>{e(f["what"])}</b> {e(f["why"])}</li>' for f in t["findings"])
     body = f"""<h1>The colors changed. The way it worked did not.</h1><p class="lede">This is the merged design’s own code, run on the invented archive. It shares a theme with the approved design, but its search, lists and charts were still the old ones.</p>
@@ -218,22 +220,29 @@ def audit():
 <section class="sec"><h2>The same jobs, measured</h2><div class="scroll" tabindex="0" role="region" aria-label="Measured jobs"><table><thead><tr><th scope="col">Job</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody>{rows}</tbody></table></div><p class="source">Measured by a script in Chromium at 1440 by 900 and 390 by 844. No readers were tested.</p></section>
 {pair("Finding a document", ("before-find", "The merged All Events page: nine filter fields fill the screen before the first record"), ("after-find", "The new Find page: one large search field, filters at the side and results at once"), "Nine fields came first and results came second. Now results are always there and the filters narrow them.")}
 {pair("On a phone", ("before-phone", "The merged page on a phone: two menus that scroll sideways and a tall stack of fields"), ("after-phone", "The new page on a phone: search, then results, with four places to go along the bottom"), "Two sideways menus hid most of the sections. Now four places sit under the thumb, and Contents lists all 27 folders.", "phones")}
-{pair("Reading a document", ("before-doc", "A merged record card with its evidence drawer open"), ("after-doc", "The new document page with a transcript, margin notes and uncertain words marked"), "There was no page for a document, only a card with a drawer. Now each has its own page, with notes beside the words they are about.")}
-{pair("Showing dates", ("before-time", "The merged list, where every document is given one exact date"), ("after-time", "The new timeline, where brackets show how wide the doubt is"), "The card has room for one date, so “1971 to 1974” had to be shown as 1 January 1971. Now the brackets are as wide as the doubt.")}
-{pair("Showing money", ("before-money", "The merged line chart joins April 1976 to September 1976 as if nothing were missing"), ("after-money", "The new chart leaves May to August 1976 open and hatched"), "The old chart drew a steep, solid line across four months that have no figures. Now the gap is left open and named.")}"""
+{pair("Reading a document", ("before-doc", "A merged record card with its evidence drawer open"), ("after-doc", "The new document page with a transcript, margin notes and uncertain words marked"), "There was no page for a document, only a card with a drawer. Now each has its own page, with notes beside the words they are about.", phone="doc")}
+{pair("Showing dates", ("before-time", "The merged list, where every document is given one exact date"), ("after-time", "The new timeline, where brackets show how wide the doubt is"), "The card has room for one date, so “1971 to 1974” had to be shown as 1 January 1971. Now the brackets are as wide as the doubt.", phone="time")}
+{pair("Showing money", ("before-money", "The merged line chart joins April 1976 to September 1976 as if nothing were missing"), ("after-money", "The new chart leaves May to August 1976 open and hatched"), "The old chart drew a steep, solid line across four months that have no figures. Now the gap is left open and named.", phone="money")}"""
     shell("audit.html", "What was wrong before", body, ["NL", "Audit"])
+
+
+def changes():
+    count = lambda *names: sum(r["decision"] in names for g in CHANGES["groups"] for r in g["rows"])
+    table = lambda g: f'<section class="sec"><h2>{e(g["name"])}</h2><div class="scroll" tabindex="0" role="region" aria-label="{e(g["name"])}"><table class="matrix"><thead><tr><th scope="col">Part</th><th scope="col">Decision</th><th scope="col">What changes</th><th scope="col">Why</th></tr></thead><tbody>' + "".join(f'<tr><th scope="row">{e(r["part"])}</th><td><b class="call call-{r["decision"].split()[0].lower()}">{e(r["decision"])}</b></td><td>{e(r["change"])}</td><td>{e(r["why"])}{"" if r["where"] == "None" else "<br><span class=" + chr(34) + "quiet small" + chr(34) + ">" + e(r["where"]) + "</span>"}</td></tr>' for r in g["rows"]) + "</tbody></table></div></section>"
+    body = f"""<h1>What stays, what goes</h1><p class="lede">{count("Keep")} parts of the merged design are kept, {count("Replace")} are replaced, {count("Combine")} are combined and {count("New")} are new. {count("Not touched")} are outside this work. The small line under each reason says where the old part lives in the code.</p>{"".join(table(g) for g in CHANGES["groups"])}"""
+    shell("changes.html", "Change matrix", body, ["NL", "Matrix"])
 
 
 def start():
     body = f"""<h1>A design built for documents, not a new coat of paint</h1><p class="lede">This is the second pass. Search, navigation, reading, dates and money charts were each rebuilt and are shown on an invented library archive.</p>
 <div class="ways"><a href="find.html"><b class="hl">Find</b><span>Search 48 documents and narrow them by standing, part, year and kind.</span></a><a href="doc/2-2-01.html"><b class="hl">Read</b><span>A letter with margin notes, unreadable words and a second record that disagrees.</span></a><a href="timeline.html"><b class="hl">Timeline</b><span>Dates shown with their doubt.</span></a><a href="accounts.html"><b class="hl">Accounts</b><span>Four money charts, each with its meaning first.</span></a></div>
-<section class="sec"><h2>Judge it</h2><div class="prose"><ul><li><a class="hl" href="audit.html">Before and after</a>, with what was wrong and what was measured</li><li><a class="hl" href="palettes.html">Colors compared</a>, with the alternative and why it lost</li><li><a class="hl" href="contents.html">Contents</a>, sized like the real site: six parts and 27 folders</li></ul></div></section>
+<section class="sec"><h2>Judge it</h2><div class="prose"><ul><li><a class="hl" href="audit.html">Before and after</a>, with what was wrong and what was measured</li><li><a class="hl" href="changes.html">Change matrix</a>, with what was kept, replaced, combined or left alone</li><li><a class="hl" href="palettes.html">Colors compared</a>, with the alternative and why it lost</li><li><a class="hl" href="contents.html">Contents</a>, sized like the real site: six parts and 27 folders</li></ul></div></section>
 <section class="sec"><h2>What this does not touch</h2><div class="prose"><p>The live site is unchanged. These keep their present look and were not redesigned here:</p><ul><li>Conflict maps, map points, routes and forecasts</li><li>The war timeline, campaigns, bases, weapons, losses and damage images</li><li>All data, sources, access rules and release checks</li></ul></div></section>"""
     shell("index.html", "Second visual pass", body, ["NL", "Start"])
 
 
 def main():
-    start(); find(); contents(); timeline(); accounts(); palettes(); audit()
+    start(); find(); contents(); timeline(); accounts(); palettes(); audit(); changes()
     for d in DOCS: document(d)
     slim = [dict(id=d["id"], t=d["title"], s=d["says"], b=" ".join(re.sub(r"\[\[\w+:(.*?)\]\]|\{\d\}|^# ", lambda m: m[1] or "", p) for p in d["body"]) if d["full"] else "", y=d["by"], k=d["kind"], g=d["state"], p=d["series"], f=d["folder"], fn=FOLDER[d["folder"]][1]["name"], a=d["first"], z=d["last"]) for d in DOCS]
     OUT["js/index.js"] = "/* Built by scripts/build.py. */\nwindow.ARCHIVE = " + json.dumps(dict(documents=slim, folders={k: v[1]["name"] for k, v in FOLDER.items()}, empty={k: v[1]["empty"] for k, v in FOLDER.items() if v[1]["empty"]}, exchange=[[m["month"], m["low"], m["high"], m["close"]] for m in M["exchange"]]), ensure_ascii=False, separators=(",", ":")) + ";\n"

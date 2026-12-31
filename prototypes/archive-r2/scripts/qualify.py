@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = sys.argv[1]
-MAIN = ["index", "find", "contents", "timeline", "accounts", "audit", "palettes", "doc/2-2-01", "doc/3-1-03", "doc/4-3-02", "doc/5-2-02"]
+MAIN = ["index", "find", "contents", "timeline", "accounts", "audit", "changes", "palettes", "doc/2-2-01", "doc/3-1-03", "doc/4-3-02", "doc/5-2-02"]
 ALL = [str(p.relative_to(ROOT)).replace("\\", "/")[:-5] for p in sorted(ROOT.rglob("*.html"))]
 rows = []
 

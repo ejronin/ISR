@@ -101,6 +101,30 @@
   "after-money": [
    1440,
    900
+  ],
+  "before-doc-phone": [
+   390,
+   844
+  ],
+  "after-doc-phone": [
+   390,
+   844
+  ],
+  "before-time-phone": [
+   390,
+   844
+  ],
+  "after-time-phone": [
+   390,
+   844
+  ],
+  "before-money-phone": [
+   390,
+   844
+  ],
+  "after-money-phone": [
+   390,
+   844
   ]
  }
 }

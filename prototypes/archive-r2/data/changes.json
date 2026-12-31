@@ -1,0 +1,35 @@
+{
+ "note": "Written by hand. scripts/build.py prints it as changes.html. 'where' names the merged code, so that an engineer can find it.",
+ "groups": [
+  {"name": "Finding your way", "rows": [
+   {"part": "Section and page menus", "decision": "Replace", "change": "Four places on a spine, at the side or under the thumb", "why": "On a phone two menus scrolled sideways and showed 7 of 33 links", "where": "primary-nav and context-nav in js/public-ia.js"},
+   {"part": "List of all pages", "decision": "Replace", "change": "A Contents panel with every folder, counts and a find field", "why": "No single place showed the whole archive", "where": "context-nav-list in js/public-ia.js"},
+   {"part": "Page addresses and names", "decision": "Keep", "change": "None", "why": "Links already shared must keep working", "where": "data/routes.json in the first pass"},
+   {"part": "Theme button", "decision": "Keep", "change": "Follows the device; a choice is stored only while it differs", "why": "Approved, and it works", "where": "css/public-shell.css"}]},
+  {"name": "Finding a document", "rows": [
+   {"part": "Record filters", "decision": "Replace", "change": "One search field first. Filters sit beside the results, or behind one button on a phone", "why": "Nine fields came before the first record", "where": "chronology-controls in js/public-ia.js"},
+   {"part": "Text search", "decision": "Replace", "change": "Every word may be anywhere; matches are marked; a near word is offered", "why": "“boxes annexe” found nothing", "where": "chronology-controls in js/public-ia.js"},
+   {"part": "Record cards", "decision": "Combine", "change": "One slip for every list: shelf mark, date, title, what it says, who, where held, standing", "why": "Bordered cards gave everything the same weight", "where": "chronology-card in js/public-ia.js"},
+   {"part": "Support labels", "decision": "Keep", "change": "None: a word and a shape", "why": "They read without color", "where": "icons/state-*.svg"}]},
+  {"name": "Reading", "rows": [
+   {"part": "Evidence drawer", "decision": "Replace", "change": "A page for each document, with notes beside the words", "why": "A closed drawer in a card cannot hold a document", "where": "evidence-drawer in js/public-ia.js"},
+   {"part": "Uncertain and lost words", "decision": "New", "change": "A question mark and a dotted line, or hatching with a description", "why": "There was no way to show them", "where": "None"},
+   {"part": "Where a copy came from", "decision": "New", "change": "Four steps from made to checked, with a gap left open", "why": "The chain could only be told in a paragraph", "where": "None"},
+   {"part": "Statement beside record", "decision": "Keep", "change": "Same brackets. The Guide’s finding below is now yellow", "why": "The strongest idea in the first pass", "where": "StatementAndRecord in the design system"}]},
+  {"name": "Dates and money", "rows": [
+   {"part": "Dates in lists", "decision": "Replace", "change": "Brackets as wide as the doubt; undated items listed apart", "why": "A range had to be given as one exact day", "where": "chronology-card in js/public-ia.js"},
+   {"part": "Line chart over time", "decision": "Replace", "change": "Monthly range and close; a gap stays open and is named", "why": "The line was joined across missing months", "where": "js/public-visualization-renderer.js"},
+   {"part": "Meaning before the chart", "decision": "Keep", "change": "Now part of the chart component, not added page by page", "why": "Asked for in the first pass", "where": "js/public-ia.js"},
+   {"part": "Numbers behind a chart", "decision": "Keep", "change": "Same table, one consistent place", "why": "Needed by screen readers and for checking", "where": "js/public-visualization-renderer.js"}]},
+  {"name": "Look", "rows": [
+   {"part": "Rose and petrol", "decision": "Keep", "change": "Petrol now means the record and nothing else", "why": "It also colored links, focus and buttons", "where": "css/public-shell.css"},
+   {"part": "Links, buttons and focus", "decision": "Replace", "change": "Ink, with a yellow highlighter on links", "why": "Frees petrol to mean evidence", "where": "css/public-shell.css"},
+   {"part": "Yellow", "decision": "New", "change": "The Guide’s own notes, findings and what is selected", "why": "Notes looked like the documents they were about", "where": "tokens/tokens.json"},
+   {"part": "The two typefaces", "decision": "Keep", "change": "Document titles now use Guide Roman", "why": "Approved, licensed and signed", "where": "assets/fonts"},
+   {"part": "Motion", "decision": "Combine", "change": "One movement, the highlighter. The logo keeps its own", "why": "Less to learn, and nothing moves on charts", "where": "css/public-shell.css"}]},
+  {"name": "Not touched", "rows": [
+   {"part": "Conflict maps, points and routes", "decision": "Not touched", "change": "None", "why": "Held until the owner confirms. See the handoff", "where": "Maps in js/public-ia.js"},
+   {"part": "Forecasts and war timeline", "decision": "Not touched", "change": "None", "why": "Outside the scope of this pass", "where": "js/endgame-*.js, js/public-ia.js"},
+   {"part": "Data, sources and release checks", "decision": "Not touched", "change": "None", "why": "Not design work", "where": "data, scripts, .github"}]}
+ ]
+}

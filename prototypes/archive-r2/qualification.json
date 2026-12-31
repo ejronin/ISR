@@ -9,7 +9,7 @@
  "of": 37,
  "checks": [
   {
-   "check": "All 55 links lead somewhere inside the candidate",
+   "check": "All 56 links lead somewhere inside the candidate",
    "passed": true,
    "detail": "[]"
   },
@@ -56,7 +56,7 @@
   {
    "check": "Every keyboard stop shows focus",
    "passed": true,
-   "detail": "23 stops []"
+   "detail": "24 stops []"
   },
   {
    "check": "Everything can be read without JavaScript",
@@ -74,7 +74,7 @@
    "detail": "4"
   },
   {
-   "check": "Headings, names, images and labels on 55 pages",
+   "check": "Headings, names, images and labels on 56 pages",
    "passed": true,
    "detail": "[]"
   },
@@ -146,7 +146,7 @@
   {
    "check": "Text contrast as rendered, two themes and two palettes",
    "passed": true,
-   "detail": "lowest 5.55 over 8120 texts"
+   "detail": "lowest 5.55 over 8884 texts"
   },
   {
    "check": "Theme button works without storage",
@@ -181,7 +181,7 @@
   {
    "check": "build.py gives the same files again",
    "passed": true,
-   "detail": "56 files ok"
+   "detail": "57 files ok"
   },
   {
    "check": "build_tokens.py gives the same files again",
