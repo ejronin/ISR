@@ -1,0 +1,25 @@
+{
+ "note": "Synthetic. Every place, office, count and date below is invented for layout testing. Nothing here describes the conflict.",
+ "counts": [
+  {"label": "Reading-room visits", "state": "supported", "low": 42, "high": 42, "text": "42, from one complete register"},
+  {"label": "Letters received", "state": "partial", "low": 25, "high": 58, "text": "Between 25 and 58; two pages of the register are missing"},
+  {"label": "Boxes transferred", "state": "disputed", "low": 18, "high": 55, "text": "One ledger says 18, another says 55; neither is preferred"},
+  {"label": "Damaged volumes", "state": "zero", "low": 0, "high": 0, "text": "0, counted and reported as none"},
+  {"label": "Loans to other archives", "state": "none-recorded", "low": null, "high": null, "text": "Reviewed; no figure is recorded"},
+  {"label": "Photographs", "state": "not-reviewed", "low": null, "high": null, "text": "Not yet reviewed"}
+ ],
+ "records": [
+  {"id": "F-001", "date": "1974-03-04", "kind": "Notice", "state": "supported", "title": "The reading room reopened on 4 March", "claimant": "Northmoor Library", "sources": 3},
+  {"id": "F-002", "date": "1974-03-05", "kind": "Letter", "state": "disputed", "title": "Fifty-five boxes were moved to the annexe", "claimant": "Annexe keeper", "sources": 2},
+  {"id": "F-003", "date": "1974-03-09", "kind": "Ledger", "state": "partial", "title": "The spring catalogue covers every shelf", "claimant": "Cataloguing office", "sources": 2},
+  {"id": "F-004", "date": "1974-03-11", "kind": "Minutes", "state": "unverified", "title": "The trustees agreed to extend opening hours", "claimant": "Unsigned minute", "sources": 1},
+  {"id": "F-005", "date": "1974-03-18", "kind": "Notice", "state": "supported", "title": "The map cabinet was closed for repair", "claimant": "Northmoor Library", "sources": 2},
+  {"id": "F-006", "date": "1974-04-02", "kind": "Photograph", "state": "not-reviewed", "title": "View of the east staircase, undated print", "claimant": "Photographer not recorded", "sources": 1},
+  {"id": "F-007", "date": "1974-04-06", "kind": "Ledger", "state": "zero", "title": "Volumes reported damaged in April", "claimant": "Conservation desk", "sources": 1},
+  {"id": "F-008", "date": "1974-04-15", "kind": "Letter", "state": "partial", "title": "The gift included the donor's diaries", "claimant": "Donor's family", "sources": 3},
+  {"id": "F-009", "date": "1974-05-01", "kind": "Minutes", "state": "none-recorded", "title": "Attendance at the May meeting", "claimant": "Trustees' secretary", "sources": 1},
+  {"id": "F-010", "date": "1974-05-13", "kind": "Notice", "state": "supported", "title": "Readers' tickets were renewed for one year", "claimant": "Northmoor Library", "sources": 4},
+  {"id": "F-011", "date": "1974-05-20", "kind": "Letter", "state": "disputed", "title": "The index was completed before the move", "claimant": "Former indexer", "sources": 2},
+  {"id": "F-012", "date": "1974-06-03", "kind": "Photograph", "state": "unverified", "title": "Staff on the library steps", "claimant": "Caption on the reverse", "sources": 1}
+ ]
+}

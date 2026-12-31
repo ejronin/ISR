@@ -4623,9 +4623,9 @@
               'font-weight': 650,
               'text-valign': 'center',
               'text-halign': 'center',
-              'color': '#eef5f8',
-              'background-color': '#143247',
-              'border-color': '#76bfdc',
+              'color': themeTone('--text-primary', '#eef5f8'),
+              'background-color': themeTone('--surface-3', '#143247'),
+              'border-color': themeTone('--accent-blue', '#76bfdc'),
               'border-width': 2,
               'width': 172,
               'height': 58,
@@ -4636,8 +4636,8 @@
             selector: 'node[node_type = "BULLSHITTER"]',
             style: {
               'shape': 'round-rectangle',
-              'background-color': '#421b20',
-              'border-color': '#e08a93',
+              'background-color': themeTone('--statement-wash', '#421b20'),
+              'border-color': themeTone('--statement', '#e08a93'),
               'width': 196,
               'height': 64
             }
@@ -4646,8 +4646,8 @@
             selector: 'node[node_type = "MEGAPHONE"]',
             style: {
               'shape': 'round-rectangle',
-              'background-color': '#10222f',
-              'border-color': '#76bfdc',
+              'background-color': themeTone('--surface-2', '#10222f'),
+              'border-color': themeTone('--accent-blue', '#76bfdc'),
               'width': 172,
               'height': 54
             }
@@ -4668,18 +4668,18 @@
             selector: 'edge',
             style: {
               'width': 'mapData(amplified_claim_count, 1, 8, 1.5, 4.5)',
-              'line-color': '#55788d',
-              'target-arrow-color': '#55788d',
+              'line-color': themeTone('--border-strong', '#55788d'),
+              'target-arrow-color': themeTone('--border-strong', '#55788d'),
               'target-arrow-shape': 'triangle',
               'arrow-scale': 1.05,
               'curve-style': 'bezier',
               'label': 'data(edge_label)',
               'font-size': 9,
               'font-weight': 650,
-              'color': '#cbd9e2',
+              'color': themeTone('--text-primary', '#cbd9e2'),
               'text-rotation': 'autorotate',
               'text-margin-y': -8,
-              'text-background-color': '#071018',
+              'text-background-color': themeTone('--canvas', '#071018'),
               'text-background-opacity': 0.9,
               'text-background-padding': 3,
               'opacity': 0.82
@@ -4695,7 +4695,7 @@
           {
             selector: 'node.focused',
             style: {
-              'border-color': '#ffd27a',
+              'border-color': themeTone('--statement-text', '#ffd27a'),
               'border-width': 5,
               'z-index': 20
             }
@@ -4703,15 +4703,15 @@
           {
             selector: 'node.connected',
             style: {
-              'border-color': '#ffd27a',
+              'border-color': themeTone('--statement-text', '#ffd27a'),
               'border-width': 3
             }
           },
           {
             selector: 'edge.connected',
             style: {
-              'line-color': '#ffd27a',
-              'target-arrow-color': '#ffd27a',
+              'line-color': themeTone('--statement-text', '#ffd27a'),
+              'target-arrow-color': themeTone('--statement-text', '#ffd27a'),
               'width': 3.6,
               'opacity': 1
             }
@@ -4719,8 +4719,8 @@
           {
             selector: 'edge.focused-link',
             style: {
-              'line-color': '#ffd27a',
-              'target-arrow-color': '#ffd27a',
+              'line-color': themeTone('--statement-text', '#ffd27a'),
+              'target-arrow-color': themeTone('--statement-text', '#ffd27a'),
               'width': 4.5,
               'z-index': 25
             }
@@ -5294,7 +5294,7 @@ function enhanceEconomyVisual(article, context) {
   section.dataset.economicViz = 'year-timeline-snapshots'; section.dataset.futureScenario = 'no-new-change-flat'; section.dataset.interpolation = 'recorded-snapshots-only'; section.dataset.sanctionEffect = 'timing-only-no-inferred-values';
   append(section, 'h2', '', '2026 economic snapshot and pressure timeline');
   append(section, 'p', 'section-note', 'Each line connects recorded forecast snapshots point-to-point. The label at the left shows the starting forecast; the label at the right shows the latest forecast and its change. After the latest forecast snapshot, the dashed segment holds that value flat through December as a simple “what if nothing else changed” reference—not a forecast. Sanction markers show timing only: a sanction date is not treated as a GDP data point unless a published forecast exists for that date.');
-  const palette = ['#f0d072', '#79b7df', '#8fd0b3', '#c8a7df', '#e2a27f', '#9eb4dc', '#d6c97e'];
+  const palette = ['var(--statement-text)', 'var(--series-1)', 'var(--series-2)', 'var(--series-3)', 'var(--series-4)', 'var(--series-5)', 'var(--series-6)'];
   const seriesColors = rows.map((row, index) => row.country === 'Iran' ? palette[0] : palette[1 + (index % (palette.length - 1))]);
   const seriesKey = append(section, 'div', 'economic-series-key'); seriesKey.setAttribute('aria-label', 'Economy series key');
   rows.forEach((row, index) => {
@@ -5312,7 +5312,7 @@ function enhanceEconomyVisual(article, context) {
   svg.setAttribute('aria-label', '2026 economic forecast snapshots for Iran and Gulf economies, with sanctions dates and a November 3 U.S. midterm election reference line. Dashed future segments hold the latest published forecast flat through December if nothing else changes.');
   svg.classList.add('economic-year-svg'); chart.append(svg);
   const ns = 'http://www.w3.org/2000/svg';
-  const make = (name, attrs = {}) => { const node = context.documentObject.createElementNS(ns, name); Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, String(value))); svg.append(node); return node; };
+  const make = (name, attrs = {}) => { const node = context.documentObject.createElementNS(ns, name); Object.entries(attrs).forEach(([key, value]) => { if (key === 'style' && node.style) node.style.cssText = String(value); else node.setAttribute(key, String(value)); }); svg.append(node); return node; };
   const yearStart = Date.parse('2026-01-01T00:00:00Z'); const yearEnd = Date.parse('2026-12-31T00:00:00Z');
   const evidenceDate = String(context.model.release && context.model.release.current_osint_cutoff || '2026-09-27').slice(0, 10);
   const left = 220, right = 910, top = 64, bottom = 570, width = right - left, height = bottom - top;
@@ -5530,6 +5530,34 @@ function applyVisualSweep(article, context) {
     renderMobile(documentObject, currentRoute) { return this.renderContext(documentObject, currentRoute); }
   });
 
+  function themeTone(name, fallback) {
+    const page = root.document && root.document.documentElement;
+    if (!page || typeof root.getComputedStyle !== 'function') return fallback;
+    const styles = root.getComputedStyle(page);
+    return styles && typeof styles.getPropertyValue === 'function' && styles.getPropertyValue(name).trim() || fallback;
+  }
+
+  // The theme follows the device. A reader's choice is stored only while it differs from the device.
+  const ThemeChoice = Object.freeze({
+    KEY: 'guideTheme',
+    device() { return Boolean(root.matchMedia && root.matchMedia('(prefers-color-scheme: dark)').matches); },
+    stored() { try { const value = root.localStorage && root.localStorage.getItem(ThemeChoice.KEY); return value === 'dark' || value === 'light' ? value : ''; } catch (_) { return ''; } },
+    isDark() { const chosen = ThemeChoice.stored(); return chosen ? chosen === 'dark' : ThemeChoice.device(); },
+    apply(documentObject) {
+      const page = documentObject && documentObject.documentElement; if (!page || !page.dataset) return;
+      const chosen = ThemeChoice.stored(); if (chosen) page.dataset.theme = chosen; else delete page.dataset.theme;
+    },
+    choose(documentObject, dark) {
+      try {
+        if (dark === ThemeChoice.device()) root.localStorage.removeItem(ThemeChoice.KEY);
+        else root.localStorage.setItem(ThemeChoice.KEY, dark ? 'dark' : 'light');
+      } catch (_) { /* storage is optional */ }
+      ThemeChoice.apply(documentObject);
+      if (!ThemeChoice.stored() && dark !== ThemeChoice.device() && documentObject.documentElement) documentObject.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    }
+  });
+  if (root.document) ThemeChoice.apply(root.document);
+
   const AppShell = Object.freeze({
     create(documentObject) {
       const app = element(documentObject, 'div', 'atlas-app guide-shell');
@@ -5540,8 +5568,18 @@ function applyVisualSweep(article, context) {
       const masthead = append(chrome, 'div', 'guide-masthead');
       const brand = append(masthead, 'a', 'brand');
       brand.href = routeHref(DEFAULT_ROUTE_KEY);
-      append(brand, 'span', 'brand-title', 'THE 2026 IRAN WAR GUIDE');
+      append(brand, 'span', 'brand-title', 'The 2026 Iran War Guide');
       const primaryHost = append(masthead, 'div', 'primary-nav-host');
+      const themeButton = append(masthead, 'button', 'theme-toggle');
+      themeButton.type = 'button';
+      const currentlyDark = () => { const set = documentObject.documentElement && documentObject.documentElement.dataset && documentObject.documentElement.dataset.theme; return set ? set === 'dark' : ThemeChoice.device(); };
+      const nameTheme = () => { themeButton.textContent = currentlyDark() ? 'Light theme' : 'Dark theme'; };
+      nameTheme();
+      themeButton.addEventListener('click', () => {
+        ThemeChoice.choose(documentObject, !currentlyDark());
+        nameTheme();
+        if (root.CustomEvent && root.dispatchEvent) root.dispatchEvent(new root.CustomEvent('guidethemechange'));
+      });
       const contextHost = append(chrome, 'div', 'context-nav-host');
       const layout = append(app, 'div', 'guide-layout');
       const main = append(layout, 'main', 'page-host');
@@ -5568,6 +5606,6 @@ function applyVisualSweep(article, context) {
   }
 
   return Object.freeze({
-    DEFAULT_ROUTE_KEY, PRIMARY_SECTIONS, ROUTE_DEFINITIONS, ROUTES, ROUTE_ALIASES, PAGE_SECTION_DEFINITIONS, DATASET_LABELS, DISPLAY_TERMS, AFFILIATED_ACTORS, PERSON_PROFILES, PAGE_OWNERS, AppShell, PublicNavigation, EvidenceDrawer, ActorIdentity, EvidenceStatus, MapView, eventTemporalValues, eventEvidenceValues, formatEvidenceClock, propositionStatusLabel, knowledgeJudgmentDisplay, objectiveChangeLabel, lossQuantityLabel, materialAssetClass, displayTerm, publicNarrative, routeHref, parseRoute, routesForPrimary, pageSectionsFor, modelData, recordArray, sortActorDirectory, validateRegistry, mount
+    themeTone, DEFAULT_ROUTE_KEY, PRIMARY_SECTIONS, ROUTE_DEFINITIONS, ROUTES, ROUTE_ALIASES, PAGE_SECTION_DEFINITIONS, DATASET_LABELS, DISPLAY_TERMS, AFFILIATED_ACTORS, PERSON_PROFILES, PAGE_OWNERS, ThemeChoice, AppShell, PublicNavigation, EvidenceDrawer, ActorIdentity, EvidenceStatus, MapView, eventTemporalValues, eventEvidenceValues, formatEvidenceClock, propositionStatusLabel, knowledgeJudgmentDisplay, objectiveChangeLabel, lossQuantityLabel, materialAssetClass, displayTerm, publicNarrative, routeHref, parseRoute, routesForPrimary, pageSectionsFor, modelData, recordArray, sortActorDirectory, validateRegistry, mount
   });
 }));

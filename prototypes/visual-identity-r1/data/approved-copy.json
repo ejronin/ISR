@@ -1,0 +1,26 @@
+{
+  "note": "Reader-facing sentences copied word for word from the verified site (revision 8c62a4b, home page). scripts/qualify.py checks them against the built site.",
+  "summary": "Shipping near Hormuz remains hazardous. Negotiations continue.",
+  "standing": [
+    {
+      "label": "Military",
+      "text": "U.S. / coalition forces retained the strike advantage",
+      "route": "military.campaigns"
+    },
+    {
+      "label": "Hormuz",
+      "text": "Iran has not secured exclusive control of Hormuz",
+      "route": "hormuz.overview"
+    },
+    {
+      "label": "Economy",
+      "text": "Economic pressure on Iran is severe",
+      "route": "hormuz.economy"
+    },
+    {
+      "label": "Diplomacy",
+      "text": "The June MOU is no longer in force; negotiations continue",
+      "route": "talks.mou"
+    }
+  ]
+}

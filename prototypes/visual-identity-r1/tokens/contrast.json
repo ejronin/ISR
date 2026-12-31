@@ -1,0 +1,326 @@
+[
+ {
+  "use": "Body text on the page",
+  "foreground": "ink",
+  "background": "ground",
+  "theme": "paper",
+  "ratio": 13.66,
+  "required": 4.5,
+  "pass": true
+ },
+ {
+  "use": "Body text on the page",
+  "foreground": "ink",
+  "background": "ground",
+  "theme": "night",
+  "ratio": 14.67,
+  "required": 4.5,
+  "pass": true
+ },
+ {
+  "use": "Body text on a sheet",
+  "foreground": "ink",
+  "background": "sheet",
+  "theme": "paper",
+  "ratio": 15.42,
+  "required": 4.5,
+  "pass": true
+ },
+ {
+  "use": "Body text on a sheet",
+  "foreground": "ink",
+  "background": "sheet",
+  "theme": "night",
+  "ratio": 12.76,
+  "required": 4.5,
+  "pass": true
+ },
+ {
+  "use": "Secondary text on the page",
+  "foreground": "quiet",
+  "background": "ground",
+  "theme": "paper",
+  "ratio": 5.81,
+  "required": 4.5,
+  "pass": true
+ },
+ {
+  "use": "Secondary text on the page",
+  "foreground": "quiet",
+  "background": "ground",
+  "theme": "night",
+  "ratio": 8.58,
+  "required": 4.5,
+  "pass": true
+ },
+ {
+  "use": "Secondary text on a sheet",
+  "foreground": "quiet",
+  "background": "sheet",
+  "theme": "paper",
+  "ratio": 6.55,
+  "required": 4.5,
+  "pass": true
+ },
+ {
+  "use": "Secondary text on a sheet",
+  "foreground": "quiet",
+  "background": "sheet",
+  "theme": "night",
+  "ratio": 7.46,
+  "required": 4.5,
+  "pass": true
+ },
+ {
+  "use": "Links on the page",
+  "foreground": "record",
+  "background": "ground",
+  "theme": "paper",
+  "ratio": 6.43,
+  "required": 4.5,
+  "pass": true
+ },
+ {
+  "use": "Links on the page",
+  "foreground": "record",
+  "background": "ground",
+  "theme": "night",
+  "ratio": 9.19,
+  "required": 4.5,
+  "pass": true
+ },
+ {
+  "use": "Links on a sheet",
+  "foreground": "record",
+  "background": "sheet",
+  "theme": "paper",
+  "ratio": 7.26,
+  "required": 4.5,
+  "pass": true
+ },
+ {
+  "use": "Links on a sheet",
+  "foreground": "record",
+  "background": "sheet",
+  "theme": "night",
+  "ratio": 7.99,
+  "required": 4.5,
+  "pass": true
+ },
+ {
+  "use": "Links on record material",
+  "foreground": "record",
+  "background": "record-wash",
+  "theme": "paper",
+  "ratio": 5.97,
+  "required": 4.5,
+  "pass": true
+ },
+ {
+  "use": "Links on record material",
+  "foreground": "record",
+  "background": "record-wash",
+  "theme": "night",
+  "ratio": 6.15,
+  "required": 4.5,
+  "pass": true
+ },
+ {
+  "use": "Text on record material",
+  "foreground": "ink",
+  "background": "record-wash",
+  "theme": "paper",
+  "ratio": 12.69,
+  "required": 4.5,
+  "pass": true
+ },
+ {
+  "use": "Text on record material",
+  "foreground": "ink",
+  "background": "record-wash",
+  "theme": "night",
+  "ratio": 9.81,
+  "required": 4.5,
+  "pass": true
+ },
+ {
+  "use": "Secondary text on record material",
+  "foreground": "quiet",
+  "background": "record-wash",
+  "theme": "paper",
+  "ratio": 5.39,
+  "required": 4.5,
+  "pass": true
+ },
+ {
+  "use": "Secondary text on record material",
+  "foreground": "quiet",
+  "background": "record-wash",
+  "theme": "night",
+  "ratio": 5.74,
+  "required": 4.5,
+  "pass": true
+ },
+ {
+  "use": "Statement text on the page",
+  "foreground": "statement-text",
+  "background": "ground",
+  "theme": "paper",
+  "ratio": 6.51,
+  "required": 4.5,
+  "pass": true
+ },
+ {
+  "use": "Statement text on the page",
+  "foreground": "statement-text",
+  "background": "ground",
+  "theme": "night",
+  "ratio": 10.01,
+  "required": 4.5,
+  "pass": true
+ },
+ {
+  "use": "Statement text on a sheet",
+  "foreground": "statement-text",
+  "background": "sheet",
+  "theme": "paper",
+  "ratio": 7.34,
+  "required": 4.5,
+  "pass": true
+ },
+ {
+  "use": "Statement text on a sheet",
+  "foreground": "statement-text",
+  "background": "sheet",
+  "theme": "night",
+  "ratio": 8.71,
+  "required": 4.5,
+  "pass": true
+ },
+ {
+  "use": "Statement text on its wash",
+  "foreground": "statement-text",
+  "background": "statement-wash",
+  "theme": "paper",
+  "ratio": 6.28,
+  "required": 4.5,
+  "pass": true
+ },
+ {
+  "use": "Statement text on its wash",
+  "foreground": "statement-text",
+  "background": "statement-wash",
+  "theme": "night",
+  "ratio": 7.58,
+  "required": 4.5,
+  "pass": true
+ },
+ {
+  "use": "Text on a statement",
+  "foreground": "ink",
+  "background": "statement-wash",
+  "theme": "paper",
+  "ratio": 13.19,
+  "required": 4.5,
+  "pass": true
+ },
+ {
+  "use": "Text on a statement",
+  "foreground": "ink",
+  "background": "statement-wash",
+  "theme": "night",
+  "ratio": 11.1,
+  "required": 4.5,
+  "pass": true
+ },
+ {
+  "use": "Text on a record-ink button",
+  "foreground": "sheet",
+  "background": "record",
+  "theme": "paper",
+  "ratio": 7.26,
+  "required": 4.5,
+  "pass": true
+ },
+ {
+  "use": "Text on a record-ink button",
+  "foreground": "sheet",
+  "background": "record",
+  "theme": "night",
+  "ratio": 7.99,
+  "required": 4.5,
+  "pass": true
+ },
+ {
+  "use": "Control border on the page",
+  "foreground": "control",
+  "background": "ground",
+  "theme": "paper",
+  "ratio": 4.0,
+  "required": 3,
+  "pass": true
+ },
+ {
+  "use": "Control border on the page",
+  "foreground": "control",
+  "background": "ground",
+  "theme": "night",
+  "ratio": 5.86,
+  "required": 3,
+  "pass": true
+ },
+ {
+  "use": "Control border on a sheet",
+  "foreground": "control",
+  "background": "sheet",
+  "theme": "paper",
+  "ratio": 4.51,
+  "required": 3,
+  "pass": true
+ },
+ {
+  "use": "Control border on a sheet",
+  "foreground": "control",
+  "background": "sheet",
+  "theme": "night",
+  "ratio": 5.1,
+  "required": 3,
+  "pass": true
+ },
+ {
+  "use": "Focus ring on the page",
+  "foreground": "record",
+  "background": "ground",
+  "theme": "paper",
+  "ratio": 6.43,
+  "required": 3,
+  "pass": true
+ },
+ {
+  "use": "Focus ring on the page",
+  "foreground": "record",
+  "background": "ground",
+  "theme": "night",
+  "ratio": 9.19,
+  "required": 3,
+  "pass": true
+ },
+ {
+  "use": "Junction in the mark",
+  "foreground": "met",
+  "background": "sheet",
+  "theme": "paper",
+  "ratio": 13.71,
+  "required": 3,
+  "pass": true
+ },
+ {
+  "use": "Junction in the mark",
+  "foreground": "met",
+  "background": "sheet",
+  "theme": "night",
+  "ratio": 14.01,
+  "required": 3,
+  "pass": true
+ }
+]

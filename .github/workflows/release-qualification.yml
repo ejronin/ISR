@@ -175,6 +175,7 @@ jobs:
           python tests/public-runtime-inventory.test.py
           python tests/public-release-evidence-image.test.py
           python tests/public-release-state-flags.test.py
+          python tests/public-release-fonts.test.py
           node tests/public-current-state.test.js
           node tests/public-boot.test.js
           node tests/public-ia.test.js

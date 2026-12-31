@@ -50,6 +50,13 @@
     return asset;
   }
 
+  function validateFont(asset) {
+    invariant(asset && asset.role === 'font', 'RELEASE_MISMATCH', 'A font release asset is invalid.');
+    invariant(/^[a-f0-9]{64}$/.test(asset.sha256 || '') && asset.path === `assets/releases/${asset.name}.${asset.sha256}.woff`, 'RELEASE_MISMATCH', 'A font release path is not content-addressed.');
+    invariant(asset.hash_basis === 'BINARY_BYTES', 'RELEASE_MISMATCH', 'A font hash basis is invalid.');
+    return asset;
+  }
+
   function validateStateFlag(asset) {
     invariant(asset && asset.role === 'state_flag' && /^[a-z]{2}$/.test(asset.code || '') && typeof asset.label === 'string' && asset.label, 'RELEASE_MISMATCH', 'A state-flag release asset is invalid.');
     return validateContentAddressedAsset(asset, 'svg');
@@ -82,11 +89,13 @@
     const entry = validateContentAddressedAsset(assetForRole(manifest, 'entrypoint'), 'js');
     const evidenceImages = (manifest.application.assets || []).filter(asset => asset.role === 'evidence_image').map(validateBinaryImage);
     const stateFlags = (manifest.application.assets || []).filter(asset => asset.role === 'state_flag').map(validateStateFlag);
+    const fonts = (manifest.application.assets || []).filter(asset => asset.role === 'font').map(validateFont);
+    invariant(Array.isArray(manifest.application.fonts) && manifest.application.fonts.length === fonts.length && fonts.every((asset, index) => manifest.application.fonts[index] === asset.path), 'RELEASE_MISMATCH', 'The authorized font inventory is inconsistent.');
     const fixedRoles = ['map_runtime', 'graph_runtime', 'base_runtime', 'visualization_runtime', 'reader_support', 'page_registry', 'map_stylesheet', 'stylesheet', 'reader_stylesheet', 'reference_geography', 'entrypoint'];
     const capabilityRoles = ['maplibre_runtime', 'maplibre_shared', 'maplibre_worker', 'maplibre_stylesheet', 'echarts_runtime'];
     invariant(fixedRoles.every(role => (manifest.application.assets || []).filter(asset => asset.role === role).length === 1), 'RELEASE_MISMATCH', 'A required application asset role is missing or duplicated.');
     invariant(capabilityRoles.every(role => (manifest.application.assets || []).filter(asset => asset.role === role).length === 1), 'RELEASE_MISMATCH', 'A signed visualization capability asset is missing or duplicated.');
-    invariant((manifest.application.assets || []).every(asset => fixedRoles.includes(asset.role) || capabilityRoles.includes(asset.role) || ['evidence_image', 'state_flag'].includes(asset.role)), 'RELEASE_MISMATCH', 'The authorized application asset inventory contains an unsupported role.');
+    invariant((manifest.application.assets || []).every(asset => fixedRoles.includes(asset.role) || capabilityRoles.includes(asset.role) || ['evidence_image', 'font', 'state_flag'].includes(asset.role)), 'RELEASE_MISMATCH', 'The authorized application asset inventory contains an unsupported role.');
     const capability = manifest.application.capabilities && manifest.application.capabilities.maplibre;
     invariant(capability && capability.version === '6.11.2' && capability.loading === 'lazy' && capability.fallback === 'leaflet' && capability.same_origin_only === true, 'RELEASE_MISMATCH', 'The signed MapLibre capability contract is invalid.');
     const maplibreRuntime = validateContentAddressedAsset(capability.runtime, 'js');

@@ -102,4 +102,26 @@ assert.match(css, /@media \(max-width: 52rem\)/);
 assert.match(css, /@media \(max-width: 32rem\)/);
 assert.match(css, /prefers-reduced-motion/);
 
+// Plain-language layer: every quotation is short, attributed and linked to the accepted source, and every figure is on record.
+{
+  const { PLAIN_MEANING, ECONOMY_FINDING } = require('../src/public-reader-registry.js');
+  const sources = new Map(model.sources.records.map(record => [record.source_id, JSON.stringify(record)]));
+  const accepted = JSON.stringify(model);
+  const cited = [...ECONOMY_FINDING.leadSources, ...ECONOMY_FINDING.parts.flatMap(part => part[2]), ...ECONOMY_FINDING.otherSide[1], ...ECONOMY_FINDING.charts.flatMap(chart => chart.sources)];
+  cited.forEach(id => assert(sources.has(id), `economy summary cites an unknown source: ${id}`));
+  assert(ECONOMY_FINDING.said.length >= 3, 'the economy summary must be followed by quoted evidence');
+  ECONOMY_FINDING.said.forEach(item => {
+    ['words', 'who', 'role', 'when', 'outlet', 'means'].forEach(key => assert(item[key], `quotation is missing ${key}`));
+    assert(item.words.split(/\s+/).length < 15, `quotation is too long: ${item.words}`);
+    assert(sources.has(item.source) && sources.get(item.source).includes(item.url), `quotation link does not match its source record: ${item.who}`);
+  });
+  ['86%', '128%', '66%', '2.688', '534,000', '590,000'].forEach(figure => assert(accepted.includes(figure), `chart figure is not in the accepted record: ${figure}`));
+  const [prices, pay] = ECONOMY_FINDING.charts;
+  const rise = Object.fromEntries(prices.rows.map(row => [row[0], row[1]]));
+  pay.rows.slice(1).forEach(([label, value]) => assert(Math.abs(100 / (1 + rise[label] / 100) - value) < 0.1, `purchasing power is not derived from the price rise: ${label}`));
+  ECONOMY_FINDING.charts.forEach(chart => { assert(chart.meaning && chart.note && chart.sources.length); chart.rows.forEach(row => assert(row[1] > 0 && row[1] <= chart.max && row[2])); });
+  assert(ECONOMY_FINDING.parts.some(part => /holds no figure for wages/.test(part[1])), 'the missing wage figure must stay stated');
+  Object.values(PLAIN_MEANING).flat().forEach(([pattern, meaning]) => { assert(pattern instanceof RegExp); assert(meaning.length > 30 && meaning.length < 260, `plain meaning is empty or too long: ${meaning}`); });
+}
+
 console.log('public content redesign contract: PASS - narratives, evidence boundaries, Phase 10 effects framework, 27-route ownership, canonical current state, claims, casualties, maps/charts, and responsive foundations verified');

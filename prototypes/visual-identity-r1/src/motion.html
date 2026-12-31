@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Iran War Guide: motion</title>
+<meta name="claude:search" content="Motion system and working logo reveal for the proposed Iran War Guide identity">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/guide.css">
+<link rel="stylesheet" href="css/review.css">
+<script src="js/guide.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+{{chrome}}
+<main id="content" class="review-page view" tabindex="-1">
+<header class="head"><h1>Two halves close, once, then stay still</h1><p class="lede">Motion has one job here: to show a statement and a record meeting. Nothing loops and nothing moves on scroll.</p></header>
+<section><h2>The logo closes</h2><div class="theatre" id="reveal">{{svg:logo/lockup-live.svg}}</div><p class="actions"><button class="button" type="button" data-replay="#reveal .lockup">{{icon:replay}}Play</button><label class="check"><input type="checkbox" id="still"> Show the reduced-motion version</label></p>
+<figure class="intervals"><div class="scroll timing" tabindex="0" role="region" aria-label="Timing chart"><svg class="chart" viewBox="0 0 720 190" role="img" aria-labelledby="mt md"><title id="mt">Timing of the logo reveal</title><desc id="md">Both brackets move from 0 to 960 milliseconds. The corner darkens from 840 to 1080. The first word line enters from 960 to 1440 and the second from 1080 to 1560.</desc>
+<g stroke="var(--rule)"><path d="M150 26V180M296 26V180M442 26V180M588 26V180"/></g><text class="label" x="150" y="16" text-anchor="middle">0</text><text class="label" x="296" y="16" text-anchor="middle">480 ms</text><text class="label" x="442" y="16" text-anchor="middle">960</text><text class="label" x="588" y="16" text-anchor="middle">1440</text>
+<text class="label strong" x="0" y="50">Statement</text><path d="M150 36H442V54H150Z" fill="var(--statement)"/><text class="label strong" x="0" y="80">Record</text><path d="M150 66H442V84H150Z" fill="var(--record)"/><text class="label strong" x="0" y="110">Where they meet</text><path d="M405.500 96H478.500V114H405.500Z" fill="var(--met)"/><text class="label strong" x="0" y="140">First line</text><path d="M442 126H588V144H442Z" fill="var(--control)"/><text class="label strong" x="0" y="170">Second line</text><path d="M478.500 156H624.500V174H478.500Z" fill="var(--control)"/></svg></div>
+<figcaption><p class="note">1.56 seconds in all. It plays on the first page of a visit and not again. The page is readable from the first frame, and the logo already holds its place.</p></figcaption></figure></section>
+<section><h2>The same idea in type</h2><pre class="ascii" id="ascii" role="img" aria-label="The mark drawn in keyboard characters">{{ascii}}</pre><p class="actions"><button class="button" type="button" id="ascii-play">{{icon:replay}}Play</button></p><p class="note">Five frames, one every 120 milliseconds. For plain-text places only; it isn't used on the site.</p></section>
+<section><h2>Small movements</h2><div class="two"><div><h3>Hover, focus and current page</h3><p>Point at a link or press Tab. The brackets close around it. The words don't move.</p><ul class="demo"><li><a class="bk" href="#content" aria-current="page">Timeline</a></li><li><a class="bk" href="#content">Archive</a></li><li><a class="bk" href="#content">Methodology</a></li></ul></div><div><h3>Opening</h3><p>The arrow turns. The text appears at once, so nobody waits to read.</p><details class="disclose"><summary>{{icon:open}}Where this comes from</summary><p>Shelf ledger, March 1974 (invented example)</p></details></div></div></section>
+<section><h2>Timing</h2><div class="scroll" tabindex="0" role="region" aria-label="Timing"><table><caption>Every duration is a multiple of one 120-millisecond beat</caption><thead><tr><th scope="col">Name</th><th scope="col">Time</th><th scope="col">Used for</th><th scope="col">With reduced motion</th></tr></thead><tbody><tr><th scope="row">Quick</th><td>120 ms</td><td>Brackets fading in on hover and focus</td><td>Shown at once</td></tr><tr><th scope="row">Turn</th><td>240 ms</td><td>Brackets sliding, arrow turning, Contents opening</td><td>Shown at once</td></tr><tr><th scope="row">Close</th><td>480 ms</td><td>A claim record changing state</td><td>Changes at once</td></tr><tr><th scope="row">Reveal</th><td>960 ms</td><td>The logo only</td><td>Final logo, no movement</td></tr></tbody></table></div>
+<div class="two curves"><figure><svg class="chart" viewBox="0 0 200 140" role="img" aria-label="Settle curve: fast start, long gentle stop"><path d="M20 120H180M20 120V20" stroke="var(--control)" fill="none"/><path d="M20 120C52 120 20 20 180 20" stroke="var(--record)" stroke-width="4" fill="none"/></svg><figcaption><b>Settle</b><p class="note">cubic-bezier(0.2, 0, 0, 1). Everything that arrives. A heavy drawer closing, with no bounce.</p></figcaption></figure><figure><svg class="chart" viewBox="0 0 200 140" role="img" aria-label="Leave curve: slow start, quick finish"><path d="M20 120H180M20 120V20" stroke="var(--control)" fill="none"/><path d="M20 120C84 120 180 20 180 20" stroke="var(--statement-text)" stroke-width="4" fill="none"/></svg><figcaption><b>Leave</b><p class="note">cubic-bezier(0.4, 0, 1, 1). Reserved for things going away.</p></figcaption></figure></div></section>
+<section><h2>What never moves</h2><ul class="chain plain"><li>Charts and maps: a growing bar would dramatize the count</li><li>Casualty figures, names and pictures</li><li>Anything while you scroll, and anything that repeats</li></ul></section>
+</main>
+<footer class="foot"><div><p>Private design candidate for owner review. Nothing here is published on the site.</p></div></footer>
+</body>
+</html>

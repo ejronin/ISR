@@ -851,6 +851,105 @@
     return host;
   }
 
+  // What each chart means, in ordinary words. Shown before the chart; the technical note stays below it.
+  // Nothing here states a figure that changes when the record grows.
+  const PLAIN_MEANING = Object.freeze({
+    'start.overview': [[/^Where the conflict extends$/, 'The war reaches well beyond Iran. Recorded events run from Israel and Jordan to the Gulf states and the Red Sea. An empty area means nothing is recorded there, not that nothing happened.']],
+    'start.actors': [[/^State geography$/, 'Shaded countries have a recorded part in the war or in the talks around it. Shading does not mean a country was fighting.']],
+    'timeline.war': [[/^Accepted chronology density$/, 'A tall bar is a day when more was recorded. It does not mean the fighting was worse that day.'], [/^Locations in the active timeline window$/, 'This shows where the events in your chosen dates happened. Change the dates and the map follows.']],
+    'military.campaigns': [[/^Accepted military-event records by month$/, 'This counts entries in the record. A longer bar means more was reported that month, not that more weapons were fired.'], [/^Strike geography$/, 'Each marker is a place where sources document a strike. Locations are general, and a marker does not say how bad the damage was.']],
+    'military.facilities': [[/^Facilities in the current record$/, 'Most of these sites are assumed to be working because nothing shows otherwise. Only a few have a confirmed status. Assumed is not the same as proven undamaged.'], [/^Evidence dimensions present/, 'This shows what kind of proof exists, not who was hit hardest. One site can count in several rows.']],
+    'military.weapons': [[/Tomahawk expenditure lower bound$/, 'By late April the United States had fired more than a thousand of these cruise missiles. These are minimum figures, so the real number could be higher.'], [/^Iranian opening expenditure/, 'At the start of the war Iran launched far more drones than ballistic missiles. These are launches, not hits.']],
+    'military.imagery': [[/^Locations with imagery/, 'Each marker is a place with pictures or a damage review. A place without a marker may still have been hit.']],
+    'hormuz.overview': [[/^Hormuz and connected conflict locations$/, 'The strait is the narrow way out of the Gulf for much of the world’s oil. The markers show incidents and decisions tied to it.']],
+    'hormuz.shipping': [[/^Shipping pressure and strategic bypass/, 'When ships cannot safely use the strait or the Red Sea, oil and goods need another way out. The lines sketch those other ways. They are not live ship tracks.'], [/^Reported traffic observations by date$/, 'On the days reported here, only a handful of ships were seen getting through. The counts were made in different ways, so they do not form a trend.']],
+    'hormuz.economy': [[/^Reported futures settlements/, 'This is the price agreed on world markets for a barrel of oil. A high price helps a seller only if it can get its oil out, and Iran’s central bank chief says Iran cannot.'], [/^2026 growth forecast revisions$/, 'Before the war, all seven of these economies were expected to grow in 2026. By July, five of them were expected to shrink, Iran included.'], [/^2026 economic snapshot/, 'The war turned expected growth into expected decline for most of the region. A line that falls below zero means the economy was expected to get smaller.'], [/^Economic exposure and transport/, 'If the strait is blocked, these are the other ways to move oil and goods. The lines are sketches and do not show how much is moving.'], [/^2026 growth forecasts$/, 'The longer the bar, the more the outlook changed. Oman is the only one of the seven whose outlook improved.']],
+    'hormuz.sanctions': [[/^Where named financial/, 'The sanctions reach beyond Iran. These markers show the countries where the named banks, traders and go-betweens are based.'], [/^Which routes were pressured/, 'These are the ways Iran moves money and goods, and the pressure put on each. Pressure makes a route riskier to use. It does not prove the route has closed.']],
+    'talks.overview': [[/^Diplomatic track status$/, 'Several sets of talks exist. Read the status first, because a signed paper did not always hold.'], [/^States participating/, 'Shaded countries took part in at least one set of talks. Taking part does not mean they signed anything.']],
+    'talks.mou': [[/^Agreement balance by term$/, 'This shows which side got more of what it wanted on each point of the June deal. It is the Guide’s judgment, not a measurement.']],
+    'talks.regional': [[/^Regional diplomatic participation$/, 'A line joins two countries only where the record shows an agreement, a mediator or a proposal between them.']],
+    'evidence.web_of_lies': [[/^Explore the connection web$/, 'An arrow shows a false or misleading claim passing from the account that published it to one that repeated it. Repeating a claim does not prove an account knew it was false.']]
+  });
+
+  function addPlainMeanings(article, routeKey) {
+    const headings = [...article.querySelectorAll('h2, h3')];
+    (PLAIN_MEANING[routeKey] || []).forEach(([pattern, meaning]) => {
+      const heading = headings.find(candidate => pattern.test(txt(candidate.textContent)));
+      if (!heading || typeof heading.after !== 'function') return;
+      const note = node(article.ownerDocument, 'p', 'plain-meaning');
+      add(note, 'strong', '', 'What this means'); note.append(meaning); heading.after(note);
+    });
+  }
+
+  // The economy in plain words, then the people who said it, then the figures. Every line rests on a source already in the record.
+  const ECONOMY_FINDING = Object.freeze({
+    lead: 'Iran’s economy is in severe trouble. Prices nearly doubled in a year, and food rose even faster. People have told reporters they struggle to pay for medicine and rent. The country’s main source of income, oil, has almost stopped leaving port.',
+    leadSources: ['SRC-202611300009', 'SRC-62CEDAA21545', 'SRC-9A4A11CAA608', 'SRC-329DD7E492A8'],
+    parts: [
+      ['For families', 'Money buys far less than it did a year ago. If someone’s pay did not change, it now covers about half of the same shopping.', ['SRC-202611300009', 'SRC-9A4A11CAA608']],
+      ['For the government', 'Iran can barely sell oil abroad, so far fewer dollars come in to pay for imports. Its own central bank chief has said so.', ['SRC-329DD7E492A8', 'SRC-202611280042']],
+      ['What we cannot say', 'The record holds no figure for wages, so it cannot show how far pay falls short of the cost of living. It also holds no accounts or admission from the Revolutionary Guards about their own money.', []]
+    ],
+    said: [
+      { words: 'it is a reality that we are not exporting oil', who: 'Abdolnaser Hemmati', role: 'governor of Iran’s central bank, on state television', when: 'Reported 20 August 2026', outlet: 'The National', source: 'SRC-329DD7E492A8', url: 'https://www.thenationalnews.com/news/2026/08/20/iran-central-bank-chief-says-oil-exports-have-fallen-to-zero/', means: 'The person who runs Iran’s money says the oil income has stopped.' },
+      { words: 'I consider the people’s economic grievances justified', who: 'Mohammad Bagher Ghalibaf', role: 'speaker of Iran’s parliament', when: 'Reported 20 August 2026', outlet: 'The National', source: 'SRC-329DD7E492A8', url: 'https://www.thenationalnews.com/news/2026/08/20/iran-central-bank-chief-says-oil-exports-have-fallen-to-zero/', means: 'One of the most senior men in the state accepts that people have reason to be angry.' },
+      { words: 'our responsibility for people’s livelihoods and preserving their purchasing power', who: 'Abdolnaser Hemmati', role: 'governor of Iran’s central bank, in a written statement', when: '27 November 2026', outlet: 'Iran International', source: 'SRC-202611280042', url: 'https://www.iranintl.com/en/202611270114', means: 'He was promising to protect living standards as the currency hit record lows. He blamed sanctions, the blockade and limited access to funds.' },
+      { words: 'We may eat dirt, but we will never give up our land', who: 'Mohsen Rezaei', role: 'head of Iran’s Supreme National Security Council and a former Revolutionary Guards commander', when: 'Reported 30 November 2026', outlet: 'CNN, carried by WSVN', source: 'SRC-202611300025', url: 'https://wsvn.com/news/us-world/iran-threatens-economic-crisis/', means: 'This is defiance, not an admission. He accepted that prices have risen and blamed the United States.' }
+    ],
+    otherSide: ['The US Treasury says its sanctions have halted Iran’s oil trade and sunk its currency. That is Washington describing its own campaign, so read it as a claim.', ['SRC-202612030001']],
+    charts: [
+      { title: 'How much more things cost than a year earlier', meaning: 'Something that cost 100 a year earlier cost about 186 in November. Food had already more than doubled by July.', unit: 'Price rise over 12 months', max: 140,
+        rows: [['All prices, July', 66, '66%'], ['Food, July', 128, '128%'], ['All prices, October', 70, 'more than 70%'], ['All prices, November', 86, '86%']],
+        note: 'July and October are Reuters reporting. November is Iran’s central bank, as reported by the Financial Times. No food figure for November is on record.', sources: ['SRC-62CEDAA21545', 'SRC-A2105A000010', 'SRC-202611300009'] },
+      { title: 'What the same pay still buys', meaning: 'If your pay stayed the same, it would buy a little over half of what it bought a year earlier. For food alone it would buy less than half.', unit: 'Share of last year’s shopping', max: 100,
+        rows: [['A year earlier', 100, '100%'], ['All prices, July', 60.2, '60%'], ['Food, July', 43.9, '44%'], ['All prices, November', 53.8, '54%']],
+        note: 'The Guide worked this out from the price rises above, for pay that did not change. It is not a measure of real wages, which are not on record.', sources: ['SRC-62CEDAA21545', 'SRC-202611300009'] },
+      { title: 'How many rials one US dollar costs', meaning: 'Iran’s money has lost more than half its value against the dollar in a year. Anything bought from abroad costs far more.', unit: 'Rials for one dollar, street rate', max: 3200000,
+        rows: [['October 2025', 1344000, 'less than 1.34 million'], ['3 October 2026', 2688000, '2.69 million'], ['30 November 2026', 3000000, 'about 3 million']],
+        note: 'The 2025 bar is a ceiling worked out from Reuters’ statement that the rial lost more than half its value in a year.', sources: ['SRC-A2105A000010', 'SRC-202611300009'] },
+      { title: 'How much Iranian oil reaches China', meaning: 'China buys less than half as much Iranian oil as it did last year. Iran shipped no new crude in September, so what still arrives was already at sea.', unit: 'Barrels a day', max: 1500000,
+        rows: [['2025 average', 1400000, '1.4 million'], ['1 to 21 August 2026', 534000, '534,000'], ['September 2026', 590000, '590,000']],
+        note: 'These are arrivals in China, not new exports. Ship tracking recorded no crude exports from Iran in September.', sources: ['SRC-9016A9DDF69F', 'SRC-A2106A000003', 'SRC-A2106A000001'] }
+    ]
+  });
+
+  function plainBarChart(host, context, chart) {
+    const figure = add(host, 'figure', 'fin-chart'); add(figure, 'h3', '', chart.title);
+    const note = add(figure, 'p', 'plain-meaning'); add(note, 'strong', '', 'What this means'); note.append(chart.meaning);
+    add(figure, 'p', 'fin-unit', chart.unit);
+    const list = add(figure, 'dl', 'fin-rows');
+    chart.rows.forEach(([label, value, shown]) => {
+      const row = add(list, 'div', 'fin-row'); add(row, 'dt', '', label);
+      const cell = add(row, 'dd', ''); const track = add(cell, 'span', 'fin-track'); track.setAttribute('aria-hidden', 'true');
+      add(track, 'span', 'fin-bar').style?.setProperty?.('--share', `${(value / chart.max * 100).toFixed(2)}%`);
+      add(cell, 'strong', '', shown);
+    });
+    add(figure, 'figcaption', '', chart.note); evidence(figure, context, { source_ids: chart.sources }, 'Sources for this chart');
+  }
+
+  function economyFinding(article, context) {
+    const host = section(article, 'Iran’s economy in plain words'); addClass(host, 'economy-finding');
+    add(host, 'p', 'finding-lead', ECONOMY_FINDING.lead); evidence(host, context, { source_ids: ECONOMY_FINDING.leadSources }, 'Sources for this summary');
+    const parts = add(host, 'div', 'finding-parts');
+    ECONOMY_FINDING.parts.forEach(([title, body, sources]) => { const part = add(parts, 'article', ''); add(part, 'h3', '', title); add(part, 'p', '', body); if (sources.length) evidence(part, context, { source_ids: sources }); });
+    const words = section(article, 'In their own words'); addClass(words, 'economy-finding');
+    add(words, 'p', 'lead-copy', 'Iranian officials rarely say plainly how bad things are. These are the clearest statements in the sources the Guide already cites.');
+    const list = add(words, 'ul', 'said-list');
+    ECONOMY_FINDING.said.forEach(item => {
+      const figure = add(add(list, 'li', ''), 'figure', 'said'); add(figure, 'blockquote', '', `“${item.words}”`);
+      const caption = add(figure, 'figcaption', ''); add(caption, 'strong', '', item.who); caption.append(`, ${item.role}. ${item.when}. `);
+      const link = add(caption, 'a', '', item.outlet); link.href = item.url; link.rel = 'noopener noreferrer';
+      add(figure, 'p', '', item.means);
+    });
+    const other = add(words, 'aside', 'scope-note'); add(other, 'strong', '', 'What the other side claims'); add(other, 'p', '', ECONOMY_FINDING.otherSide[0]); evidence(other, context, { source_ids: ECONOMY_FINDING.otherSide[1] });
+    const figures = section(article, 'The figures behind it'); addClass(figures, 'economy-finding');
+    ECONOMY_FINDING.charts.forEach(chart => plainBarChart(figures, context, chart));
+    host.after(words); words.after(figures);
+    // The forecast controls belong beside the forecast they switch, not above the page title.
+    const controls = article.querySelector('.economic-analytic-selector'), revision = article.querySelector('.economic-forecast-revision');
+    if (controls && revision) revision.before(controls);
+  }
+
   function economy(article, context) {
     intro(article,'Iran and the Gulf are under severe wartime economic pressure. The current picture comes from sanctions, trade and oil-flow evidence, damaged energy infrastructure, freight costs and shipping disruption—not one forecast chart.');
     const s=section(article,'Current economic condition','Financial sanctions, restricted trade and disrupted shipping continue to put pressure on Iran and the Gulf.'),g=add(s,'div','orientation-grid');
@@ -1213,6 +1312,8 @@
     if(k==='evidence.claims')claimChecks(article); if(k==='evidence.information')information(stage,article,route); if(k==='evidence.web_of_lies')webOfLiesCollection(article,route); if(k==='evidence.sources')sourceLibrary(article); if(k==='evidence.archive')archive(article);
     addRecentAcceptedEvidence(article,context,k);
     addRecentFuturesComparison(article,context,k);
+    if(k==='hormuz.economy')economyFinding(article,context);
+    addPlainMeanings(article,k);
     // Preserve the approved overview order: current state, opening context, latest evidence.
     // The road-to-war graphic extends the original historical section in place.
     connectMappedCards(article,k);
@@ -1391,10 +1492,15 @@
       }
     };
     const onHashChange=()=>stageRoute(true,false);win?.addEventListener?.('hashchange',onHashChange);let initialRoute;
+    // Charts and maps are drawn in the theme's colors, so a theme change draws the page again in place.
+    const deviceTheme=win?.matchMedia?.('(prefers-color-scheme: dark)');
+    const onTheme=()=>{if(destroyed)return;const y=Number(win?.scrollY)||0,button=doc.activeElement?.classList?.contains?.('theme-toggle');stageRoute(false,false);win?.scrollTo?.({top:y,behavior:'instant'});if(button)rootElement.querySelector?.('.theme-toggle')?.focus?.({preventScroll:true});};
+    win?.addEventListener?.('guidethemechange',onTheme);deviceTheme?.addEventListener?.('change',onTheme);
     try{initialRoute=stageRoute(false,false);}catch(error){win?.removeEventListener?.('hashchange',onHashChange);throw error;}
-    const controller=Object.freeze({render:()=>stageRoute(false,true),current:()=>baseRuntime.parseRoute(win.location&&win.location.hash),services:()=>currentServices,destroy:()=>{destroyed=true;disposeSectionTracking();win?.removeEventListener?.('hashchange',onHashChange);},initialRoute});
+    const controller=Object.freeze({render:()=>stageRoute(false,true),current:()=>baseRuntime.parseRoute(win.location&&win.location.hash),services:()=>currentServices,destroy:()=>{destroyed=true;disposeSectionTracking();win?.removeEventListener?.('hashchange',onHashChange);win?.removeEventListener?.('guidethemechange',onTheme);deviceTheme?.removeEventListener?.('change',onTheme);},initialRoute});
+    const firstApp=rootElement.querySelector?.('.atlas-app');if(firstApp?.dataset)firstApp.dataset.brandReveal='once';
     rootElement.__atlasRouteController=controller;return controller;
   }
 
-  return Object.freeze({...base,mount,READER_REGISTRY_VERSION:VERSION,ReaderRegistryError,validateFinalizedStage});
+  return Object.freeze({...base,mount,PLAIN_MEANING,ECONOMY_FINDING,READER_REGISTRY_VERSION:VERSION,ReaderRegistryError,validateFinalizedStage});
 }));

@@ -115,7 +115,7 @@ def validate_repository(root: Path) -> dict[str, int]:
         raise RuntimeInventoryError("current source roles must be unique and complete")
     bootstrap = (manifest.get("neutral_bootstrap") or {}).get("asset") or {}
     release_assets = (manifest.get("application") or {}).get("assets") or []
-    release_by_role = {asset.get("role"): asset.get("source_path") for asset in release_assets if asset.get("role") not in {"evidence_image", "state_flag"}}
+    release_by_role = {asset.get("role"): asset.get("source_path") for asset in release_assets if asset.get("role") not in {"evidence_image", "font", "state_flag"}}
     release_by_role[bootstrap.get("role")] = bootstrap.get("source_path")
     if release_by_role != current_by_role:
         raise RuntimeInventoryError(f"signed release source roles differ from the current inventory: {release_by_role}")
@@ -130,7 +130,7 @@ def validate_repository(root: Path) -> dict[str, int]:
     current_package_support = set(inventory.get("current_package_support") or [])
     classified_support = archive_assets | current_package_support
     support_actual = set()
-    for pattern in ("assets/flags/*", "assets/icons/*", "legacy/*", "vendor/leaflet/**/*", "vendor/mermaid/**/*", "vendor/cytoscape/**/*", "vendor/maplibre/**/*", "vendor/echarts/**/*"):
+    for pattern in ("assets/flags/*", "assets/fonts/*", "assets/icons/*", "legacy/*", "vendor/leaflet/**/*", "vendor/mermaid/**/*", "vendor/cytoscape/**/*", "vendor/maplibre/**/*", "vendor/echarts/**/*"):
         support_actual |= files_under(root, pattern)
     support_current = {path for path in current_paths if path.startswith("vendor/")}
     require_exact(support_actual, classified_support | support_current, "presentation support asset")
@@ -191,6 +191,13 @@ def validate_repository(root: Path) -> dict[str, int]:
     if flag_sources != flag_files or not flag_sources <= current_package_support:
         raise RuntimeInventoryError(
             f"state-flag source accounting mismatch; signed={sorted(flag_sources)}; present={sorted(flag_files)}"
+        )
+
+    font_sources = {asset.get("source_path") for asset in release_assets if asset.get("role") == "font"}
+    font_files = files_under(root, "assets/fonts/*.woff")
+    if font_sources != font_files or not font_sources <= current_package_support:
+        raise RuntimeInventoryError(
+            f"font source accounting mismatch; signed={sorted(font_sources)}; present={sorted(font_files)}"
         )
 
     return {
