@@ -236,7 +236,8 @@ function assertStaticBoundary() {
         await setRoute(cdp, route.key);
       }
       const surface = await cdp.eval(publicSurfaceExpression('main'));
-      const tokens = [...new Set(surface.match(MACHINE_PATTERN) || [])];
+      // A public account handle such as @Name_Here is the account's real name, not a machine label.
+      const tokens = [...new Set(surface.replace(/@\w+/g, '').match(MACHINE_PATTERN) || [])];
       const acceptedWolMachineLabels = route.key === 'evidence.web_of_lies'
         ? new Set(['AMPLIFIES_BULLSHIT', 'SELF_AMPLIFICATION', 'EXTERNAL_AMPLIFICATION'])
         : new Set();

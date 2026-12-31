@@ -313,7 +313,8 @@ async function route(cdp, hash, key) {
           outcome: normalize(section.querySelector('.claim-finding p:last-child')?.textContent),
           unresolved: [...section.querySelectorAll('.unresolved-box li')].map(node => normalize(node.textContent)),
           supporting: [...section.querySelectorAll('.support-column li')].map(node => normalize(node.textContent)),
-          contrary: [...section.querySelectorAll('.contrary-column li')].map(node => normalize(node.textContent))
+          contrary: [...section.querySelectorAll('.contrary-column li')].map(node => node.dataset.recordId || normalize(node.textContent)),
+          rawRecordNumbers: [...section.querySelectorAll('li')].filter(node => /^(EV|PRE)-/.test(node.textContent)).length
         }))
       };
     })()`);
@@ -326,6 +327,8 @@ async function route(cdp, hash, key) {
       const supporting = Array.isArray(claim.evidence_supporting_claim) && claim.evidence_supporting_claim.length
         ? claim.evidence_supporting_claim.map(value => String(value).trim())
         : ['No supporting evidence is recorded in this case file.'];
+      assert.equal(actual.rawRecordNumbers, 0, `Claim Checks shows a bare record number at record ${index + 1}`);
+      assert.notEqual(actual.verdict, 'Unknown', `Claim Checks hides the recorded finding at record ${index + 1}`);
       assert.equal(actual.title, String(claim.claim || '').trim(), `Claim Checks title/order changed at record ${index + 1}`);
       assert.equal(actual.outcome, String(claim.what_actually_happened || '').trim(), `Claim Checks outcome changed at record ${index + 1}`);
       assert.deepEqual(actual.unresolved, (claim.unresolved_questions || []).map(value => String(value).trim()), `Claim Checks unresolved list changed at record ${index + 1}`);
@@ -502,7 +505,7 @@ async function route(cdp, hash, key) {
         return {
           visible,
           labels,
-          machine: [...new Set((visible + ' ' + labels).match(/\\b[A-Za-z][A-Za-z0-9]*(?:_[A-Za-z0-9]+)+\\b/g) || [])],
+          machine: [...new Set((visible + ' ' + labels).replace(/@\\w+/g, '').match(/\\b[A-Za-z][A-Za-z0-9]*(?:_[A-Za-z0-9]+)+\\b/g) || [])],
           internal: ['Do not add the headline categories', 'No machine-readable footprint/damage polygons were supplied', 'Do not create polygons or percentages from prose'].filter(phrase => visible.includes(phrase))
         };
       })()`);

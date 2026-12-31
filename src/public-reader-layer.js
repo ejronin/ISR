@@ -673,6 +673,99 @@
     return kicker;
   }
 
+  // How far each statement sits from the evidence. The finding decides the distance; nothing here is a new judgment.
+  const DRIFT_STEPS = { supported: 0, 'partly-true': 1, 'partly-supported': 1, misleading: 2, false: 3, 'likely-lie': 3, lie: 3 };
+  const DRIFT_NAMES = ['Matches the evidence', 'Partly true', 'Misleading', 'False'];
+  const DRIFT_FROM = '2026-01-29';
+
+  function driftDate(record) {
+    const value = text(record && record.statement_time && record.statement_time.date) || text(record && record.event_time);
+    return /^2026-\d{2}-\d{2}/.test(value) ? { day: value.slice(0, 10), exact: value.length === 10 } : /^2026-\d{2}/.test(value) ? { day: `${value.slice(0, 7)}-01`, exact: false } : null;
+  }
+
+  function driftStatements(chain) {
+    const seen = new Set();
+    return asArray(chain && chain.proposition_records).map(record => {
+      const finding = publicAdjudication(record); const when = driftDate(record);
+      return { record, finding, when, step: Object.prototype.hasOwnProperty.call(DRIFT_STEPS, finding.key) ? DRIFT_STEPS[finding.key] : null, claim: recordProposition(record), actor: cleanPublicText(record.actor || 'Speaker not named') };
+    }).filter(row => { const key = `${row.claim.toLowerCase()}|${row.actor}|${row.when && row.when.day}`; if (seen.has(key)) return false; seen.add(key); return true; })
+      .sort((a, b) => (a.when ? a.when.day : '9').localeCompare(b.when ? b.when.day : '9') || (a.step === null ? 9 : a.step) - (b.step === null ? 9 : b.step));
+  }
+
+  function driftSvg(host, name, attributes) {
+    const node = host.ownerDocument.createElementNS('http://www.w3.org/2000/svg', name); Object.entries(attributes || {}).forEach(([key, value]) => node.setAttribute(key, String(value))); host.append(node); return node;
+  }
+
+  // One line is the evidence. One line is the story, in the order it was told.
+  function driftTrace(host, statements) {
+    const placed = statements.filter(row => row.step !== null); const width = 340; const base0 = 62; const gap = statements.length > 1 ? Math.min(34, (width - 24) / (statements.length - 1)) : 0;
+    const svg = driftSvg(host, 'svg', { viewBox: `0 0 ${width} 86`, class: 'drift-trace', role: 'img', 'aria-label': `${placed.filter(row => row.step === 0).length} statements match the evidence, ${placed.filter(row => row.step > 0).length} depart from it, ${statements.length - placed.length} are not settled.` });
+    driftSvg(svg, 'path', { d: `M2 ${base0}H${width - 2}`, class: 'drift-evidence' });
+    const at = statements.map((row, index) => ({ row, x: 12 + index * gap, y: row.step === null ? base0 + 15 : base0 - row.step * 18 }));
+    const path = at.filter(point => point.row.step !== null); if (path.length > 1) driftSvg(svg, 'path', { d: `M${path.map(point => `${point.x.toFixed(1)} ${point.y}`).join('L')}`, class: 'drift-story' });
+    at.forEach(({ row, x, y }) => driftSvg(svg, 'circle', { cx: x.toFixed(1), cy: y, r: gap && gap < 13 ? 4 : 6, class: row.step === null ? 'is-open' : row.step === 0 ? 'is-true' : 'is-off' }));
+  }
+
+  function claimDrift(article, context, chains, requestedCaseId, before) {
+    const story = base.StoryVisual; if (!story) return;
+    const stories = chains.filter(chain => chain && chain.public_include_in_accusation_count !== false).map(chain => ({ chain, id: text(chain.chain_id || chain.narrative_family_id), statements: driftStatements(chain) }))
+      .filter(row => row.statements.length && (!requestedCaseId || row.id === requestedCaseId))
+      .map(row => { const exact = row.statements.find(item => item.when && item.when.exact); const any = row.statements.find(item => item.when); return { ...row, start: exact && any && exact.when.day.slice(0, 7) === any.when.day.slice(0, 7) ? exact.when : any ? any.when : null }; })
+      .sort((a, b) => (a.start ? a.start.day : '9').localeCompare(b.start ? b.start.day : '9'));
+    if (!stories.length) return;
+    const section = el(article.ownerDocument, 'section', 'content-section claim-drift'); article.insertBefore(section, before); section.id = 'claims-against-evidence';
+    append(section, 'h2', '', requestedCaseId ? 'What was said, against the evidence' : 'What they said, against what happened');
+    const all = stories.flatMap(row => row.statements.map(statement => ({ ...statement, story: row })));
+
+    if (!requestedCaseId) {
+      const off = all.filter(row => row.step > 0).length; const on = all.filter(row => row.step === 0).length;
+      const frame = story.storyFrame(section, 'How far each statement was from the evidence', `Of ${all.length} statements checked, ${on} match the evidence and ${off} depart from it. The other ${all.length - on - off} are not settled. These are statements the Guide chose to check, so this is not a score for everything a side said.`, 'drift');
+      const last = all.map(row => row.when && row.when.day).filter(Boolean).sort().pop(); const low = story.dayNumber(DRIFT_FROM); const weeks = Math.ceil((story.dayNumber(last) + 1 - low) / 7); const slot = 22; const left = 210; const width = left + weeks * slot + 8;
+      const cells = new Map(); all.forEach(row => { if (!row.when) return; const week = Math.max(0, Math.floor((story.dayNumber(row.when.day) - low) / 7)); const key = `${row.step === null ? 'open' : row.step}|${week}`; if (!cells.has(key)) cells.set(key, []); cells.get(key).push(row); });
+      const tall = lane => Math.max(1, ...[...cells].filter(([key]) => key.startsWith(`${lane}|`)).map(([, rows]) => Math.ceil(rows.length / 2))) * 11 + 18;
+      const lanes = [[3, DRIFT_NAMES[3]], [2, DRIFT_NAMES[2]], [1, DRIFT_NAMES[1]], [0, DRIFT_NAMES[0]], ['open', 'Not settled']]; const height = lanes.reduce((sum, [lane]) => sum + tall(lane), 0) + 64;
+      const scroll = append(frame, 'div', 'drift-scroll'); scroll.tabIndex = 0; scroll.setAttribute('role', 'group'); scroll.setAttribute('aria-label', 'Chart of statements by week. The same statements are listed below it in date order.');
+      const svg = driftSvg(scroll, 'svg', { viewBox: `0 0 ${width} ${height}`, class: 'drift-chart', role: 'img', 'aria-label': lanes.map(([lane, name]) => `${name}: ${all.filter(row => (row.step === null ? 'open' : row.step) === lane).length}`).join('. ') });
+      const war = left + (story.dayNumber('2026-02-28') - low) / 7 * slot; driftSvg(svg, 'rect', { x: left, y: 0, width: war - left, height: height - 30, class: 'drift-before' });
+      const beforeLabel = driftSvg(svg, 'text', { x: left + 6, y: 18, class: 'drift-small' }); beforeLabel.textContent = 'Before war'; let y = 26;
+      lanes.forEach(([lane, name]) => {
+        const size = tall(lane); y += size; const label = driftSvg(svg, 'text', { x: 0, y: y - 5, class: `drift-lane${lane === 0 ? ' is-evidence' : ''}` }); label.textContent = name;
+        driftSvg(svg, 'path', { d: `M0 ${y}H${width}`, class: lane === 0 ? 'drift-evidence' : 'drift-rule' });
+        cells.forEach((rows, key) => { const [where, week] = key.split('|'); if (where !== String(lane)) return; rows.forEach((row, index) => { const mark = driftSvg(svg, 'rect', { x: left + Number(week) * slot + (index % 2) * 10 + 1, y: y - 11 - Math.floor(index / 2) * 11, width: 8.5, height: 8.5, class: lane === 'open' ? 'is-open' : lane === 0 ? 'is-true' : 'is-off' }); const title = driftSvg(mark, 'title'); title.textContent = `${row.actor}: ${row.claim} ${row.finding.label}.`; }); });
+        if (lane === 0) y += 8;
+      });
+      ['02', '03', '04', '05', '06', '07', '08', '09', '10', '11'].forEach((month, index) => { const x = left + (story.dayNumber(`2026-${month}-01`) - low) / 7 * slot; driftSvg(svg, 'path', { d: `M${x} 26V${height - 22}`, class: 'drift-month' }); const label = driftSvg(svg, 'text', { x: x + 3, y: height - 6, class: 'drift-small' }); label.textContent = ['Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'][index]; });
+      const undated = all.filter(row => !row.when).length; append(frame, 'p', 'chart-hint', `One square is one statement, in the week it was made. The solid line is the evidence.${undated ? ` ${undated} statements have no recorded date and are only in the list.` : ''}`);
+      append(section, 'h3', '', 'Every story, in the order it began'); story.runUp(section, context, 'The first claim the Guide checked is from February 28. This is what came before it: threats to shipping, a warning, and talks that did not finish.');
+    }
+
+    let month = ''; const list = append(section, 'div', 'drift-stories');
+    stories.forEach(row => {
+      const label = row.start ? new Date(`${row.start.day}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', timeZone: 'UTC' }) : 'Date not recorded';
+      if (label !== month && !requestedCaseId) { month = label; append(list, 'h4', 'drift-month-name', label); }
+      const card = append(list, 'details', 'drift-story-card'); card.dataset.driftCase = row.id; const summary = append(card, 'summary');
+      const words = append(summary, 'span', 'drift-story-words'); append(words, 'strong', '', cleanPublicText(row.chain.public_title || row.chain.title || row.chain.reader_title || row.statements[0].claim));
+      const off = row.statements.filter(item => item.step > 0).length; const on = row.statements.filter(item => item.step === 0).length; const open = row.statements.length - on - off;
+      append(words, 'span', '', [on && `${on} match${on === 1 ? 'es' : ''} the evidence`, off && `${off} depart${off === 1 ? 's' : ''} from it`, open && `${open} not settled`].filter(Boolean).join(', '));
+      driftTrace(summary, row.statements);
+      let filled = false; const fill = () => {
+        if (filled) return; filled = true;
+        const heads = append(card, 'div', 'drift-heads'); heads.setAttribute('aria-hidden', 'true'); ['', 'What was said', 'What the evidence shows'].forEach(value => append(heads, 'span', '', value));
+        const steps = append(card, 'ol', 'drift-steps');
+        row.statements.forEach(item => {
+          const step = append(steps, 'li', `drift-step is-${item.step === null ? 'open' : item.step === 0 ? 'true' : 'off'}`);
+          const date = append(step, 'p', 'drift-when'); if (item.when && item.when.exact) append(date, 'time', '', story.dayName(item.when.day)).dateTime = item.when.day; else append(date, 'span', '', item.when ? 'Day not recorded' : 'No date'); append(date, 'strong', '', item.finding.label);
+          const said = append(step, 'div', 'drift-said'); append(said, 'span', 'drift-tag', item.record.actor_role === 'CORRECTOR' ? 'Correction' : 'Said'); append(said, 'p', '', item.claim); append(said, 'small', '', item.actor);
+          const shows = append(step, 'div', 'drift-shows'); append(shows, 'span', 'drift-tag', 'Evidence'); const facts = howWeKnow(item.record, item.finding).filter(value => value.toLowerCase() !== item.claim.toLowerCase()).slice(0, 2);
+          if (facts.length) facts.forEach(value => append(shows, 'p', '', value)); else append(shows, 'p', '', 'The record gives a finding and no further explanation.');
+          addDeferredEvidence(shows, context, [item.record], 'Sources');
+        });
+        if (row.id && !requestedCaseId) { const link = append(append(card, 'p', 'drift-links'), 'a', 'inline-route-link', 'Open the full case'); link.href = base.routeHref('evidence.information', { case: row.id }); }
+      };
+      card.addEventListener('toggle', () => { if (card.open) fill(); }); if (requestedCaseId) { fill(); card.open = true; }
+    });
+  }
+
   function rebuildLieLedger(article, context) {
     const payload = base.modelData(context.model, 'gate3.lie_ledger') || {};
     const chains = asArray(payload.records).length ? asArray(payload.records) : base.recordArray(payload);
@@ -687,6 +780,7 @@
 
     const section = append(article, 'section', 'content-section reader-lie-ledger');
     section.dataset.readerLieLedger = VERSION;
+    claimDrift(article, context, chains, requestedCaseId, section);
     append(section, 'h2', '', 'Lie Ledger');
     append(section, 'p', 'section-note reader-ledger-lead', 'Each card shows the claim, the finding, what happened and the evidence.');
 

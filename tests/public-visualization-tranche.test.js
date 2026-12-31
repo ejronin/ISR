@@ -51,8 +51,8 @@ assert(!/https?:\/\//.test(renderer.replace(/https:\/\/ejronin\.github\.io\/ISR\
 
 const ia = text('js/public-ia.js');
 const readerRegistry = text('src/public-reader-registry.js');
-for (const mode of ['FULL NETWORK', 'DIRECT CONNECTIONS', 'TRACE PROPAGATION']) assert(ia.includes(mode), `WOL mode missing: ${mode}`);
-assert.match(ia, /opacity': 0\.12/);
+for (const mode of ['Every story', 'One source, story by story', 'How fast it spread']) assert(ia.includes(mode), `WOL mode missing: ${mode}`);
+assert.match(ia, /function handoverBoard\(/);
 assert.match(ia, /prefers-reduced-motion: reduce/);
 assert.match(ia, /cameraModes: \['theater', 'gulf', 'hormuz'\]/);
 assert.match(ia, /data\.propagation_graph|propagation_graph/);
@@ -62,7 +62,7 @@ assert.match(renderer, /loadECharts/);
 assert.match(renderer, /createEventDensity/);
 assert.match(renderer, /createCategoryBars/);
 assert.match(readerRegistry, /PROTECTED BASELINE/);
-assert.match(readerRegistry, /HIT ≠ DAMAGED ≠ DESTROYED ≠ INEFFECTIVE/);
+assert.match(readerRegistry, /Hit, damaged, destroyed and out of action are four different things/);
 
 const csp = text('templates/public-index.html');
 assert.match(csp, /worker-src 'self'/);

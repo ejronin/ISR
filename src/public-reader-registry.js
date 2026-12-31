@@ -236,7 +236,7 @@
     const renderer = root && root.AtlasVisualizationRenderer;
     if (renderer && typeof renderer.createCategoryBars === 'function') {
       panel.append(renderer.createCategoryBars(context,{
-        typeLabel:'OIL FUTURES · USD PER BARREL',title:'Reported futures settlements · ' + date,
+        typeLabel:'Oil futures, U.S. dollars a barrel',title:'Reported futures settlements · ' + date,
         description:'Source-reported market settlements in USD per barrel. Two benchmarks, one trading date; these are not estimates of Iranian exports or cargo losses.',
         rows:barRows,key:'recent-accepted-oil-futures',valuesLabel:'USD per barrel',
         tableCaption:'Latest two reported futures settlements',categoryLabel:'Benchmark',
@@ -404,7 +404,10 @@
     s.dataset.roadToWar = 'accepted-chronology';
     add(s, 'p', 'lead-copy', 'The road to war: nuclear safeguards disputes, Iranian maritime threats, diplomatic negotiations and the opening of military operations.');
     add(s, 'p', 'section-note', 'Iranian threats to commercial navigation preceded the war. Nuclear safeguards disputes remained unresolved, negotiations produced no final agreement, and open warfare began on February 28.');
-    const chain = add(s, 'ol', 'road-to-war-chain');
+    base.StoryVisual?.runUp(s, context);
+    const chainHost = existing ? s : add(s, 'details', 'road-to-war-full');
+    if (!existing) add(chainHost, 'summary', '', 'Read every step since 2018, with its evidence');
+    const chain = add(chainHost, 'ol', 'road-to-war-chain');
     for (const phase of ROAD_TO_WAR) {
       const rows = phase.ids.map(id => accepted.get(id)).filter(Boolean);
       if (!rows.length) continue;
@@ -451,11 +454,11 @@
       evidence(host, context, { source_ids: selected.flatMap(item => item.source_ids || item.event?.source_ids || []) }, 'Sources behind this account');
     };
     const g=add(s,'div','record-list');
-    const earlier=card(g,'What Iran said it would achieve','Iran talked about controlling Hormuz, deciding who could pass and charging ships for passage. It demanded that others accept its conditions before shipping and negotiations returned to normal.','ORIGINAL OBJECTIVE');
+    const earlier=card(g,'What Iran said it would achieve','Iran talked about controlling Hormuz, deciding who could pass and charging ships for passage. It demanded that others accept its conditions before shipping and negotiations returned to normal.','Original goal');
     eventEvidence(earlier, ['EV-20260805-001','EV-20260822-001','G3-IRAN-HORMUZ-RESTRICTED-ZONE-20260907','G3-IRAN-HORMUZ-SEQUENCING-20260920']);
-    const offer=card(g,'What Iran is asking for now','After Washington rejected Iran’s September 26 proposal, Tehran continued seeking an end to the U.S. port blockade and relief from oil sanctions. Qatar returned on October 30 to explore a deal, but Iran rejected the latest ideas and Washington wants nuclear issues addressed from the start. Saudi Arabia continues opposing Iranian passage tolls. No agreement has been signed.','CURRENT RESULT');
+    const offer=card(g,'What Iran is asking for now','After Washington rejected Iran’s September 26 proposal, Tehran continued seeking an end to the U.S. port blockade and relief from oil sanctions. Qatar returned on October 30 to explore a deal, but Iran rejected the latest ideas and Washington wants nuclear issues addressed from the start. Saudi Arabia continues opposing Iranian passage tolls. No agreement has been signed.','Current result');
     eventEvidence(offer, ['G3-IRAN-HORMUZ-REOPENING-OFFER-20260922','G3-IRAN-SEVEN-DAY-HORMUZ-PROPOSAL-20260925','G3-TRUMP-REJECTS-IRAN-PROPOSAL-20260926','G3-OMAN-IRAN-HORMUZ-MEETING-20260926','EVT-20261018-IRAN-HORMUZ-SEVEN-CONDITION-OFFER']);
-    const result=card(g,'Iran has not made others accept its terms','Iran has not established the permanent control over Hormuz it sought or forced the United States to accept its terms. Gulf states have not accepted Iranian control of regional shipping. Saudi Arabia is publicly calling for the prewar system to return, without Iranian fees or tolls. Iran is asking for the pressure against it to end.','WHY THIS FALLS SHORT');
+    const result=card(g,'Iran has not made others accept its terms','Iran has not established the permanent control over Hormuz it sought or forced the United States to accept its terms. Gulf states have not accepted Iranian control of regional shipping. Saudi Arabia is publicly calling for the prewar system to return, without Iranian fees or tolls. Iran is asking for the pressure against it to end.','Why this falls short');
     eventEvidence(result, ['G3-ARAB-LEAGUE-HORMUZ-POSITION-20260908','G3-SAUDI-UNGA-NAVIGATION-NO-TOLLS-20260926','G3-TRUMP-REJECTS-IRAN-PROPOSAL-20260926']);
     routeLink(s,'hormuz.talks','Follow the Hormuz talks');
 
@@ -504,13 +507,16 @@
     const summary=article.querySelector('.timeline-period-summary');
     if(summary) addClass(summary,'guide-summary-strip');
     const s=section(article,'Conflict phases','The phase guide is orientation, not a replacement for the exhaustive chronology.'), g=add(s,'div','orientation-grid');
-    card(g,'Opening strikes and regional expansion','Direct attacks quickly spread across bases, air-defense sites, maritime routes and aligned armed groups.','FEB–MAR');
-    card(g,'Sustained strikes and mounting losses','Repeated strikes, interceptions and infrastructure damage accumulated through the spring and summer.','SPRING–SUMMER');
-    card(g,'Hormuz coercion and interim bargain','Iran used maritime disruption as leverage; the June MOU temporarily structured behavior but did not become a final settlement.','JUNE–AUGUST');
-    card(g,'Renewed pressure and regional spillover','By September, Hormuz remained badly disrupted, Yemen fighting intensified, Saudi energy infrastructure was hit and talks were unsettled.','SEPTEMBER');
+    card(g,'Opening strikes and regional expansion','Direct attacks quickly spread across bases, air-defense sites, maritime routes and aligned armed groups.','February to March');
+    card(g,'Sustained strikes and mounting losses','Repeated strikes, interceptions and infrastructure damage accumulated through the spring and summer.','Spring and summer');
+    card(g,'Hormuz coercion and interim bargain','Iran used maritime disruption as leverage; the June MOU temporarily structured behavior but did not become a final settlement.','June to August');
+    card(g,'Renewed pressure and regional spillover','By September, Hormuz remained badly disrupted, Yemen fighting intensified, Saudi energy infrastructure was hit and talks were unsettled.','September');
     const topics=article.querySelector('.story-topics'), days=[...article.querySelectorAll('.timeline-density-bin')];
     if(topics&&days.length&&base.StoryVisual) topics.prepend(base.StoryVisual.phaseBands(topics,days[0].dataset.start,days.at(-1).dataset.end,[['Opening strikes','February to March','2026-02-28','2026-03-31'],['Sustained strikes','Spring to summer','2026-04-01','2026-08-31'],['Hormuz and the interim deal','June to August','2026-06-01','2026-08-31'],['Renewed pressure','September','2026-09-01','2026-09-30']]));
     roadToWar(article, context);
+    // The page is read in date order, so the weeks before the war come before the war.
+    const before=article.querySelector('[data-road-to-war]'), first=article.querySelector('.page-intro');
+    if(before&&first) first.after(before);
   }
 
   function chronology(article) {
@@ -533,16 +539,16 @@
     const summary=section(article,'Current campaign results','Recent fighting changed infrastructure and geography, while several attribution and operating-status questions remain open.');
     addClass(summary,'guide-summary-strip');
     const g=add(summary,'div','orientation-grid');
-    card(g,'Saudi East-West pipeline','The Sep. 11 attack damaged three pumping stations. The line has since restarted and is carrying material bypass volume: Saudi Arabia said 5.8 million barrels had been pumped by Oct. 6, while Reuters reported roughly 4 million bpd was being rerouted toward Yanbu. Full 7 million bpd capacity is not established.','DAMAGED / OPERATING');
-    card(g,'Bab el-Mandeb coast','Saudi-backed Yemeni forces remain on the offensive around Dhubab and the hills east of the coastal plain, but Reuters reported that the earlier claim of reaching Mocha was premature. The Houthis dispute the government gains and retain long-range strike capability, including the Oct. 7 attack on Aden airport and missiles Saudi Arabia said it intercepted toward Riyadh and Khamis Mushait.','COUNTEROFFENSIVE / CONTESTED');
-    card(g,'Threat activity is not damage','Saudi alerts and Houthi launch claims establish threat activity. Additional successful impacts require separate damage evidence.','EVIDENCE BOUNDARY');
+    card(g,'Saudi East-West pipeline','The Sep. 11 attack damaged three pumping stations. The line has since restarted and is carrying material bypass volume: Saudi Arabia said 5.8 million barrels had been pumped by Oct. 6, while Reuters reported roughly 4 million bpd was being rerouted toward Yanbu. Full 7 million bpd capacity is not established.','Damaged, operating');
+    card(g,'Bab el-Mandeb coast','Saudi-backed Yemeni forces remain on the offensive around Dhubab and the hills east of the coastal plain, but Reuters reported that the earlier claim of reaching Mocha was premature. The Houthis dispute the government gains and retain long-range strike capability, including the Oct. 7 attack on Aden airport and missiles Saudi Arabia said it intercepted toward Riyadh and Khamis Mushait.','Counteroffensive, contested');
+    card(g,'Threat activity is not damage','Saudi alerts and Houthi launch claims establish threat activity. Additional successful impacts require separate damage evidence.','Limit of the evidence');
     const pressureNote=add(summary,'aside','scope-note');
     add(pressureNote,'strong','','Where Iran is applying pressure');
     add(pressureNote,'p','','In the latest accepted October record, merchant shipping near Hormuz has become a prominent pressure point. The attacks have increased trade and insurance costs. U.S. forces remain engaged, and Iran retains strike capabilities.');
     routeLink(summary,'military.facilities','See authoritative facility status');
 
     const guard=article.querySelector('.guide-phase1-campaign-guardrail')||add(summary,'aside','scope-note guide-phase1-campaign-guardrail');
-    if(!guard.querySelector('strong')) add(guard,'strong','','HIT ≠ DAMAGED ≠ DESTROYED ≠ INEFFECTIVE');
+    if(!guard.querySelector('strong')) add(guard,'strong','','Hit, damaged, destroyed and out of action are four different things');
     if(!guard.querySelector('p')) add(guard,'p','','The record separates damage, operational effects, and military outcomes.');
 
     const coverage=findSection(article,/^At a glance$/i);
@@ -635,9 +641,9 @@
     const s=section(article,'No single reliable total','There is no reliable single number covering every side and every kind of equipment loss. Only matching, non-duplicate physical counts are added. Claims, estimates, mixed categories and unknown quantities stay separate.');
     addClass(s,'guide-summary-strip');
     const g=add(s,'div','orientation-grid');
-    card(g,'Known numbers','Exact sourced counts are added only when they describe the same kind of asset and loss status.','ADD LIKE WITH LIKE');
-    card(g,'Unknown numbers','A loss event and an exact quantity are separate findings. When the number is unknown, it stays unknown.','KEEP UNKNOWN');
-    card(g,'Actor claims','Reported target or loss counts stay claims unless separate evidence establishes the physical losses.','CLAIM ONLY');
+    card(g,'Known numbers','Exact sourced counts are added only when they describe the same kind of asset and loss status.','Add like with like');
+    card(g,'Unknown numbers','A loss event and an exact quantity are separate findings. When the number is unknown, it stays unknown.','Keep unknown as unknown');
+    card(g,'Actor claims','Reported target or loss counts stay claims unless separate evidence establishes the physical losses.','Claims only');
     add(s,'p','scope-note','Merchant-vessel damage is recorded under Shipping. Military equipment losses are counted separately.');
     routeLink(s,'hormuz.shipping','Read the merchant-vessel loss evidence');
     const casualties=records(context.model,'current.chronology');
@@ -652,7 +658,7 @@
         const isMarket=e.event_id.includes('TAIZ-MARKET');
         const label=isMarket?'Nov. 6 · al-Hadara market':'Nov. 7 · al-Shariya';
         const body=isMarket?'Houthi health officials reported at least 30 killed and eight wounded.':'Houthi-run health authorities reported 27 killed and 36 wounded.';
-        const c=card(facts,label,body,'HEALTH-MINISTRY REPORT');
+        const c=card(facts,label,body,'Health ministry report');
         evidence(c,context,e);
       });
     }
@@ -674,7 +680,7 @@
         const compare=article.ownerDocument.createElement('div');
         compare.className='phase1-loss-compare';
         compare.dataset.lossCategoryCompare='shared-category';
-        add(compare,'strong','','COMPARE ONE SHARED CATEGORY');
+        add(compare,'strong','','Compare one shared type');
         add(compare,'p','section-note','Both military columns keep the same selected accounting category. Record state, quantity and evidence remain attached to each accepted record; no kill ratio or composite score is calculated.');
         const label=add(compare,'label','','Shared category');
         const select=add(label,'select','');
@@ -694,7 +700,7 @@
         if(first) first.before(compare); else material.prepend(compare);
       }
       const boundary=add(material,'aside','scope-note phase1-loss-boundary');
-      add(boundary,'strong','','ACCOUNTING · NOT SCORE');
+      add(boundary,'strong','','Counting, not a score');
       add(boundary,'p','','No kill ratio · no incompatible totals · unknown is never zero · category and denominator remain visible.');
     }
 
@@ -709,7 +715,7 @@
   function weapons(article) {
     intro(article,'Weapons are organized by incident: launches, interceptions, impacts, and damage.');
     const s=section(article,'No single whole-war percentage','Launches, interceptions, penetrations, impacts and damage come from different incidents, sources and time periods. Those numbers are not one shared total.');
-    card(s,'Sep. 8 Jordan-base attack','Jordan reported 20 ballistic missiles launched and 18 intercepted; it initially said two fell in unpopulated areas. Later U.S.-sourced reporting established real aircraft damage, so this is not a clean 18-of-20 interception-to-zero-hit chain.','EVENT-LEVEL CHAIN');
+    card(s,'Sep. 8 Jordan-base attack','Jordan reported 20 ballistic missiles launched and 18 intercepted; it initially said two fell in unpopulated areas. Later U.S.-sourced reporting established real aircraft damage, so this is not a clean 18-of-20 interception-to-zero-hit chain.','Event by event');
     base.StoryVisual?.launchTally(s);
     const m=findSection(article,/^What counts mean$/i);if(m)collapse(m,'How weapon counts are kept compatible');
   }
@@ -734,19 +740,19 @@
       strip.className='hormuz-context-strip guide-filter-rail';
       strip.dataset.hormuzContext='temporal-not-causal';
       const cutoff=context.model?.release?.current_osint_cutoff_display||context.model?.release?.current_osint_cutoff||'current accepted cutoff';
-      const date=add(strip,'span','hormuz-basis','DATE BASIS · '+String(cutoff));
-      add(strip,'span','hormuz-basis','SOURCE BASIS · accepted public record');
-      const selected=add(strip,'span','hormuz-selection-state','SELECTION · full accepted context');
-      const reset=add(strip,'button','action','RESET');
+      const date=add(strip,'span','hormuz-basis','Dates up to '+String(cutoff));
+      add(strip,'span','hormuz-basis','From the public record');
+      const selected=add(strip,'span','hormuz-selection-state','Showing everything');
+      const reset=add(strip,'button','action','Reset');
       reset.type='button';
       reset.addEventListener('click',()=>{
         if(typeof map._atlasReset==='function')map._atlasReset();
-        selected.textContent='SELECTION · full accepted context';
+        selected.textContent='Showing everything';
       });
       map.addEventListener('guide:map-selection',event=>{
         const record=event.detail&&event.detail.record;
         const when=record&&(record.date||record.event_date||record.timeline?.date||record.event?.event_date);
-        selected.textContent=when?`SELECTION · ${when}`:'SELECTION';
+        selected.textContent=when?`Showing ${when}`:"Showing your choice";
       });
       map.before(strip);
       const note=add(article,'aside','scope-note hormuz-temporal-note');
@@ -767,15 +773,15 @@
     if(imoSnapshot){
       const count=Number(imoSnapshot.confirmed_incident_count),fatalities=Number(imoSnapshot.confirmed_seafarer_fatalities);
       if(Number.isFinite(count)&&Number.isFinite(fatalities)){
-        const imoCard=card(g,'IMO: confirmed incident register','As of November 2: '+count+' cumulative confirmed maritime incidents and '+fatalities+' seafarer fatalities. The latest additions were October vessel incidents.','IMO / CUMULATIVE / NOV. 2');
+        const imoCard=card(g,'IMO: confirmed incident register','As of November 2: '+count+' cumulative confirmed maritime incidents and '+fatalities+' seafarer fatalities. The latest additions were October vessel incidents.','IMO total, to November 2');
         evidence(imoCard,context,imoSnapshot);
       }
     }
     const claim=rows.find(r=>r.shipping_id==='SHIP-IRAN-TANKER-MINE-CLAIMS-20261108');
-    if(claim){const c=card(g,'Iranian naval report · November 8','Iran reported two tankers striking mines near Hormuz and a third tanker catching fire.','IRANIAN NAVAL STATEMENT');evidence(c,context,claim);}
-    const h=card(g,'Hormuz: renewed shipping disruption','Kpler reported at least ten commercial-vessel incidents in its latest reporting week and regional crude flows averaging about 8.5 million barrels/day. The container ship GFS Pride also sank October 14.','OCT. 19 / SOURCE-REPORTED');evidence(h,context,rows.find(r=>r.shipping_id==='SHIP-KPLER-GULF-COMMERCIAL-INCIDENT-20261019'));
-    const b=card(g,'Bab el-Mandeb: battlefield control contested','Saudi-backed forces remain on the offensive around Dhubab and the hills east of the coastal plain, but Reuters reported that the earlier claim of reaching Mocha was premature. The Houthis dispute government gains and continue long-range attacks.','COUNTEROFFENSIVE / CONTESTED');evidence(b,context,rows.find(r=>r.shipping_id==='SHIP-BAB-EL-MANDEB-TRAFFIC-20260914'));
-    const a=card(g,'Iran’s 77-vessel list','Iran announced possible fines, detention or confiscation and warned maritime service providers. External legal recognition, enforceability and insurer/P&I/classification-society compliance are not established.','IRANIAN ANNOUNCEMENT');evidence(a,context,rows.find(r=>r.shipping_id==='SHIP-IRAN-STRAIT-AUTHORITY-LIST-20260914'));
+    if(claim){const c=card(g,'Iranian naval report · November 8','Iran reported two tankers striking mines near Hormuz and a third tanker catching fire.','Iranian navy statement');evidence(c,context,claim);}
+    const h=card(g,'Hormuz: renewed shipping disruption','Kpler reported at least ten commercial-vessel incidents in its latest reporting week and regional crude flows averaging about 8.5 million barrels/day. The container ship GFS Pride also sank October 14.','October 19, reported by a source');evidence(h,context,rows.find(r=>r.shipping_id==='SHIP-KPLER-GULF-COMMERCIAL-INCIDENT-20261019'));
+    const b=card(g,'Bab el-Mandeb: battlefield control contested','Saudi-backed forces remain on the offensive around Dhubab and the hills east of the coastal plain, but Reuters reported that the earlier claim of reaching Mocha was premature. The Houthis dispute government gains and continue long-range attacks.','Counteroffensive, contested');evidence(b,context,rows.find(r=>r.shipping_id==='SHIP-BAB-EL-MANDEB-TRAFFIC-20260914'));
+    const a=card(g,'Iran’s 77-vessel list','Iran announced possible fines, detention or confiscation and warned maritime service providers. External legal recognition, enforceability and insurer/P&I/classification-society compliance are not established.','Iranian announcement');evidence(a,context,rows.find(r=>r.shipping_id==='SHIP-IRAN-STRAIT-AUTHORITY-LIST-20260914'));
     const pressure=add(summary,'aside','scope-note');
     add(pressure,'strong','','Why merchant vessels are being attacked');
     add(pressure,'p','','Iran is pressuring shipping on routes it contests. Louise 1 sustained engine-room damage on October 29 and subsequently resumed its voyage. Iranian naval officials also reported mine strikes involving additional tankers.');
@@ -880,7 +886,7 @@
     'talks.overview': [[/^Diplomatic track status$/, 'Several sets of talks exist. Read the status first, because a signed paper did not always hold.'], [/^States participating/, 'Shaded countries took part in at least one set of talks. Taking part does not mean they signed anything.']],
     'talks.mou': [[/^Agreement balance by term$/, 'This shows which side got more of what it wanted on each point of the June deal. It is the Guide’s judgment, not a measurement.']],
     'talks.regional': [[/^Regional diplomatic participation$/, 'A line joins two countries only where the record shows an agreement, a mediator or a proposal between them.']],
-    'evidence.web_of_lies': [[/^Explore the connection web$/, 'An arrow shows a false or misleading claim passing from the account that published it to one that repeated it. Repeating a claim does not prove an account knew it was false.']]
+    'evidence.web_of_lies': [[/^Explore the connection web$/, 'A few sources published false or misleading stories. Each column is one story, and each dot is an account that passed it on. Open a story to read the claim, the record, and every name. Passing a story on does not prove an account knew it was false.']]
   });
 
   function addPlainMeanings(article, routeKey) {
@@ -965,7 +971,7 @@
   function economy(article, context) {
     intro(article,'Iran and the Gulf are under severe wartime economic pressure. The current picture comes from sanctions, trade and oil-flow evidence, damaged energy infrastructure, freight costs and shipping disruption—not one forecast chart.');
     const s=section(article,'Current economic condition','Financial sanctions, restricted trade and disrupted shipping continue to put pressure on Iran and the Gulf.'),g=add(s,'div','orientation-grid');
-    const p=card(g,'Iran’s own figure','President Masoud Pezeshkian acknowledged sanctions and war effects and reported roughly a 35% fall in foreign trade. The percentage comes from the Iranian president and is not an independently audited figure.','AUG. 28');evidence(p,context,{ source_ids: ['SRC-F550DDD51246','SRC-5D32C7182EFF'] });
+    const p=card(g,'Iran’s own figure','President Masoud Pezeshkian acknowledged sanctions and war effects and reported roughly a 35% fall in foreign trade. The percentage comes from the Iranian president and is not an independently audited figure.','August 28');evidence(p,context,{ source_ids: ['SRC-F550DDD51246','SRC-5D32C7182EFF'] });
     const er=records(context.model,'gate3.economics');
     const nov9=er.find(r=>r.economic_id==='ECON-NOV09-BRENT-WTI-FUTURES-0830UTC');
     const future=nov9||er.find(r=>r.economic_id==='ECON-NOV02-BRENT-WTI-FUTURES-SETTLEMENT');
@@ -975,7 +981,7 @@
       const w=Number(latest?future.wti_futures_usd_bbl:future.wti_futures_settlement_usd_bbl);
       if(Number.isFinite(b)&&Number.isFinite(w)&&b>=0&&w>=0){
         const when=latest?'November 9, 08:30 UTC':'November 2 closing settlement';
-        const c=card(g,'Crude futures · '+when,'ICE Brent USD '+b.toFixed(2)+'/barrel; U.S. WTI USD '+w.toFixed(2)+'/barrel.','FUTURES / USD PER BARREL');
+        const c=card(g,'Crude futures · '+when,'ICE Brent USD '+b.toFixed(2)+'/barrel; U.S. WTI USD '+w.toFixed(2)+'/barrel.','Futures, U.S. dollars a barrel');
         evidence(c,context,future);
         const chart=add(s,'section','market-futures-session-comparison');
         chart.dataset.marketSettlementScope='same-day-benchmarks-only';
@@ -990,19 +996,19 @@
         });
       }
     }
-    const o=card(g,'Gulf crude-flow shock','Kpler reported Gulf crude flows at a seven-day average of approximately 8.5 million barrels/day in the week before October 19, down from more than 20 million in the previous week. This provider-specific regional reading is not Iran-only production. Oil futures and EIA physical Brent spot are separate price series.','OCT. 19');evidence(o,context,er.find(r=>r.economic_id==='ECON-GULF-CRUDE-KPLER-7DAY-20261019'));
-    const f=card(g,'Tanker freight pressure','The Baltic Exchange Gulf of Oman-to-China VLCC Worldscale assessment was about 776 on October 16, down from 841 the prior week while still near record highs. Worldscale is a freight rate index, not dollars per barrel or the Brent price series.','OCT. 16 / WORLDSCALE');evidence(f,context,er.find(r=>r.economic_id==='ECON-VLCC-GULF-OMAN-CHINA-WORLD-SCALE-20261016'));
-    card(g,'Saudi East-West pipeline','The line has restarted and is carrying material bypass volume. Saudi Arabia said 5.8 million barrels had been pumped by Oct. 6, and Reuters reported roughly 4 million bpd was being rerouted toward Yanbu; full rated capacity is not yet established.','DAMAGED / OPERATING');
+    const o=card(g,'Gulf crude-flow shock','Kpler reported Gulf crude flows at a seven-day average of approximately 8.5 million barrels/day in the week before October 19, down from more than 20 million in the previous week. This provider-specific regional reading is not Iran-only production. Oil futures and EIA physical Brent spot are separate price series.','October 19');evidence(o,context,er.find(r=>r.economic_id==='ECON-GULF-CRUDE-KPLER-7DAY-20261019'));
+    const f=card(g,'Tanker freight pressure','The Baltic Exchange Gulf of Oman-to-China VLCC Worldscale assessment was about 776 on October 16, down from 841 the prior week while still near record highs. Worldscale is a freight rate index, not dollars per barrel or the Brent price series.','October 16, Worldscale');evidence(f,context,er.find(r=>r.economic_id==='ECON-VLCC-GULF-OMAN-CHINA-WORLD-SCALE-20261016'));
+    card(g,'Saudi East-West pipeline','The line has restarted and is carrying material bypass volume. Saudi Arabia said 5.8 million barrels had been pumped by Oct. 6, and Reuters reported roughly 4 million bpd was being rerouted toward Yanbu; full rated capacity is not yet established.','Damaged, operating');
     const productionPolicy=er.find(r=>r.economic_id==='ECON-OPEC-DECEMBER-2026-REQUIRED-PRODUCTION-TARGET');
-    if(productionPolicy){const c=card(g,'OPEC+: December target policy','Seven OPEC+ states decided November 1 to maintain their September required production targets for December. The target schedule remains at September levels.','NOV. 1 / TARGETS NOT OUTPUT');evidence(c,context,productionPolicy);}
+    if(productionPolicy){const c=card(g,'OPEC+: December target policy','Seven OPEC+ states decided November 1 to maintain their September required production targets for December. The target schedule remains at September levels.','November 1, targets, not output');evidence(c,context,productionPolicy);}
     const fleet=er.find(r=>r.economic_id==='ECON-OFAC-IRAN-SHADOW-FLEET-20261021');
-    if(fleet){const c=card(g,'OFAC shadow-fleet designations','October 21: OFAC newly listed five individuals, four organizations and nine vessels linked to the Iran shadow-fleet sanctions action. Licenses GG and HH allow specified wind-down and safety/offloading activities; designations are not seized or destroyed ships.','OCT. 21 / LEGAL DESIGNATIONS');evidence(c,context,fleet);}
+    if(fleet){const c=card(g,'OFAC shadow-fleet designations','October 21: OFAC newly listed five individuals, four organizations and nine vessels linked to the Iran shadow-fleet sanctions action. Licenses GG and HH allow specified wind-down and safety/offloading activities; designations are not seized or destroyed ships.','October 21, legal designations');evidence(c,context,fleet);}
     const ofacNov6=er.find(r=>r.economic_id==='ECON-OFAC-CANADA-MSB-8-20261106');
-    if(ofacNov6){const c=card(g,'November 6 · Treasury sanctions','Treasury designated eight Canada-based money-services businesses facilitating Iran-linked financial transfers.','EIGHT BUSINESSES');evidence(c,context,ofacNov6);}
+    if(ofacNov6){const c=card(g,'November 6 · Treasury sanctions','Treasury designated eight Canada-based money-services businesses facilitating Iran-linked financial transfers.','Eight businesses');evidence(c,context,ofacNov6);}
     const ofacNov4=er.find(r=>r.economic_id==='ECON-OFAC-IRAN-SHADOW-FLEET-20261104');
-    if(ofacNov4){const c=card(g,'November 4 · Maritime sanctions','Treasury targeted false ship registries, aviation support and portable air-defense procurement networks.','OFAC DESIGNATIONS');evidence(c,context,ofacNov4);}
-    const fin=card(g,'Financial pressure','U.S. Treasury designated International Development Bank and related Iran-finance actors on October 15. On October 29, OFAC issued General License FF-1, replacing FF and authorizing narrow wind-down transactions until December 1. FinCEN also issued a separate charity-compliance alert.','OCT. 29 / AMENDED LICENSE');evidence(fin,context,{source_ids:er.filter(r=>r.economic_id==='ECON-OFAC-IDB-SHADOW-BANKS-20261015').flatMap(r=>r.source_ids||[])});
-    const hz=card(g,'Iran → Hezbollah funding','Reuters reported, citing two people with direct knowledge, that Hezbollah received $200 million from Iran in September for displaced Lebanese families. Intermediaries reportedly charged a 20% fee. Hezbollah confirmed that funds had been secured but did not identify the source; Iran did not acknowledge the transfer in the report.','SOURCE-REPORTED / COSTLY CHANNEL');evidence(hz,context,er.find(r=>r.economic_id==='ECON-IRAN-HEZBOLLAH-AID-TRANSFER-20261007'));
+    if(ofacNov4){const c=card(g,'November 4 · Maritime sanctions','Treasury targeted false ship registries, aviation support and portable air-defense procurement networks.','U.S. Treasury designations');evidence(c,context,ofacNov4);}
+    const fin=card(g,'Financial pressure','U.S. Treasury designated International Development Bank and related Iran-finance actors on October 15. On October 29, OFAC issued General License FF-1, replacing FF and authorizing narrow wind-down transactions until December 1. FinCEN also issued a separate charity-compliance alert.','October 29, amended license');evidence(fin,context,{source_ids:er.filter(r=>r.economic_id==='ECON-OFAC-IDB-SHADOW-BANKS-20261015').flatMap(r=>r.source_ids||[])});
+    const hz=card(g,'Iran → Hezbollah funding','Reuters reported, citing two people with direct knowledge, that Hezbollah received $200 million from Iran in September for displaced Lebanese families. Intermediaries reportedly charged a 20% fee. Hezbollah confirmed that funds had been secured but did not identify the source; Iran did not acknowledge the transfer in the report.','Reported by a source, a costly route');evidence(hz,context,er.find(r=>r.economic_id==='ECON-IRAN-HEZBOLLAH-AID-TRANSFER-20261007'));
     const latest=add(s,'aside','scope-note');
     add(latest,'strong','','Later cost and market observations');
     add(latest,'p','','The Pentagon estimated $47.1 billion in U.S. military war spending through October 16, published by AP on October 28. Reuters quoted Brent futures at $115.15 a barrel and WTI at $101.16 intraday on October 26. Separately, the U.S. Energy Department awarded roughly 40 million barrels of oil-borrowing contracts across October 13 and 28, within an existing 172 million-barrel commitment. These are estimates, market prices and contract awards, not directly interchangeable measures or proof of physical oil delivery.');
@@ -1036,9 +1042,9 @@
       });
     }
     const viewItems=[
-      { label:'FORECAST REVISIONS',target:revision,kind:'compare' },
-      { label:'COMPARE · DETAIL',target:compare,kind:'compare' },
-      { label:'EVENT RECORD',target:events,kind:'chronology' }
+      { label:'Changed forecasts',target:revision,kind:'compare' },
+      { label:'Compare in detail',target:compare,kind:'compare' },
+      { label:'Event record',target:events,kind:'chronology' }
     ].filter(item=>item.target);
     const selected=(item)=>{
       viewItems.forEach(({target,button})=>{
@@ -1070,17 +1076,17 @@
     add(transmission,'p','section-note','Banking restrictions, reported economic effects and possible future effects are shown separately.');
     const lanes=add(transmission,'div','economic-transmission-lanes');
     const pathway=add(lanes,'article','economic-transmission-lane economic-mechanism');
-    add(pathway,'p','card-kicker','SUPPORTED MECHANISM');
+    add(pathway,'p','card-kicker','Supported by evidence');
     add(pathway,'h3','','Banking and counterparty exposure');
     add(pathway,'p','','U.S. sanctions rules create potential financial-access and compliance consequences for foreign institutions dealing with sanctioned Iranian financial institutions.');
     evidence(pathway,context,{source_ids:['SRC-A2105A000019','SRC-A2105A00001A']});
     const observed=add(lanes,'article','economic-transmission-lane economic-observed');
-    add(observed,'p','card-kicker','REPORTED OBSERVATION · NOT SOLE-CAUSE ATTRIBUTION');
+    add(observed,'p','card-kicker','Reported, and not the only cause');
     add(observed,'h3','','Iranian-reported trade decline');
     add(observed,'p','','President Pezeshkian reported foreign trade down roughly 35% and attributed difficulties to both sanctions and wartime effects. Pezeshkian cited sanctions and war conditions.');
     evidence(observed,context,{source_ids:['SRC-F550DDD51246','SRC-5D32C7182EFF']});
     const potential=add(lanes,'article','economic-transmission-lane economic-watch');
-    add(potential,'p','card-kicker','POTENTIAL / WATCH · NOT AN OBSERVED RESULT');
+    add(potential,'p','card-kicker','Possible, not yet seen');
     add(potential,'h3','','Further counterparty withdrawal');
     add(potential,'p','','Additional banks or shippers could withdraw from Iran-linked transactions if risks rise. This is a scenario to watch, not evidence that any particular route has stopped.');
     add(transmission,'p','scope-note','The trade decline has several reported causes, including the war and sanctions.');
@@ -1100,11 +1106,11 @@
     const c=article.querySelector('[data-diplomatic-state="current"]'),p=c?.querySelector('.lead-copy,p');if(p)p.textContent='The June MOU no longer controls either side. Mediated U.S.-Iran contacts continue, but Iran says additional points remain unresolved and no signed Hormuz reopening arrangement has replaced it.';
     const s=section(article,'Latest diplomatic changes','The latest record distinguishes active mediation from agreements that have actually taken effect.'),g=add(s,'div','orientation-grid');
     const laterMediation=records(context.model,'current.chronology').find(r=>r.event_id==='EVT-20261109-IRAN-US-REJECTED-TALKS-CONDITIONS')||records(context.model,'current.chronology').find(r=>r.event_id==='EVT-20261102-IRAN-CONDITIONAL-TWO-DAY-HORMUZ-PLAN');
-    if(laterMediation){const nov9=laterMediation.event_id.includes('20261109');const c=card(g,'U.S.–Iran / Hormuz contacts',nov9?'November 9: Iran demanded sanctions and blockade relief before talks. Secretary of State Rubio rejected the conditions.':'Doha contacts continued November 2 without a breakthrough.','LATEST TALKS');evidence(c,context,laterMediation);}
-    else card(g,'U.S.–Iran / Hormuz contacts','Qatari mediators returned to Tehran on October 30. Iran rejected the latest proposals, while Washington continues to insist nuclear issues be addressed from the outset. No signed Hormuz or nuclear agreement exists.','OCT. 30 / NO AGREEMENT');
-    card(g,'Egypt / Saudi conditional defense aid','Egypt’s parliament authorized defensive support for Saudi Arabia on October 27.','OCT. 27 / AUTHORIZED');
-    card(g,'Eslami / IAEA conference','A UN sanctions travel exemption for Mohammad Eslami was not approved after a U.S. objection. This is not a new general sanctions package.','EXEMPTION NOT APPROVED');
-    card(g,'Israel–Lebanon talks','A U.S. official said Israel and Lebanon are expected to meet in Rome in October. That is an expected negotiation, not a completed meeting.','EXPECTED');
+    if(laterMediation){const nov9=laterMediation.event_id.includes('20261109');const c=card(g,'U.S.–Iran / Hormuz contacts',nov9?'November 9: Iran demanded sanctions and blockade relief before talks. Secretary of State Rubio rejected the conditions.':'Doha contacts continued November 2 without a breakthrough.','Latest talks');evidence(c,context,laterMediation);}
+    else card(g,'U.S.–Iran / Hormuz contacts','Qatari mediators returned to Tehran on October 30. Iran rejected the latest proposals, while Washington continues to insist nuclear issues be addressed from the outset. No signed Hormuz or nuclear agreement exists.','October 30, no agreement');
+    card(g,'Egypt / Saudi conditional defense aid','Egypt’s parliament authorized defensive support for Saudi Arabia on October 27.','October 27, authorized');
+    card(g,'Eslami / IAEA conference','A UN sanctions travel exemption for Mohammad Eslami was not approved after a U.S. objection. This is not a new general sanctions package.','Exemption not approved');
+    card(g,'Israel–Lebanon talks','A U.S. official said Israel and Lebanon are expected to meet in Rome in October. That is an expected negotiation, not a completed meeting.','Expected');
   }
 
   function mou(article) {
@@ -1143,7 +1149,7 @@
     ];
     const acceptedFor=(actor,goal)=>accepted.find(record=>record.actor===actor&&(objectiveKey(record.objective)===objectiveKey(goal)||objectiveKey(record.objective).includes(objectiveKey(goal))||objectiveKey(goal).includes(objectiveKey(record.objective))));
     const s=node(article.ownerDocument,'section','content-section objective-reader-results');s.dataset.publicObjectiveResults='true';add(s,'h2','','Goals and current results');
-    add(s,'p','section-note','Status color summarizes the public result: gray is open, amber is failing or partial, green is achieved, and red is failed or abandoned. ');
+    add(s,'p','section-note','One square is one goal. A full square means it was met. A half square means it was partly met, or is failing. A crossed square means it failed or was dropped. A dashed square is still open.');
     const legend=add(s,'div','objective-status-legend');[['not-yet','Open'],['partial','Failing / Partial'],['success','Achieved'],['failure','Failed / Abandoned']].forEach(([family,label])=>add(legend,'span',`objective-status objective-status-${family}`,label));
     const split=add(s,'div','objective-split-grid');
     ['United States','Iran'].forEach(actor=>{
@@ -1155,14 +1161,15 @@
       const summaryCounts=presentations.reduce((acc,item)=>{const key=txt(item.label).toLowerCase();acc[key]=(acc[key]||0)+1;return acc;},{});
       const summary=add(g,'p','objective-actor-summary');
       summary.textContent=['achieved','partial','failing','open','failed','abandoned'].map(key=>summaryCounts[key]?`${summaryCounts[key]} ${key}`:'').filter(Boolean).join(' · ');
+      const strip=add(g,'div','objective-strip');strip.setAttribute('aria-hidden','true');presentations.slice().sort((a,b)=>['success','partial','not-yet','failure'].indexOf(a.family)-['success','partial','not-yet','failure'].indexOf(b.family)).forEach(item=>add(strip,'i',`objective-mark is-${item.family}`));
       if(actor==='Iran'){
         const walkbacks=(sourceData.iran_walkbacks||[]).slice();
         const original=walkbacks.find(item=>/ORIGINAL BENCHMARK/i.test(txt(item.type)));
         const downgrade=walkbacks.find(item=>/OBJECTIVE DOWNGRADE/i.test(txt(item.type)));
         const currentSeries=(currentPositionData.series||[]).find(item=>/return to talks|who must move first/i.test(txt(item.issue)))||(currentPositionData.series||[])[0]||null;
         const currentPosition=currentSeries&&currentSeries.shifted_to||null;
-        const chain=add(g,'aside','objective-position-history'); chain.dataset.positionHistory='iran';
-        add(chain,'h4','','Iran’s stated position — current to original');
+        const chain=add(s,'aside','objective-position-history'); chain.dataset.positionHistory='iran';
+        add(chain,'h3','','How Iran’s stated position moved, newest first');
         add(chain,'p','section-note','This runs backward from the current public position to the earlier position it replaced, then to the original war-end benchmark. ');
         const list=add(chain,'ol','objective-position-chain');
         const addPositionSource=(host,id,fallbackDate,attribution)=>{const source=resolvePositionSource(id);if(!source.url)return;const meta=add(host,'p','objective-position-source');add(meta,'strong','',attribution||sourceAttribution(id));meta.append(context.documentObject.createTextNode(' · '+(source.date||fallbackDate||'')+' · '));const link=add(meta,'a','',source.title||source.publisher||id);link.href=source.url;link.target='_blank';link.rel='noopener noreferrer';};
@@ -1210,10 +1217,10 @@
         const [side,goal,status,why,rowRecord]=row, acceptedRecord=rowRecord||acceptedFor(side,goal);
         const presentation=publicObjectivePresentation(side,goal,status,why), family=presentation.family, label=presentation.label;
         const c=add(l,'article','provenance-card objective-result');c.dataset.objectiveStatus=family;c.dataset.objectiveGoal=objectiveKey(goal);c.dataset.objectivePublicState=objectiveKey(presentation.status);
-        const top=add(c,'div','objective-card-head');add(top,'span',`objective-status objective-status-${family}`,label);add(top,'span','objective-finding-detail',txt(presentation.status).replaceAll('_',' '));
+        const top=add(c,'div','objective-card-head');add(top,'span',`objective-status objective-status-${family}`,label);add(top,'span','objective-finding-detail',(words=>words.charAt(0)+words.slice(1).toLowerCase().replace(/\bu\.s\.?/g,'U.S.').replace(/\biran\b/g,'Iran').replace(/\bmou\b/g,'MOU'))(txt(presentation.status).replaceAll('_',' ')));
         add(c,'h4','',presentation.goal);
         if(acceptedRecord&&acceptedRecord.origin){const origin=add(c,'p','objective-origin');add(origin,'strong','','Originally stated as: ');origin.append(context.documentObject.createTextNode?context.documentObject.createTextNode(txt(acceptedRecord.origin)):node(context.documentObject,'span','',txt(acceptedRecord.origin)));}
-        add(c,'strong','','Why / what changed');add(c,'p','',presentation.why);
+        add(c,'strong','objective-why','Why');add(c,'p','',presentation.why);
         if(acceptedRecord) evidence(c,context,acceptedRecord,'Objective record & sources',sourceData.sources||{});
       });
     });

@@ -120,7 +120,7 @@ function addFinding(findings, routeKey, width, category, detail) {
               routeKey: window.ATLAS_PUBLIC_STATE?.routeKey,
               h1: h1?.textContent.trim() || '',
               h1Visible: Boolean(h1 && h1.getClientRects().length),
-              machine: [...new Set(publicText.match(/\\b[A-Za-z][A-Za-z0-9]*(?:_[A-Za-z0-9]+)+\\b/g) || [])],
+              machine: [...new Set(publicText.replace(/@\\w+/g, '').match(/\\b[A-Za-z][A-Za-z0-9]*(?:_[A-Za-z0-9]+)+\\b/g) || [])],
               internal: ${JSON.stringify(INTERNAL_PHRASES)}.filter(phrase => publicText.includes(phrase)),
               clientWidth: document.documentElement.clientWidth,
               scrollWidth: document.documentElement.scrollWidth,

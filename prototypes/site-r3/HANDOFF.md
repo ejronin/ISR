@@ -45,6 +45,85 @@ The owner asked for this in words: "part of the explicit request is to rework th
 
 Loss cards keep the quantity and its caution in view and fold the other facts under "Full record". The code is `StoryVisual` in `js/public-ia.js`, called from there and from `src/public-reader-registry.js`. No test was changed for this part.
 
+## The connections picture, 3D awards, and every page
+
+The owner's words: "this needs more revision and thought in design" (the connections drawing); "the awards - use 3d model skills to give it some pizzaz"; "then you can apply the design and styling to all aspects of the site - its full range, not focused. Approved." (Spelling tidied.)
+
+**Status: on the design branch. It goes live when the owner merges it.**
+
+| Part | Was | Now |
+| --- | --- | --- |
+| Web of Lies connections | A drawing of circles and crossing lines with cut-off names | One row per story: the claim, each handover with date and account, and the record beside it. Three readings: every story, one source, how fast it spread |
+| Bullshitter Awards | A flat drawn trophy | Nine trophies and a golden bull modeled in 3D. Best in show spins on request |
+| Goals and results | Pills and nested boxes | One square per goal, both sides next to each other |
+| Claim checks | A list with side bars | A count of where the claims stand, then claim and finding side by side |
+| Everything else | Boxes, pills, small capitals, 13 pixel text, record numbers as links | The shared parts in `docs/ART_DIRECTION.md` |
+
+### Faults found and fixed in how records were shown
+
+- Ten June MOU demands all read "Recorded negotiating demand". The page now shows the demand on record and why it is absent from the deal.
+- Nineteen of 25 claim checks read "Unknown" though the record holds a finding. The page now shows it.
+- A source reposting its own story was counted as another account passing it on. The two are now separate.
+
+### Data access
+
+Claim Checks also reads the existing chronology, so a record link can show its headline. No dataset, schema, source link or release rule changed.
+
+### Tests changed because the design changed
+
+- `browser-public-phase9.js`: contrary records are matched by record number in the data attribute. It now also fails on a bare record number or an "Unknown" verdict.
+- `browser-public-ia-smoke.js`: checks that the board shows every recorded handover and that each story has a text name, instead of looking for a canvas.
+- `browser-public-source-humanization-focus.js`, `browser-public-phase9.js`, `browser-public-full-stack-audit.js`: an account handle such as @Name_Here is a name, not a machine label. Every other underscore token still fails.
+- `web-of-lies-public-contract.test.js` and `public-visualization-tranche.test.js`: look for the new board and its three readings instead of the network library, and for "Hit, damaged, destroyed and out of action are four different things" instead of the same rule in symbols.
+
+### Open
+
+- The network library (Cytoscape, 435 KB) is no longer drawn with but is still in the signed release list. Removing it is a release change for the owner to decide.
+- Some country maps end before the edge of their frame, because the map file stops there.
+
+### Checked
+
+- All twelve browser suites pass. Repository checks: 85 of 89 pass; the other four need time zone data this computer lacks (listed under "Exceptions").
+- All 27 pages at 1440, 720, 390 and 320 pixels with panels open: no sideways scroll and no script error.
+- Contrast: 18,629 pieces of text in light and dark, none below WCAG AA.
+- Compared with the previous round, no page lost a link, a map or a chart.
+- Known and unchanged: three events on the campaigns page appear twice and so share an anchor id.
+
+Working example (private to the owner): https://claude.ai/artifact/2YmF9uXVfsErEJHB5eirkd
+
+## Claims against evidence, and the rest of the war pictures
+
+The owner approved the war pages and asked for one more round: "we also want a way to track and show the divergence of claims from truth in the evidence"; munitions "split by sides or country"; "a separate graph" for "failed, missed, intercepted, near hit, direct hit with an ability to select each"; the loss ledger "in the same fashion" by type; a better Web of Lies with a "connector map of country and origin"; awards that are "condescending but earned"; and instructions so "Codex understands the facelift and art direction". Then: "it should be chronological", with January 30, February 3 and February 16 "leading IN to the war". (Spelling tidied.)
+
+**Status: approved by the owner on December 31, 2026. It goes live when the owner merges it.**
+
+| Part | Was | Now |
+| --- | --- | --- |
+| War Timeline and Overview | The run-up sat low on the page, in words | Day by day from January 29, one column per side. First section on the timeline |
+| Lie Ledger | Cards only | Every checked statement by week and distance from the evidence, then every story in date order, said against shown. The cards remain below |
+| Weapons fired | One list of bars on one scale | One divided bar per side. The U.S. share with no recorded type is hatched |
+| Weapon results | Not shown | Eight results from the 81 strike records. Each opens where, what, sources and the loss record |
+| Losses | Tiles by accounting category | Tiles by type. Types with nothing on record are named. Iran's type totals look different from single records |
+| Web of Lies | The network drawing first | Who said it and who passed it on, with a map. The network drawing is second |
+| Bullshitter Awards | A list of buttons | A ceremony with trophies, the cited incident and a line of contempt. The evidence panel is unchanged |
+
+### Limits of the records
+
+- Two run-up items are not in the event record and are marked so on the page: the February 3 drone shot down near USS Abraham Lincoln, and the February 16 start of the drill (the record starts with the February 17 closure). Adding them is an evidence change and needs the owner. The U.S. warning on record is February 19.
+- No source splits the 13,629 U.S. weapons by type beyond the Tomahawk lower bound. No record uses "near hit" or "failed". The only misses are two of 20 missiles on September 8.
+- Strike results count attacks, not weapons, and are read from the wording of each record (`strikeOutcome`). Wording that settles nothing is "Not settled".
+- Eleven outlets have a country the Guide worked out from public pages (`WOL_READING`). For a forum it is the forum's home, not the writer's. Every other account stays "Origin not established" unless the record gives a country.
+
+### Checked
+
+Working example for the owner: https://claude.ai/artifact/2YmF9uXVfsErEJHB5eirkd (private). It is this build, with a row of buttons added.
+
+At this stage all twelve browser suites passed and no test was edited. Repository tests pass apart from the four listed under "Exceptions". Contrast: 18,478 pieces of text in light and dark, none below WCAG AA. No sideways page scroll at 320, 390, 720 or 1440. On all 27 pages, every link, record identifier, filter choice, map and chart row that was there before is still there.
+
+### Data access
+
+Two pages read one more existing dataset each: Air, Missiles & Drones reads the strike record; the Lie Ledger reads the chronology. No dataset, schema or release rule changed.
+
 ## Where the code is
 
 - `js/public-ia.js`: shell, Contents, All Events, record cards, and `VisualAid` (dates, map key, name placement, text tables).
@@ -70,4 +149,3 @@ Review page with pictures: https://claude.ai/artifact/TXhm5U5rwMeAe4tvbEchr3
 - On phones the day buttons in the timeline are narrower than 24 pixels. The date fields beside them do the same job.
 - Campaigns & Strikes repeats seven element identifiers, as the merged site does.
 - Chromium only. No screen reader, Firefox, Safari or real readers.
-- Web of Lies keeps its network drawing and its labels; only its frame changed.
