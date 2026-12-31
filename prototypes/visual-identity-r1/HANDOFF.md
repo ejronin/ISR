@@ -1,6 +1,6 @@
 # Visual identity r1: handoff
 
-Candidate for owner review. The owner approved the "In Brackets" identity, the fonts and a theme that follows the device on 2026-12-31. The branch has two parts: the prototype in `prototypes/visual-identity-r1/`, which the release build does not read, and the approved fonts in the site itself (see "Fonts in the release"). Nothing is merged or published.
+Candidate for owner review. The owner approved the "In Brackets" identity, the fonts and a theme that follows the device on 2026-12-31. The branch has two parts: the prototype in `prototypes/visual-identity-r1/`, which the release build does not read, and the approved fonts in the site itself (see "Fonts in the release"). The live pages have since moved to the design too (see "In the live pages").
 
 **Base revision:** `8c62a4b776f2039e84aee0878a20e889b103be47`, `main` on 2026-12-05. It counts as verified because its Deploy GitHub Pages run (47531594698) passed and it is the revision the live site was deployed from.
 
@@ -22,6 +22,20 @@ Serve this folder (`python -m http.server`) and open `index.html`. It links the 
 | Style layer for the current site | `integration/public-shell.identity.css` |
 
 Scripts need Python 3.12 or later and nothing else, except `build_fonts.py` (FontTools), `derive_land.py` (Shapely) and `qualify.py` (Playwright). Each generator takes `--check`.
+
+## In the live pages
+
+On 2026-12-31 the owner approved moving the whole site to this design. All 27 pages now use it; the prototype stays as reference.
+
+| What | Where |
+| --- | --- |
+| Light and dark color roles, layout, type | `css/public-shell.css` (roles in the first `:root`), `src/public-reader-layer.css` |
+| Theme choice, stored only while it differs from the device | `ThemeChoice` in `js/public-ia.js` |
+| Chart and map colors, read from the page theme | `tone()` in `js/public-visualization-renderer.js` |
+| "What this means" line for each chart and map | `PLAIN_MEANING` in `src/public-reader-registry.js` |
+| Economy summary, quotations and figures | `ECONOMY_FINDING` in the same file |
+
+**Plain language first.** Say what a chart means in one or two ordinary sentences, then show it. Where a summary makes a strong claim, follow it with attributed, dated, linked quotations from sources already in the record. Say what the record cannot show. `tests/public-content-redesign.test.js` checks quotation length, links and figures.
 
 ## Rules that carry meaning
 

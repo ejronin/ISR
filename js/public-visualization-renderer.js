@@ -18,6 +18,23 @@
   let capabilityPromise = null;
   let echartsCapabilityPromise = null;
 
+  function tone(name) { return root.AtlasPublicIA?.themeTone(`--${name}`); }
+
+  function ink() { return { color: tone('text-secondary') }; }
+  function valueAxis(extra) {
+    return { type: 'value', minInterval: 1, axisLabel: ink(), nameTextStyle: ink(), splitLine: line('border-subtle'), ...extra };
+  }
+
+  function categoryAxis(rows, extra) {
+    return { type: 'category', data: rows.map(row => String(row.label)), axisLabel: { ...ink(), hideOverlap: true }, axisLine: line('border-strong'), ...extra };
+  }
+
+  function waterStyle() {
+    return { version: 8, sources: {}, layers: [{ id: 'guide-water', type: 'background', paint: { 'background-color': tone('map-water') } }] };
+  }
+
+  function line(name) { return { lineStyle: { color: tone(name) } }; }
+
   function element(documentObject, tag, className, text) {
     const node = documentObject.createElement(tag);
     if (className) node.className = className;
@@ -231,24 +248,14 @@
           animation: !reducedMotion(context.windowObject || root),
           backgroundColor: 'transparent',
           grid: { left: 12, right: 24, top: 12, bottom: 12, containLabel: true },
-          xAxis: {
-            type: 'value',
-            minInterval: 1,
-            axisLabel: { color: '#aab5bf' },
-            splitLine: { lineStyle: { color: '#202d38' } }
-          },
-          yAxis: {
-            type: 'category',
-            data: rows.map(row => String(row.label)),
-            axisLabel: { color: '#dce5eb', width: 150, overflow: 'truncate' },
-            axisLine: { lineStyle: { color: '#355063' } }
-          },
+          xAxis: valueAxis(),
+          yAxis: categoryAxis(rows, { axisLabel: { color: tone('text-primary'), width: 150, overflow: 'truncate' } }),
           series: [{
             type: 'bar',
             data: rows.map(row => Number(row.value)),
             barMaxWidth: 24,
-            itemStyle: { color: '#79b7df', borderRadius: [0, 3, 3, 0] },
-            label: { show: true, position: 'right', color: '#f1f4f7' }
+            itemStyle: { color: tone('accent-blue') },
+            label: { show: true, position: 'right', color: tone('text-primary') }
           }]
         });
         chartReady(section, status);
@@ -276,21 +283,8 @@
           animation: !reducedMotion(context.windowObject || root),
           backgroundColor: 'transparent',
           grid: { left: 48, right: 20, top: 20, bottom: 46, containLabel: true },
-          xAxis: {
-            type: 'category',
-            data: rows.map(row => String(row.label)),
-            boundaryGap: pointsOnly,
-            axisLabel: { color: '#aab5bf', hideOverlap: true },
-            axisLine: { lineStyle: { color: '#355063' } }
-          },
-          yAxis: {
-            type: 'value',
-            minInterval: Number(options && options.minInterval || 1),
-            name: String(options && options.axisName || ''),
-            nameTextStyle: { color: '#aab5bf' },
-            axisLabel: { color: '#aab5bf' },
-            splitLine: { lineStyle: { color: '#202d38' } }
-          },
+          xAxis: categoryAxis(rows, { boundaryGap: pointsOnly }),
+          yAxis: valueAxis({ minInterval: Number(options && options.minInterval || 1), name: String(options && options.axisName || '') }),
           series: [{
             type: 'line',
             name: String(options && options.seriesName || options && options.title || 'Reported values'),
@@ -298,9 +292,9 @@
             connectNulls: false,
             showSymbol: true,
             symbolSize: 9,
-            lineStyle: { width: pointsOnly ? 0 : 2, color: '#79b7df' },
-            itemStyle: { color: '#79b7df' },
-            label: { show: Boolean(options && options.showLabels), position: 'top', color: '#f1f4f7' }
+            lineStyle: { width: pointsOnly ? 0 : 2, color: tone('accent-blue') },
+            itemStyle: { color: tone('accent-blue') },
+            label: { show: Boolean(options && options.showLabels), position: 'top', color: tone('text-primary') }
           }]
         });
         section.dataset.seriesMode = pointsOnly ? 'accepted-points' : 'accepted-line';
@@ -351,31 +345,18 @@
           animation: !reducedMotion(context.windowObject || root),
           backgroundColor: 'transparent',
           grid: { left: 44, right: 16, top: 12, bottom: 58 },
-          xAxis: {
-            type: 'category',
-            data: rows.map(row => String(row.label)),
-            boundaryGap: true,
-            axisLabel: { color: '#aab5bf', hideOverlap: true },
-            axisLine: { lineStyle: { color: '#355063' } }
-          },
-          yAxis: {
-            type: 'value',
-            minInterval: 1,
-            name: 'records',
-            nameTextStyle: { color: '#aab5bf' },
-            axisLabel: { color: '#aab5bf' },
-            splitLine: { lineStyle: { color: '#202d38' } }
-          },
+          xAxis: categoryAxis(rows, { boundaryGap: true }),
+          yAxis: valueAxis({ name: 'records' }),
           dataZoom: [
             { type: 'inside', filterMode: 'none', zoomOnMouseWheel: false, moveOnMouseWheel: false, moveOnMouseMove: true },
-            { type: 'slider', filterMode: 'none', height: 24, bottom: 10, borderColor: '#355063', textStyle: { color: '#aab5bf' }, brushSelect: false }
+            { type: 'slider', filterMode: 'none', height: 24, bottom: 10, borderColor: tone('border-strong'), textStyle: ink(), brushSelect: false }
           ],
           series: [{
             type: 'bar',
             name: 'Records',
             data: rows.map(row => Number(row.value)),
             barMaxWidth: 12,
-            itemStyle: { color: '#79b7df' }
+            itemStyle: { color: tone('accent-blue') }
           }]
         });
         chart.on('datazoom', event => {
@@ -645,8 +626,8 @@
 
   function addMarkerImages(map, documentObject) {
     const definitions = {
-      military: { shape: 'diamond', fill: '#eea0a0' },
-      shipping: { shape: 'circle', fill: '#79b7df' },
+      military: { shape: 'diamond', fill: tone('statement') },
+      shipping: { shape: 'circle', fill: tone('accent-blue') },
       facility: { shape: 'square', fill: '#7d8993' }
     };
     Object.entries(definitions).forEach(([name, definition]) => {
@@ -656,7 +637,7 @@
       const ctx = canvas.getContext('2d');
       ctx.clearRect(0, 0, 28, 28);
       ctx.fillStyle = definition.fill;
-      ctx.strokeStyle = '#080d13';
+      ctx.strokeStyle = tone('map-water');
       ctx.lineWidth = 2;
       ctx.beginPath();
       if (definition.shape === 'circle') ctx.arc(14, 14, 7, 0, Math.PI * 2);
@@ -668,39 +649,20 @@
   }
 
   function addReferenceLayers(map) {
-    map.addLayer({
-      id: 'guide-land-context', type: 'fill', source: 'guide-reference',
-      maxzoom: 3.8, paint: { 'fill-color': '#17232e', 'fill-opacity': 1 }
-    });
-    map.setFilter('guide-land-context', ['==', ['get', 'layer'], 'western_context_110m']);
-    map.addLayer({
-      id: 'guide-land-regional', type: 'fill', source: 'guide-reference',
-      minzoom: 0, maxzoom: 6.2, paint: { 'fill-color': '#17232e', 'fill-opacity': 1 }
-    });
-    map.setFilter('guide-land-regional', ['==', ['get', 'layer'], 'regional_50m']);
-    map.addLayer({
-      id: 'guide-land-hormuz', type: 'fill', source: 'guide-reference',
-      minzoom: 5.0, paint: { 'fill-color': '#17232e', 'fill-opacity': 1 }
-    });
-    map.setFilter('guide-land-hormuz', ['==', ['get', 'layer'], 'hormuz_10m']);
-    for (const [id, layerName, minzoom, maxzoom] of [
-      ['guide-boundary-context', 'western_context_110m', 0, 3.8],
-      ['guide-boundary-regional', 'regional_50m', 0, 6.2],
-      ['guide-boundary-hormuz', 'hormuz_10m', 5.0, 24]
-    ]) {
-      map.addLayer({
-        id, type: 'line', source: 'guide-reference', minzoom, maxzoom,
-        filter: ['==', ['get', 'layer'], layerName],
-        paint: { 'line-color': '#50616e', 'line-width': minzoom >= 5 ? 0.9 : 0.65, 'line-opacity': 0.62 }
-      });
-    }
+    const add = (type, paint) => [['context', 'western_context_110m', 0, 3.8], ['regional', 'regional_50m', 0, 6.2], ['hormuz', 'hormuz_10m', 5, 24]]
+      .forEach(([scale, layerName, minzoom, maxzoom]) => map.addLayer({
+        id: `guide-${type === 'fill' ? 'land' : 'boundary'}-${scale}`, type, source: 'guide-reference', minzoom, maxzoom,
+        filter: ['==', ['get', 'layer'], layerName], paint
+      }));
+    add('fill', { 'fill-color': tone('map-land'), 'fill-opacity': 1 });
+    add('line', { 'line-color': tone('border-strong'), 'line-width': 0.7, 'line-opacity': 0.62 });
   }
 
   function addRouteLayers(map) {
     map.addLayer({
       id: 'guide-route-halo', type: 'line', source: 'guide-routes',
       paint: {
-        'line-color': '#080d13',
+        'line-color': tone('map-water'),
         'line-width': ['interpolate', ['linear'], ['zoom'], 2, 5, 7, 8],
         'line-opacity': 0.82
       }
@@ -708,7 +670,7 @@
     map.addLayer({
       id: 'guide-routes', type: 'line', source: 'guide-routes',
       paint: {
-        'line-color': ['match', ['get', 'mode'], 'maritime', '#79b7df', 'pipeline', '#e4c384', '#b9def5'],
+        'line-color': ['match', ['get', 'mode'], 'maritime', tone('accent-blue'), 'pipeline', tone('statement'), tone('text-secondary')],
         'line-width': ['interpolate', ['linear'], ['zoom'], 2, 2.2, 7, 4.5],
         'line-opacity': 0.88,
         'line-dasharray': ['match', ['get', 'mode'], 'pipeline', ['literal', [3, 2]], 'rail', ['literal', [1, 2]], ['literal', [1, 0]]]
@@ -718,7 +680,7 @@
       id: 'guide-route-selected', type: 'line', source: 'guide-routes',
       filter: ['==', ['get', 'routeId'], '__none__'],
       paint: {
-        'line-color': '#b9def5',
+        'line-color': tone('accent-blue'),
         'line-width': ['interpolate', ['linear'], ['zoom'], 2, 5, 7, 8],
         'line-opacity': 1
       }
@@ -732,7 +694,7 @@
         'text-allow-overlap': false,
         'text-rotation-alignment': 'map'
       },
-      paint: { 'text-color': '#d9f1ff', 'text-halo-color': '#080d13', 'text-halo-width': 1.2 }
+      paint: { 'text-color': tone('text-primary'), 'text-halo-color': tone('map-water'), 'text-halo-width': 1.2 }
     });
   }
 
@@ -761,7 +723,7 @@
           'PREWAR_DRAWDOWN', '#9c78d3',
           '#7d8993'
         ],
-        'circle-stroke-color': '#080d13',
+        'circle-stroke-color': tone('map-water'),
         'circle-stroke-width': 2,
         'circle-opacity': 0.96
       }
@@ -769,7 +731,7 @@
     map.addLayer({
       id: 'guide-point-ring', type: 'circle', source: 'guide-points',
       filter: ['==', ['get', 'recordIndex'], -1],
-      paint: { 'circle-radius': 12, 'circle-color': '#080d13', 'circle-stroke-color': '#f1f4f7', 'circle-stroke-width': 2.5, 'circle-opacity': 0.9 }
+      paint: { 'circle-radius': 12, 'circle-color': tone('map-water'), 'circle-stroke-color': tone('text-primary'), 'circle-stroke-width': 2.5, 'circle-opacity': 0.9 }
     });
     map.addLayer({
       id: 'guide-points', type: 'symbol', source: 'guide-points',
@@ -804,7 +766,7 @@
         type: 'fill',
         source: 'guide-imagery-areas',
         paint: {
-          'fill-color': ['match', ['get', 'tier'], 'B', '#e4c384', '#79b7df'],
+          'fill-color': ['match', ['get', 'tier'], 'B', tone('statement'), tone('accent-blue')],
           'fill-opacity': ['match', ['get', 'tier'], 'B', 0.18, 0.05]
         }
       });
@@ -813,7 +775,7 @@
         type: 'line',
         source: 'guide-imagery-areas',
         paint: {
-          'line-color': ['match', ['get', 'tier'], 'B', '#e4c384', '#b9def5'],
+          'line-color': ['match', ['get', 'tier'], 'B', tone('statement'), tone('accent-blue')],
           'line-width': 2,
           'line-opacity': 0.9
         }
@@ -1078,11 +1040,7 @@
         status.textContent = 'Drawing geographic context…';
         const map = new capability.maplibregl.Map({
           container: viewport,
-          style: {
-            version: 8,
-            sources: {},
-            layers: [{ id: 'guide-water', type: 'background', paint: { 'background-color': '#080d13' } }]
-          },
+          style: waterStyle(),
           attributionControl: false,
           scrollZoom: false,
           dragRotate: false,
@@ -1333,11 +1291,7 @@
         if (!section.isConnected) return;
         const map = new capability.maplibregl.Map({
           container: viewport,
-          style: {
-            version: 8,
-            sources: {},
-            layers: [{ id: 'guide-water', type: 'background', paint: { 'background-color': '#080d13' } }]
-          },
+          style: waterStyle(),
           attributionControl: false,
           scrollZoom: false,
           dragRotate: false,
@@ -1357,20 +1311,20 @@
             id: 'guide-actor-regions',
             type: 'fill',
             source: 'guide-actor-regions',
-            paint: { 'fill-color': '#295d7a', 'fill-opacity': 0.32 }
+            paint: { 'fill-color': tone('accent-blue'), 'fill-opacity': 0.32 }
           });
           map.addLayer({
             id: 'guide-actor-region-lines',
             type: 'line',
             source: 'guide-actor-regions',
-            paint: { 'line-color': '#79b7df', 'line-width': 1.4, 'line-opacity': 0.9 }
+            paint: { 'line-color': tone('accent-blue'), 'line-width': 1.4, 'line-opacity': 0.9 }
           });
           map.addLayer({
             id: 'guide-actor-region-selected',
             type: 'line',
             source: 'guide-actor-regions',
             filter: ['==', ['get', 'actorId'], '__none__'],
-            paint: { 'line-color': '#f1f4f7', 'line-width': 4, 'line-opacity': 1 }
+            paint: { 'line-color': tone('text-primary'), 'line-width': 4, 'line-opacity': 1 }
           });
           if (relationshipData.collection.features.length) {
             map.addSource('guide-regional-relationships', { type: 'geojson', data: relationshipData.collection });
@@ -1379,7 +1333,7 @@
               type: 'line',
               source: 'guide-regional-relationships',
               paint: {
-                'line-color': ['match', ['get', 'relationClass'], 'mediation', '#e4c384', 'proposal', '#aab5bf', '#79b7df'],
+                'line-color': ['match', ['get', 'relationClass'], 'mediation', tone('statement'), 'proposal', tone('text-secondary'), tone('accent-blue')],
                 'line-width': ['match', ['get', 'relationClass'], 'agreement', 3.1, 'mediation', 2.5, 2.1],
                 'line-opacity': 0.94,
                 'line-dasharray': ['match', ['get', 'relationClass'], 'mediation', ['literal', [4, 2]], 'proposal', ['literal', [1, 2]], ['literal', [1, 0]]]
@@ -1390,7 +1344,7 @@
               type: 'line',
               source: 'guide-regional-relationships',
               filter: ['==', ['get', 'relationshipId'], '__none__'],
-              paint: { 'line-color': '#f1f4f7', 'line-width': 5, 'line-opacity': 1 }
+              paint: { 'line-color': tone('text-primary'), 'line-width': 5, 'line-opacity': 1 }
             });
           }
 
