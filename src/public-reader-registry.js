@@ -508,6 +508,8 @@
     card(g,'Sustained strikes and mounting losses','Repeated strikes, interceptions and infrastructure damage accumulated through the spring and summer.','SPRING–SUMMER');
     card(g,'Hormuz coercion and interim bargain','Iran used maritime disruption as leverage; the June MOU temporarily structured behavior but did not become a final settlement.','JUNE–AUGUST');
     card(g,'Renewed pressure and regional spillover','By September, Hormuz remained badly disrupted, Yemen fighting intensified, Saudi energy infrastructure was hit and talks were unsettled.','SEPTEMBER');
+    const topics=article.querySelector('.story-topics'), days=[...article.querySelectorAll('.timeline-density-bin')];
+    if(topics&&days.length&&base.StoryVisual) topics.prepend(base.StoryVisual.phaseBands(topics,days[0].dataset.start,days.at(-1).dataset.end,[['Opening strikes','February to March','2026-02-28','2026-03-31'],['Sustained strikes','Spring to summer','2026-04-01','2026-08-31'],['Hormuz and the interim deal','June to August','2026-06-01','2026-08-31'],['Renewed pressure','September','2026-09-01','2026-09-30']]));
     roadToWar(article, context);
   }
 
@@ -606,10 +608,8 @@
     add(s,'p','lead-copy',`${map.size} tracked facilities. Red, yellow, blue and green show verified findings. Teal means assumed operating, not confirmed undamaged. Purple means a prewar withdrawal.`);
     const order=['RED','YELLOW','BLUE','GREEN','PRESUMED_OPERABLE','PREWAR_DRAWDOWN','UNCLASSIFIED'], groups=new Map(order.map(k=>[k,[]]));
     map.forEach((r,id)=>groups.get(stateFor(id,r)).push([id,r]));
-    const bar=add(s,'div','reader-facility-status-bar');
-    bar.setAttribute('role','img');
-    bar.setAttribute('aria-label',order.map(k=>`${FACILITY_PUBLIC_STATE[k][0]}: ${groups.get(k).length}`).join('; '));
-    order.forEach(k=>{const n=groups.get(k).length;if(!n)return;const z=add(bar,'span',`reader-facility-segment ${FACILITY_PUBLIC_STATE[k][1]}`);z.style.width=`${map.size?n/map.size*100:0}%`;z.title=`${FACILITY_PUBLIC_STATE[k][0]}: ${n}`;});
+    const tiles=order.flatMap(k=>groups.get(k).map(([id,record])=>({id,record,state:k})));
+    base.StoryVisual?.facilityBoard(s,tiles,{order,states:FACILITY_PUBLIC_STATE},id=>[...s.querySelectorAll('.reader-facility-card')].find(c=>c.dataset.facilityId===id));
     const legend=add(s,'div','reader-status-legend');
     order.forEach(k=>{const item=add(legend,'span',`reader-status-key ${FACILITY_PUBLIC_STATE[k][1]}`);add(item,'strong','',String(groups.get(k).length));item.append(article.ownerDocument.createTextNode(` ${FACILITY_PUBLIC_STATE[k][0]}`));});
     const panels=add(s,'div','reader-facility-panels');
@@ -626,7 +626,7 @@
       });
     });
     const m=article.querySelector(':scope > .context-map'); if(m) article.insertBefore(s,m); else article.querySelector('.page-intro')?.after(s);
-    const full=article.querySelector('.reader-full-facility-records')||findSection(article,/^Facility assessments$/i); if(full) collapse(full,`Browse full facility records (${map.size})`);
+    const full=article.querySelector('.reader-full-facility-records')||findSection(article,/^Facility (assessments|status)$/i); if(full) collapse(full,`Browse full facility records (${map.size})`);
   }
 
   function losses(article, context) {
@@ -710,6 +710,7 @@
     intro(article,'Weapons are organized by incident: launches, interceptions, impacts, and damage.');
     const s=section(article,'No single whole-war percentage','Launches, interceptions, penetrations, impacts and damage come from different incidents, sources and time periods. Those numbers are not one shared total.');
     card(s,'Sep. 8 Jordan-base attack','Jordan reported 20 ballistic missiles launched and 18 intercepted; it initially said two fell in unpopulated areas. Later U.S.-sourced reporting established real aircraft damage, so this is not a clean 18-of-20 interception-to-zero-hit chain.','EVENT-LEVEL CHAIN');
+    base.StoryVisual?.launchTally(s);
     const m=findSection(article,/^What counts mean$/i);if(m)collapse(m,'How weapon counts are kept compatible');
   }
 
@@ -822,7 +823,7 @@
     const legend = add(host, 'div', 'forecast-revision-legend');
     add(legend, 'span', 'forecast-legend-before', '◯ Prewar estimate');
     add(legend, 'span', 'forecast-legend-after', '● Current estimate');
-    add(legend, 'span', 'forecast-legend-zero', '│ Zero growth');
+    add(legend, 'span', 'forecast-legend-zero', '│ Zero growth. The shaded side is a shrinking economy');
     const chart = add(host, 'div', 'forecast-revision-plot');
     chart.setAttribute('role', 'group');
     chart.setAttribute('aria-label', 'Country-by-country GDP growth forecast revisions');
@@ -836,13 +837,14 @@
     add(axisTrack, 'span', 'forecast-revision-axis-min', min.toFixed(0) + '%');
     add(axisTrack, 'span', 'forecast-revision-axis-zero', '0%');
     add(axisTrack, 'span', 'forecast-revision-axis-max', max.toFixed(0) + '%');
-    for (const row of rows) {
+    for (const row of [...rows].sort((a, b) => a.delta - b.delta)) {
       const line = add(chart, 'div', 'forecast-revision-row');
       line.dataset.country = row.country;
       const country = add(line, 'strong', 'forecast-revision-country', row.country);
       const graph = add(line, 'div', 'forecast-revision-scale');
       graph.setAttribute('role','img');
       graph.setAttribute('aria-label', row.country + ': prewar ' + signed(row.prewar) + ' percent, current ' + signed(row.current) + ' percent, revision ' + signed(row.delta) + ' percentage points');
+      graph.style.setProperty('--zero-position', percent(0));
       const zero = add(graph, 'span', 'forecast-revision-zero');
       zero.style.left = percent(0);
       const track = add(graph, 'span', 'forecast-revision-connector');

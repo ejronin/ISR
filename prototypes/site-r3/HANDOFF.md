@@ -26,6 +26,25 @@ The owner's authority and its limits are in `prototypes/visual-identity-r1/HANDO
 | Which points and routes are shown | Keep | Unchanged | Data |
 | Text tables under charts and maps | Keep | Unchanged | They carry the evidence |
 
+## The war pages, reworked
+
+The owner asked for this in words: "part of the explicit request is to rework these to fit the style and find better representations or use updated methods of telling that story visually: Conflict maps, map points, routes and forecasts. The war timeline, campaigns, bases, weapons, losses and damage images". It covers how they look and explain themselves. The data stays as it was.
+
+| Part | Was | Now |
+| --- | --- | --- |
+| War timeline | A second bar chart of the same daily counts | Six subjects by date, phase brackets above, a column selects its days. Records with no subject yet are named as such |
+| Campaigns | A pile of cards | Who each of the 81 strike records names, by date, and how far the proof goes |
+| Map points | Records at one place hid each other | A counted circle that lists them. Points do not move |
+| Routes | Lines without stops | The same lines, plus named stops in order, marked as not to scale |
+| Forecast lines | Colliding sanctions labels, cut off on a computer | Sanctions as ticks along the foot, Iran in ink, full width |
+| Forecast change | In file order | Largest fall first, shrinking side shaded |
+| Bases | A count per status | A tile per site by country; broken outline means assumed or not classified |
+| Weapons | Separate cards | Bars with an open end for "more than"; one attack drawn missile by missile |
+| Losses | Counts by accounting category | A tile per record, with its quantity or a question mark. Categories are folded beneath |
+| Damage images | A sideways strip, some named "Recorded evidence" | A wall of bracketed cards, named after their site |
+
+Loss cards keep the quantity and its caution in view and fold the other facts under "Full record". The code is `StoryVisual` in `js/public-ia.js`, called from there and from `src/public-reader-registry.js`. No test was changed for this part.
+
 ## Where the code is
 
 - `js/public-ia.js`: shell, Contents, All Events, record cards, and `VisualAid` (dates, map key, name placement, text tables).
@@ -38,7 +57,7 @@ The owner's authority and its limits are in `prototypes/visual-identity-r1/HANDO
 Compared with the merged site on all 27 pages: no link, filter choice or record identifier was lost, and every map source and every chart table row is the same. The one added map source, `guide-reference-edge`, masks the area beyond the reference drawing and holds no record. Text differences are readable dates, menu words, map-key words, and the generic heading "Documented recent development", which was removed.
 
 - All twelve browser suites pass. So do the repository checks, `scripts/validate.py` and `build_public_release.py --check`, apart from the four tests under "Exceptions".
-- Contrast: 19,166 pieces of text in light and dark, none below WCAG AA.
+- Contrast: 17,316 visible pieces of text in light and dark, none below WCAG AA.
 - Widths 320, 390, 720 and 1440: no sideways scrolling.
 
 **Two tests were edited because the design changed the words they look for:** the map view buttons in `tests/browser-public-phase9.js` and the route key in `tests/browser-public-parity-batch3.js`.

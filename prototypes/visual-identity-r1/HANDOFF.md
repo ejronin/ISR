@@ -130,3 +130,7 @@ Anthropic's frontend-design and Design plugins are published but not installed o
 ## Licenses
 
 Guide Gothic is a renamed subset of Source Sans Pro, Guide Roman of STIX General, both SIL OFL 1.1. They are renamed because the licenses reserve the original names. Geography is Natural Earth 5.1.1, public domain. Logo, icons and charts are original.
+
+### War pages, December 31, 2026
+
+The owner then named the conflict maps, map points, routes, forecasts, war timeline, campaigns, bases, weapons, losses and damage images as part of the request: rework them to fit the style and find better ways to tell the story visually. The points, routes, figures, records and sources stay unchanged. See `prototypes/site-r3/HANDOFF.md`.

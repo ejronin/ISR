@@ -988,6 +988,7 @@
             section.dispatchEvent(new CustomEvent('guide:map-selection', { bubbles: true, detail: { type: 'record', recordIndex: index, record: records[index] } }));
             if (feature) map.easeTo({ center: feature.geometry.coordinates, duration: reducedMotion(context.windowObject || root) ? 0 : 260 });
           };
+          section._atlasFocusIndex = focusRecordByIndex;
           if (pendingFocusKey && recordIndexByKey.has(pendingFocusKey)) {
             focusRecordByIndex(recordIndexByKey.get(pendingFocusKey));
             pendingFocusKey = '';

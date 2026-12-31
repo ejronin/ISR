@@ -1791,7 +1791,10 @@
     });
     card.dataset.lossId = record.loss_id; card.dataset.lossActor = String(record.owner || record.side || '').toLowerCase(); card.dataset.lossService = String(record.service || '').toLowerCase(); card.dataset.lossClass = String(record.accounting_category || '').toLowerCase(); card.dataset.lossPhysical = String(record.status || '').toLowerCase(); card.dataset.lossEvidence = String(record.confidence || '').toLowerCase();
     appendActorIdentities(card, context, [record.owner || record.side]);
-    addFactList(card, [['Asset class', materialAssetClass(record)], ['Service', publicNarrative(record.service, 'Unresolved')], ['Type', plainLabel(record.accounting_category, 'Unresolved')], ['Quantity', record.quantity === null || record.quantity === undefined ? 'Unknown' : formatQuantity(record)], ['Quantity note', record.quantity === null || record.quantity === undefined ? 'Unknown does not mean zero' : publicNarrative(record.quantity_qualifier, 'Exact quantity recorded')], ['Loss status', plainLabel(record.status, 'Unresolved')], ['Evidence strength', plainLabel(record.confidence, 'Unresolved')], ['Date', readableDate(record.event_date)]]);
+    // The quantity and its caution stay in view. The rest folds away.
+    addFactList(card, [['Quantity', record.quantity === null || record.quantity === undefined ? 'Unknown' : formatQuantity(record)], ['Quantity note', record.quantity === null || record.quantity === undefined ? 'Unknown does not mean zero' : publicNarrative(record.quantity_qualifier, 'Exact quantity recorded')]]);
+    const facts = append(card, 'details', 'loss-facts'); append(facts, 'summary', '', 'Full record');
+    addFactList(facts, [['Asset class', materialAssetClass(record)], ['Service', publicNarrative(record.service, 'Unresolved')], ['Type', plainLabel(record.accounting_category, 'Unresolved')], ['Loss status', plainLabel(record.status, 'Unresolved')], ['Evidence strength', plainLabel(record.confidence, 'Unresolved')], ['Date', readableDate(record.event_date)]]);
     if (record.side === 'CIVILIAN/COMMERCIAL' || String(record.side || '').includes('COMMERCIAL')) { const link = append(card, 'a', 'inline-route-link', context.route.key === 'hormuz.shipping' ? 'Open in the complete Losses record' : 'Open related Shipping & Trade context'); link.href = routeHref(context.route.key === 'hormuz.shipping' ? 'military.losses' : 'hormuz.shipping', { loss: record.loss_id }); }
     return card;
   }
@@ -2391,6 +2394,7 @@
       addBarChart(tempo, tempoRows, { label: 'Recorded military activity by month', note: 'Number of documented military events—not weapons fired. One record can describe a wave, and quieter dates may reflect gaps in available reporting.', key: 'campaign-tempo', valuesLabel: 'Recorded military-event counts', tableCaption: 'Recorded military events by month', categoryLabel: 'Period', valueLabel: 'Recorded events', numericNote: 'These are recorded military-event counts. They are not totals for weapons, successful hits, destruction, or the complete pace of fighting.' });
     }
     const strikes = recordArray(modelData(context.model, 'reconciliation.strikes')); frame.article.append(createRepresentativeMap(context, { typeLabel: 'STRIKE GEOGRAPHY', cameraModes: ['theater', 'gulf'], title: 'Strike geography', records: strikes, description: `${strikes.length.toLocaleString()} documented strike locations are plotted. Location precision follows the source record.` })); renderUnplottedRegionalEvents(frame.article, context, 'military');
+    strikeLanes(tempo, strikes);
     const coalitionIranStrikes = strikes.filter(strike => /USA|US_ISR_COMBINED/.test(String(strike.actor || '')) && strike.target_type !== 'maritime_blockade_strike' && Number(strike.lat) >= 25 && Number(strike.lat) <= 40 && Number(strike.lon) >= 44 && Number(strike.lon) <= 64); const effects = addSection(frame.article, 'U.S. / coalition attacks inside Iran: what the evidence establishes'); append(effects, 'p', 'section-note', 'The attack, the physical damage and what it changed are separate findings. An unknown later result stays unknown.'); const effectsList = append(effects, 'div', 'record-list two-column-list'); coalitionIranStrikes.forEach(strike => { const card = addProvenanceCard(effectsList, context, { kicker: `${readableDate(strike.event_date)} · ${plainLabel(strike.verification)}`, title: publicNarrative(strike.name, strike.id), text: publicNarrative(strike.target_type || strike.purpose, 'Attack occurrence recorded; the target finding remains bounded by the cited source.'), technicalId: strike.id, technicalIdLabel: 'Stable strike record ID', item: strike }); card.dataset.strikeEffectId = strike.id; appendActorIdentities(card, context, [strike.actor || 'Actor unresolved']); addFactList(card, [['Attack occurrence', publicNarrative(strike.target_type || strike.purpose, 'Recorded; detail unresolved')], ['Physical effect', publicNarrative(strike.impact_grade || strike.effect, 'Unresolved')], ['Operating result', publicNarrative(strike.operational_effect, 'Unresolved unless separately established by the evidence')]]); });
     const damageObservations = recordArray(modelData(context.model, 'forensic.damage_observations')); const physical = addSection(frame.article, 'What was physically damaged?'); append(physical, 'p', 'section-note', 'These records show physical damage. Operating effects are shown separately.'); const physicalList = append(physical, 'div', 'record-list two-column-list'); damageObservations.forEach(observation => { const card = addProvenanceCard(physicalList, context, { kicker: `${plainLabel(observation.damage_confidence)} evidence strength`, title: publicNarrative(observation.target, observation.observation_id), text: publicNarrative(observation.observation), meta: 'Operating effect is shown separately.', technicalId: observation.observation_id, technicalIdLabel: 'Stable damage record ID', item: { source_ids: asArray(observation.sources) } }); card.dataset.damageObservationId = observation.observation_id; });
     const audits = recordArray(modelData(context.model, 'forensic.facility_claim_audits')); const propositions = addSection(frame.article, 'What did the damage change?'); append(propositions, 'p', 'section-note', 'Facility impacts and operating condition by site.'); const facilities = recordArray(modelData(context.model, 'ledger.facilities')); audits.forEach(audit => { const group = append(propositions, 'article', 'effect-proposition-group'); group.dataset.facilityAuditId = audit.facility_audit_id; append(group, 'h3', '', publicNarrative(audit.facility_name, audit.facility_id)); const list = append(group, 'div', 'record-list'); asArray(audit.propositions).forEach(proposition => addProvenanceCard(list, context, { kicker: `${plainLabel(proposition.axis, 'Evidence question')} · ${plainLabel(proposition.disposition)}`, title: publicNarrative(proposition.question), text: asArray(proposition.inference_basis).map(publicNarrative).join(' '), meta: `Evidence strength: ${plainLabel(proposition.analytic_confidence)}`, item: { source_ids: asArray(proposition.basis_sources) }, relatedRecords: [audit.facility_id] })); const facility = facilities.find(record => record.facility_id === audit.facility_id); if (facility) { const link = append(group, 'a', 'inline-route-link', `Open ${publicNarrative(facility.name, audit.facility_name)} in Bases & Infrastructure`); link.href = routeHref('military.facilities', { facility: audit.facility_id }); } });
@@ -2546,7 +2550,7 @@
 
   function WeaponsPage(context) {
     const frame = pageFrame(context, 'Weapons fired, weapons that reached a target, and equipment destroyed are different counts. This page keeps them separate.');
-    const expenditure = recordArray(modelData(context.model, 'ledger.munitions_expenditure')); const attrition = modelData(context.model, 'ledger.attrition_series'); const chartRenderer = root && root.AtlasVisualizationRenderer; const materialLosses = recordArray(modelData(context.model, 'current.material_losses')); const assetDisplay = modelData(context.model, 'analysis.asset_display'); const envelopes = modelData(context.model, 'forensic.loss_envelopes'); const rule = addSection(frame.article, 'What the counts mean'); append(rule, 'p', 'lead-copy', publicNarrative(modelData(context.model, 'ledger.munitions_expenditure').rule)); const quantitative = addSection(frame.article, 'Supported expenditure series'); append(quantitative, 'p', 'section-note', 'Only compatible accepted series are connected. Event-level launches, cumulative snapshots, interceptions, impacts and losses are not merged into one denominator.'); const usSeries = asArray(attrition.series && attrition.series.us_coalition_munitions_expenditure).filter(point => /tomahawk/i.test(String(point.munition || ''))).map(point => ({ label: point.date, value: point.value, display: `${point.qualifier === '>' ? 'More than ' : ''}${formatNumber(point.value)} ${publicNarrative(point.munition)}` })); if (chartRenderer && typeof chartRenderer.createTimeSeries === 'function' && usSeries.length > 1) quantitative.append(chartRenderer.createTimeSeries(context, { typeLabel: 'COMPATIBLE CUMULATIVE SERIES', title: 'Reported U.S. Tomahawk expenditure lower bound', description: 'Later cumulative reporting supersedes earlier cumulative reporting; the values are not added together.', rows: usSeries, axisName: 'Tomahawks', seriesName: 'Reported cumulative lower bound', key: 'weapons-us-tomahawk-series', valuesLabel: 'Accepted Tomahawk cumulative observations', tableCaption: 'Accepted U.S. Tomahawk cumulative observations', categoryLabel: 'Date', valueLabel: 'Reported cumulative count', numericNote: 'This line is limited to the compatible Tomahawk cumulative series and does not include unrelated strike-munition aggregates.' })); const iranOpening = asArray(attrition.series && attrition.series.iran_aligned_munitions_expenditure).filter(point => point.date === '2026-03-04').map(point => ({ label: publicNarrative(point.munition, 'munition'), value: point.value, display: `${point.qualifier === '>' ? 'More than ' : ''}${formatNumber(point.value)}` })); if (chartRenderer && typeof chartRenderer.createCategoryBars === 'function' && iranOpening.length) quantitative.append(chartRenderer.createCategoryBars(context, { typeLabel: 'OPENING CUMULATIVE LOWER BOUNDS', title: 'Iranian opening expenditure snapshots', description: 'Same accepted cutoff; separate munition families. These bars are not interception or impact counts.', rows: iranOpening, key: 'weapons-iran-opening-snapshot', valuesLabel: 'Accepted opening expenditure lower bounds', tableCaption: 'Iranian opening expenditure lower bounds by munition family', categoryLabel: 'Munition family', valueLabel: 'Reported lower bound', numericNote: 'Launch expenditure is not the same as interception, impact, target hit or destruction.' })); const sides = addSection(frame.article, 'Weapons used'); const columns = append(sides, 'div', 'comparison-grid'); ['U.S./COALITION', 'IRAN/ALIGNED'].forEach(side => { const column = append(columns, 'section', 'comparison-column'); const heading = append(column, 'h3', 'actor-section-heading'); heading.append(context.services.actorIdentity.create(context.documentObject, side === 'U.S./COALITION' ? 'United States' : 'Iran')); append(heading, 'span', '', side === 'U.S./COALITION' ? ' / coalition' : ' / aligned'); expenditure.filter(record => record.side === side).forEach(record => { const card = addProvenanceCard(column, context, { kicker: `${readableDate(record.period_end || record.event_date)} · ${plainLabel(record.evidence_type)}`, title: `${formatQuantity(record)} ${publicNarrative(record.munition)}`, text: publicNarrative(record.note), meta: record.cost_low ? `Recorded cost basis: $${(Number(record.cost_low) / 1e9).toFixed(2)} billion` : plainLabel(record.cost_status, 'No compatible price basis recorded'), item: record }); card.dataset.expenditureId = record.expenditure_id; appendActorIdentities(card, context, [record.actor || record.side]); }); });
+    const expenditure = recordArray(modelData(context.model, 'ledger.munitions_expenditure')); const attrition = modelData(context.model, 'ledger.attrition_series'); const chartRenderer = root && root.AtlasVisualizationRenderer; const materialLosses = recordArray(modelData(context.model, 'current.material_losses')); const assetDisplay = modelData(context.model, 'analysis.asset_display'); const envelopes = modelData(context.model, 'forensic.loss_envelopes'); const rule = addSection(frame.article, 'What the counts mean'); append(rule, 'p', 'lead-copy', publicNarrative(modelData(context.model, 'ledger.munitions_expenditure').rule)); launchCounts(rule, expenditure); const quantitative = addSection(frame.article, 'Supported expenditure series'); append(quantitative, 'p', 'section-note', 'Only compatible accepted series are connected. Event-level launches, cumulative snapshots, interceptions, impacts and losses are not merged into one denominator.'); const usSeries = asArray(attrition.series && attrition.series.us_coalition_munitions_expenditure).filter(point => /tomahawk/i.test(String(point.munition || ''))).map(point => ({ label: point.date, value: point.value, display: `${point.qualifier === '>' ? 'More than ' : ''}${formatNumber(point.value)} ${publicNarrative(point.munition)}` })); if (chartRenderer && typeof chartRenderer.createTimeSeries === 'function' && usSeries.length > 1) quantitative.append(chartRenderer.createTimeSeries(context, { typeLabel: 'COMPATIBLE CUMULATIVE SERIES', title: 'Reported U.S. Tomahawk expenditure lower bound', description: 'Later cumulative reporting supersedes earlier cumulative reporting; the values are not added together.', rows: usSeries, axisName: 'Tomahawks', seriesName: 'Reported cumulative lower bound', key: 'weapons-us-tomahawk-series', valuesLabel: 'Accepted Tomahawk cumulative observations', tableCaption: 'Accepted U.S. Tomahawk cumulative observations', categoryLabel: 'Date', valueLabel: 'Reported cumulative count', numericNote: 'This line is limited to the compatible Tomahawk cumulative series and does not include unrelated strike-munition aggregates.' })); const iranOpening = asArray(attrition.series && attrition.series.iran_aligned_munitions_expenditure).filter(point => point.date === '2026-03-04').map(point => ({ label: publicNarrative(point.munition, 'munition'), value: point.value, display: `${point.qualifier === '>' ? 'More than ' : ''}${formatNumber(point.value)}` })); if (chartRenderer && typeof chartRenderer.createCategoryBars === 'function' && iranOpening.length) quantitative.append(chartRenderer.createCategoryBars(context, { typeLabel: 'OPENING CUMULATIVE LOWER BOUNDS', title: 'Iranian opening expenditure snapshots', description: 'Same accepted cutoff; separate munition families. These bars are not interception or impact counts.', rows: iranOpening, key: 'weapons-iran-opening-snapshot', valuesLabel: 'Accepted opening expenditure lower bounds', tableCaption: 'Iranian opening expenditure lower bounds by munition family', categoryLabel: 'Munition family', valueLabel: 'Reported lower bound', numericNote: 'Launch expenditure is not the same as interception, impact, target hit or destruction.' })); const sides = addSection(frame.article, 'Weapons used'); const columns = append(sides, 'div', 'comparison-grid'); ['U.S./COALITION', 'IRAN/ALIGNED'].forEach(side => { const column = append(columns, 'section', 'comparison-column'); const heading = append(column, 'h3', 'actor-section-heading'); heading.append(context.services.actorIdentity.create(context.documentObject, side === 'U.S./COALITION' ? 'United States' : 'Iran')); append(heading, 'span', '', side === 'U.S./COALITION' ? ' / coalition' : ' / aligned'); expenditure.filter(record => record.side === side).forEach(record => { const card = addProvenanceCard(column, context, { kicker: `${readableDate(record.period_end || record.event_date)} · ${plainLabel(record.evidence_type)}`, title: `${formatQuantity(record)} ${publicNarrative(record.munition)}`, text: publicNarrative(record.note), meta: record.cost_low ? `Recorded cost basis: $${(Number(record.cost_low) / 1e9).toFixed(2)} billion` : plainLabel(record.cost_status, 'No compatible price basis recorded'), item: record }); card.dataset.expenditureId = record.expenditure_id; appendActorIdentities(card, context, [record.actor || record.side]); }); });
     const series = addSection(frame.article, 'Reported totals over time'); append(series, 'p', 'section-note', 'Cumulative and incident figures by reporting period.'); const seriesGrid = append(series, 'div', 'record-list two-column-list'); Object.entries(attrition.series || {}).filter(([key]) => key.includes('munitions_expenditure')).forEach(([key, points]) => { asArray(points).forEach(point => { const card = addProvenanceCard(seriesGrid, context, { kicker: `${readableDate(point.date)} · ${plainLabel(point.value_type, 'Recorded series value')}`, title: `${point.qualifier === '>' ? 'More than ' : ''}${formatNumber(point.value)} ${publicNarrative(point.munition, 'munitions')}`, text: publicNarrative(point.note, 'A launch or expenditure value does not establish interception, impact, target hit or destruction.'), meta: `Record: ${plainLabel(key)}`, item: point }); appendActorIdentities(card, context, [key.startsWith('iran_') ? 'Iran' : 'United States']); }); });
     const approvedMetrics = addSection(frame.article, 'Missile and launcher estimates'); append(approvedMetrics, 'p', 'section-note', 'Neutralized ≠ destroyed. Missile and launcher estimates by category and source.'); const metricGrid = append(approvedMetrics, 'div', 'record-list two-column-list'); asArray(assetDisplay.iran && assetDisplay.iran.headline_categories).filter(item => ['launchers', 'missile_inventory'].includes(item.id)).forEach(item => { const card = addProvenanceCard(metricGrid, context, { kicker: plainLabel(item.public_status), title: `${item.headline} · ${item.label}`, text: publicNarrative(item.note || item.scope), meta: `${publicNarrative(item.subheadline)} · ${publicNarrative(item.scope)}`, item }); card.dataset.weaponMetricId = item.id; appendActorIdentities(card, context, ['Iran']); if (item.components) addFactList(card, item.components.map(([label, value]) => [label, formatNumber(value)])); }); const missileEnvelope = asArray(envelopes.categories).find(item => item.category === 'MISSILE_UAS_INVENTORY'); if (missileEnvelope) { const range = missileEnvelope.cost_model_range_usd || {}; addProvenanceCard(metricGrid, context, { kicker: 'Estimated range · not a confirmed inventory count', title: `${formatUsd(range.low)} – ${formatUsd(range.high)}`, text: 'Estimated value range for missile/UAS inventory. It remains an estimate and is not added to launch counts.', meta: `Middle estimate: ${formatUsd(range.central)}`, item: { source_ids: asArray(missileEnvelope.envelopes).flatMap(sourceIdsFrom) } }); }
     const linked = materialLosses.filter(record => record.side !== 'CIVILIAN/COMMERCIAL' && /(air|aircraft|helicopter|missile|drone|uas|launcher|radar|patriot|thaad)/i.test(`${record.item || ''} ${record.service || ''}`)); const durable = addSection(frame.article, 'Related equipment losses'); append(durable, 'p', 'section-note', `${linked.length.toLocaleString()} loss records are linked by the recorded item or service. They remain separate from weapons used.`); const durableList = append(durable, 'div', 'record-list two-column-list'); linked.forEach(record => { const card = addLossCard(durableList, context, record); card.dataset.weaponLossId = record.loss_id; });
@@ -2584,12 +2588,15 @@
     const descriptors = imageryRecords.flatMap(record => imageryPayloads(record)).map(payload => imageryDescriptor(payload, context.services.locationResolver, facilities));
 
     let mapView = null;
+    // A picture record without a written title takes the name of the site it refers to.
+    const titleOf = item => { const site = facilities.find(record => [record.facility_id, record.id].includes(item.evidenceRecord.facility_ref || item.evidenceRecord.facility_id)); return mapTitle(item.evidenceRecord, item.point && item.point.label || site && site.name); };
     if (descriptors.length) {
       const selected = addSection(frame.article, 'Selected imagery', 'content-section imagery-selected-section');
       append(selected, 'p', 'section-note', 'An attack record establishes an event. A physical damage observation records what imagery or reporting shows. Operating effect requires separate evidence and is not inferred from visible damage alone.');
       const workspace = append(selected, 'div', 'imagery-review-workspace');
       const plate = append(workspace, 'figure', 'imagery-selected-plate');
       const detail = append(workspace, 'div', 'imagery-selected-detail');
+      append(selected, 'p', 'chart-hint', `Each card is one record. A closed bracket is a confirmed place, and a broken one is not.${descriptors.some(item => item.imageUrl) ? '' : ' The Guide holds no picture files itself, so each card leads to the sources that describe or show the damage.'}`);
       const filmstrip = append(selected, 'div', 'imagery-filmstrip');
       filmstrip.setAttribute('role', 'list');
       const buttons = [];
@@ -2608,7 +2615,7 @@
         detail.replaceChildren();
         selected.dataset.selectedImageryIndex = String(index);
         selected.dataset.selectedImageryTier = item.tier;
-        const title = mapTitle(item.evidenceRecord, item.point && item.point.label);
+        const title = titleOf(item);
         const owner = imageryActor(item, facilities);
         if (item.imageUrl) {
           const image = append(plate, 'img', 'imagery-selected-image');
@@ -2656,7 +2663,7 @@
         button.dataset.imageryTier = item.tier;
         const owner = imageryActor(item, facilities);
         append(button, 'span', 'card-kicker', publicNarrative(item.record.imagery_type, item.evidenceRecord.observation_id ? 'Physical damage observation' : 'Imagery evidence'));
-        append(button, 'strong', '', mapTitle(item.evidenceRecord, item.point && item.point.label));
+        append(button, 'strong', '', titleOf(item));
         const readerForm = item.imageUrl ? 'Image available' : item.tier === 'B' ? 'Mapped footprint' : item.point ? 'Location confirmed' : 'Source links';
         append(button, 'small', '', [owner, readerForm].filter(Boolean).join(' · '));
         button.addEventListener('click', () => renderSelected(index));
@@ -2695,14 +2702,14 @@
       const summary = append(details, 'summary', 'imagery-summary');
       summary.append(context.services.actorIdentity.create(context.documentObject, owner || 'Actor unresolved'));
       const summaryText = append(summary, 'span', 'imagery-summary-copy');
-      append(summaryText, 'strong', '', mapTitle(item.evidenceRecord, item.point && item.point.label));
+      append(summaryText, 'strong', '', titleOf(item));
       append(summaryText, 'small', '', observation ? `${plainLabel(item.evidenceRecord.damage_confidence, 'Evidence status recorded')} · ${tierText}` : tierText);
       const detailBody = append(details, 'div', 'imagery-detail-body');
       const card = addProvenanceCard(detailBody, context, {
         kicker: observation
           ? `Physical damage observation · ${plainLabel(item.evidenceRecord.damage_confidence, 'Evidence status recorded')}`
           : publicNarrative(item.record.imagery_type, 'Imagery evidence'),
-        title: mapTitle(item.evidenceRecord, item.point && item.point.label),
+        title: titleOf(item),
         text: publicNarrative(item.evidenceRecord.observation || item.record.limitations || item.evidenceRecord.event && item.evidenceRecord.event.summary, tierText),
         meta: observation
           ? `${tierText} Location certainty: ${plainLabel(item.evidenceRecord.location_confidence, 'Unresolved')}. Operating effect is shown separately.`
@@ -5230,20 +5237,24 @@ function enhanceTimelineVisual(article, context) {
     const end = new Date(Math.min(parseDay(conflictEnd).getTime(), start.getTime() + (binSize - 1) * 86400000)); const startValue = dayString(start); const endValue = dayString(end);
     const records = wartime.filter(item => { const date = eventDate(item); return date >= startValue && date <= endValue; }); bins.push({ start: startValue, end: endValue, count: records.length });
   }
-  const maxCount = Math.max(1, ...bins.map(bin => bin.count));
+  const lanes = bins.map(bin => STORY_TOPICS.map(topic => wartime.filter(item => { const date = eventDate(item); return date >= bin.start && date <= bin.end && eventTopic(item) === topic; }).length));
   const density = element(context.documentObject, 'section', 'timeline-density-overview analytical-hero'); density.dataset.timelineDensity = 'record-count-only';
-  append(density, 'h2', '', 'Conflict tempo at a glance'); append(density, 'p', 'section-note', 'Bar height shows the number of recorded events in each interval. A larger cluster means more recorded events—not greater strategic importance. Select a bar to show only that date span in the timeline below.');
-  const strip = append(density, 'div', 'timeline-density-strip'); strip.setAttribute('role', 'group'); strip.setAttribute('aria-label', 'Recorded event density across the full conflict');
-  const activeWindow = append(density, 'p', 'timeline-density-selection', 'Full conflict selected. Choose a bar to narrow the timeline below.'); activeWindow.setAttribute('aria-live', 'polite');
+  append(density, 'h2', '', 'What the war was about, and when'); append(density, 'p', 'section-note', `Each column covers ${binSize} days and each row is one subject. The number is how many events are on record, and a stronger color means more of them. More records mean more was written down, not greater strategic importance. Select a column to show only those days below.`);
+  const chart = append(density, 'div', 'story-topics'); monthRuler(chart, conflictStart, conflictEnd);
+  const sorted = wartime.filter(item => eventTopic(item) !== 'Wider record').map(eventDate).sort().pop(); const unsorted = wartime.filter(item => eventDate(item) > sorted).length;
+  if (unsorted) append(density, 'p', 'chart-hint', `The ${unsorted} records after ${readableDate(sorted)} are not sorted by subject yet. They all sit in “Wider record”, so an empty square there does not mean nothing happened.`);
+  const names = append(chart, 'div', 'story-topic-names'); names.setAttribute('aria-hidden', 'true'); STORY_TOPICS.concat('All records').forEach(topic => append(names, 'span', '', topic));
+  const strip = append(chart, 'div', 'timeline-density-strip'); strip.setAttribute('role', 'group'); strip.setAttribute('aria-label', 'Recorded event density across the full conflict');
+  const activeWindow = append(density, 'p', 'timeline-density-selection', 'Full conflict selected. Choose a column to narrow the timeline below.'); activeWindow.setAttribute('aria-live', 'polite');
   const syncDensitySelection = () => {
     const inputs = explorer.querySelectorAll('.timeline-controls input[type="date"]'); if (inputs.length < 2) return;
     let matched = null;
     strip.querySelectorAll('.timeline-density-bin').forEach(button => { const active = button.dataset.start === inputs[0].value && button.dataset.end === inputs[1].value; button.classList.toggle('selected', active); button.setAttribute('aria-pressed', String(active)); if (active) matched = button; });
-    activeWindow.textContent = matched ? `${readableDate(matched.dataset.start)} – ${readableDate(matched.dataset.end)} selected · ${matched.dataset.count} recorded event${Number(matched.dataset.count) === 1 ? '' : 's'} shown in the timeline below.` : (inputs[0].value === conflictStart && inputs[1].value === conflictEnd ? 'Full conflict selected. Choose a bar to narrow the timeline below.' : `${readableDate(inputs[0].value)} – ${readableDate(inputs[1].value)} selected. The timeline below is limited to this date window.`);
+    activeWindow.textContent = matched ? `${readableDate(matched.dataset.start)} – ${readableDate(matched.dataset.end)} selected · ${matched.dataset.count} recorded event${Number(matched.dataset.count) === 1 ? '' : 's'} shown in the timeline below.` : (inputs[0].value === conflictStart && inputs[1].value === conflictEnd ? 'Full conflict selected. Choose a column to narrow the timeline below.' : `${readableDate(inputs[0].value)} – ${readableDate(inputs[1].value)} selected. The timeline below is limited to this date window.`);
   };
-  bins.forEach(bin => { const button = append(strip, 'button', 'timeline-density-bin'); button.type = 'button'; button.style.setProperty('--density', String(bin.count / maxCount)); button.dataset.start = bin.start; button.dataset.end = bin.end; button.dataset.count = String(bin.count); button.setAttribute('aria-pressed', 'false'); button.setAttribute('aria-label', `${bin.count} recorded events from ${readableDate(bin.start)} through ${readableDate(bin.end)}. Select to filter the timeline below to these dates.`); append(button, 'span', 'timeline-density-bar', ''); append(button, 'small', '', String(bin.count)); button.addEventListener('click', () => { const inputs = explorer.querySelectorAll('.timeline-controls input[type="date"]'); if (inputs.length >= 2) { inputs[0].value = bin.start; inputs[1].value = bin.end; const EventCtor = context.windowObject && context.windowObject.Event; if (EventCtor) { inputs[0].dispatchEvent(new EventCtor('input', { bubbles: true })); inputs[1].dispatchEvent(new EventCtor('input', { bubbles: true })); } syncDensitySelection(); } }); });
+  bins.forEach((bin, index) => { const button = append(strip, 'button', 'timeline-density-bin'); button.type = 'button'; button.dataset.start = bin.start; button.dataset.end = bin.end; button.dataset.count = String(bin.count); button.setAttribute('aria-pressed', 'false'); button.setAttribute('aria-label', `${bin.count} recorded events from ${readableDate(bin.start)} through ${readableDate(bin.end)}: ${STORY_TOPICS.map((topic, row) => `${topic} ${lanes[index][row]}`).join(', ')}. Select to filter the timeline below to these dates.`); lanes[index].forEach(count => { const cell = append(button, 'span', 'story-cell', count ? String(count) : ''); cell.dataset.level = String(count > 15 ? 4 : count > 7 ? 3 : count > 2 ? 2 : count ? 1 : 0); }); append(button, 'small', '', String(bin.count)); button.addEventListener('click', () => { const inputs = explorer.querySelectorAll('.timeline-controls input[type="date"]'); if (inputs.length >= 2) { inputs[0].value = bin.start; inputs[1].value = bin.end; const EventCtor = context.windowObject && context.windowObject.Event; if (EventCtor) { inputs[0].dispatchEvent(new EventCtor('input', { bubbles: true })); inputs[1].dispatchEvent(new EventCtor('input', { bubbles: true })); } syncDensitySelection(); } }); });
   const dateInputs = explorer.querySelectorAll('.timeline-controls input[type="date"]'); dateInputs.forEach(input => input.addEventListener('input', syncDensitySelection));
-  const controls = explorer.querySelector('.timeline-controls'); explorer.insertBefore(density, controls || explorer.firstChild); syncDensitySelection();
+  const controls = explorer.querySelector('.timeline-controls'); explorer.insertBefore(density, explorer.querySelector('.guide-event-density') || controls || explorer.firstChild); syncDensitySelection();
   const scaleSelect = explorer.querySelector('[data-timeline-scale-control="window"]');
   if (scaleSelect) { const options = [['all', 'Full'], [String(Math.ceil(totalDays / 4)), '4×'], [String(Math.ceil(totalDays / 8)), '8×'], [String(Math.ceil(totalDays / 16)), '16×']]; scaleSelect.replaceChildren(); options.forEach(([value, label]) => { const option = append(scaleSelect, 'option', '', label); option.value = value; }); scaleSelect.dataset.timelineScaleModel = 'semantic-conflict-span'; }
   const fullButton = Array.from(explorer.querySelectorAll('.timeline-navigation button')).find(button => /full war/i.test(button.textContent)); if (fullButton) fullButton.textContent = 'Back to full conflict';
@@ -5291,7 +5302,7 @@ function enhanceShippingVisual(article, context) {
     cameraModes: ['theater', 'gulf', 'hormuz'],
     contextLabels: routeContextLabels(routes),
     contextNote: 'Named route nodes provide corridor context. No unrecorded route segment is inferred.',
-    description: 'Use Theater, Gulf, and Hormuz to move through the same accepted route and point dataset. Route IDs, geometry, semantics, and evidence relationships are unchanged.'
+    description: 'Use the buttons to look closer. The routes and points stay the same at every scale.'
   });
   map.dataset.shippingMapView = 'continuous';
   system.append(map);
@@ -5320,7 +5331,8 @@ function enhanceLossLedgerVisual(article, context) {
   article.querySelectorAll('[data-loss-id]').forEach(card => { if (!card.id) card.id = `loss-${String(card.dataset.lossId).replace(/[^A-Za-z0-9_-]/g, '-')}`; });
   const section = element(context.documentObject, 'section', 'loss-comparison analytical-hero'); section.dataset.lossComparison = 'record-count-auditable'; append(section, 'h2', '', 'Loss record comparison'); append(section, 'p', 'section-note', 'These summaries count loss records, not individual destroyed or damaged items when the quantity is unknown. Claimed successes, overlapping estimates and incompatible asset types are not added together. Open a category to see the records behind the count.');
   const groups = new Map(); losses.forEach(record => { const [label, key] = visualLossGroup(record); if (!groups.has(key)) groups.set(key, { label, key, records: [] }); groups.get(key).records.push(record); });
-  const grid = append(section, 'div', 'loss-comparison-grid');
+  lossTiles(section, losses, visualLossGroup);
+  const ledger = append(section, 'details', 'secondary-context'); append(ledger, 'summary', '', 'The same records by accounting category'); const grid = append(ledger, 'div', 'loss-comparison-grid');
   Array.from(groups.values()).forEach(group => { const panel = append(grid, 'section', 'loss-group-summary'); panel.dataset.lossSummaryGroup = group.key; const heading = append(panel, 'h3', group.key === 'us-coalition' || group.key === 'iran-aligned' ? 'actor-section-heading' : ''); if (group.key === 'us-coalition') { heading.append(context.services.actorIdentity.create(context.documentObject, 'United States')); append(heading, 'span', '', ' / coalition'); } else if (group.key === 'iran-aligned') { heading.append(context.services.actorIdentity.create(context.documentObject, 'Iran')); append(heading, 'span', '', ' / aligned'); } else heading.textContent = group.label; append(panel, 'p', 'loss-summary-total', `${group.records.length.toLocaleString()} loss record${group.records.length === 1 ? '' : 's'}`); const categories = new Map(); group.records.forEach(record => { const category = plainLabel(record.accounting_category, 'Category unresolved'); if (!categories.has(category)) categories.set(category, []); categories.get(category).push(record); }); Array.from(categories.entries()).sort(([a], [b]) => a.localeCompare(b)).forEach(([category, records]) => { const details = append(panel, 'details', 'loss-category-drilldown'); details.dataset.aggregation = 'record-count-only'; details.dataset.contributingRecordIds = records.map(record => record.loss_id).join(','); const summary = append(details, 'summary'); append(summary, 'span', '', category); append(summary, 'strong', '', String(records.length)); const unknown = records.filter(record => record.quantity === null || record.quantity === undefined || record.quantity === '').length; if (unknown) append(details, 'p', 'loss-summary-unknown', `${unknown} record${unknown === 1 ? '' : 's'} with unknown quantity. Unknown does not mean zero.`); const list = append(details, 'ul', 'loss-summary-records'); records.forEach(record => { const item = append(list, 'li'); const link = append(item, 'a', '', publicNarrative(record.item, record.loss_id)); link.href = `#loss-${String(record.loss_id).replace(/[^A-Za-z0-9_-]/g, '-')}`; append(item, 'small', '', ` ${plainLabel(record.status, 'Status unresolved')} · ${lossQuantityLabel(record)}`); }); }); });
   visualSweepInsertAfterStatus(article, section);
 }
@@ -5340,8 +5352,8 @@ function enhanceEconomyVisual(article, context) {
   const section = element(context.documentObject, 'section', 'economic-snapshot-dashboard analytical-hero');
   section.dataset.economicViz = 'year-timeline-snapshots'; section.dataset.futureScenario = 'no-new-change-flat'; section.dataset.interpolation = 'recorded-snapshots-only'; section.dataset.sanctionEffect = 'timing-only-no-inferred-values';
   append(section, 'h2', '', '2026 economic snapshot and pressure timeline');
-  append(section, 'p', 'section-note', 'Each line connects recorded forecast snapshots point-to-point. The label at the left shows the starting forecast; the label at the right shows the latest forecast and its change. After the latest forecast snapshot, the dashed segment holds that value flat through December as a simple “what if nothing else changed” reference—not a forecast. Sanction markers show timing only: a sanction date is not treated as a GDP data point unless a published forecast exists for that date.');
-  const palette = ['var(--statement-text)', 'var(--series-1)', 'var(--series-2)', 'var(--series-3)', 'var(--series-4)', 'var(--series-5)', 'var(--series-6)'];
+  append(section, 'p', 'section-note', 'Each line connects recorded forecast snapshots point-to-point. The label at the left shows the starting forecast; the label at the right shows the latest forecast. The change is in the key above the chart. After the latest forecast snapshot, the dashed segment holds that value flat through December as a simple “what if nothing else changed” reference—not a forecast. Sanction markers show timing only: a sanction date is not treated as a GDP data point unless a published forecast exists for that date.');
+  const palette = ['var(--text-primary)', 'var(--series-1)', 'var(--series-2)', 'var(--series-3)', 'var(--series-4)', 'var(--series-5)', 'var(--series-6)'];
   const seriesColors = rows.map((row, index) => row.country === 'Iran' ? palette[0] : palette[1 + (index % (palette.length - 1))]);
   const seriesKey = append(section, 'div', 'economic-series-key'); seriesKey.setAttribute('aria-label', 'Economy series key');
   rows.forEach((row, index) => {
@@ -5362,7 +5374,7 @@ function enhanceEconomyVisual(article, context) {
   const make = (name, attrs = {}) => { const node = context.documentObject.createElementNS(ns, name); Object.entries(attrs).forEach(([key, value]) => { if (key === 'style' && node.style) node.style.cssText = String(value); else node.setAttribute(key, String(value)); }); svg.append(node); return node; };
   const yearStart = Date.parse('2026-01-01T00:00:00Z'); const yearEnd = Date.parse('2026-12-31T00:00:00Z');
   const evidenceDate = String(context.model.release && context.model.release.current_osint_cutoff || '2026-09-27').slice(0, 10);
-  const left = 220, right = 910, top = 64, bottom = 570, width = right - left, height = bottom - top;
+  const left = 300, right = 850, top = 64, bottom = 570, width = right - left, height = bottom - top;
   const xFor = date => Math.max(0, Math.min(1, (Date.parse(String(date).slice(0, 10) + 'T00:00:00Z') - yearStart) / (yearEnd - yearStart)));
   const values = rows.flatMap(row => [Number(row.prewar), Number(row.current)]).filter(Number.isFinite);
   const yMin = Math.floor(Math.min(-10, ...values) - 1); const yMax = Math.ceil(Math.max(6, ...values) + 1);
@@ -5373,13 +5385,16 @@ function enhanceEconomyVisual(article, context) {
   const electionLabel = make('text', { x: electionX + 6, y: top + 16, class: 'economic-election-label' }); electionLabel.textContent = 'Nov. 3 · U.S. midterm election';
   const evidenceX = left + width * xFor(evidenceDate);
   make('line', { x1: evidenceX, y1: top, x2: evidenceX, y2: bottom, class: 'economic-current-line' });
-  const evidenceLabel = make('text', { x: evidenceX - 6, y: bottom - 8, class: 'economic-current-label', 'text-anchor': 'end' }); evidenceLabel.textContent = 'Evidence through ' + readableDate(evidenceDate);
-  sanctionRecords.forEach((record, index) => {
+  const evidenceLabel = make('text', { x: evidenceX - 6, y: bottom - 34, class: 'economic-current-label', 'text-anchor': 'end' }); evidenceLabel.textContent = 'Record ends ' + readableDate(evidenceDate);
+  sanctionRecords.forEach(record => {
     const date = String(record.date || record.event_date).slice(0, 10); const x = left + width * xFor(date);
-    make('line', { x1: x, y1: top + 28, x2: x, y2: bottom, class: 'economic-sanction-line' });
-    const label = make('text', { x: x + 4, y: top + 38 + (index % 4) * 15, class: 'economic-sanction-label' });
-    label.textContent = readableDate(date) + ' · ' + publicNarrative(record.metric || record.topic || record.title, 'Sanctions action');
+    // Sanctions are ticks along the foot of the chart. Their names are in the list below, where they can be read.
+    const tick = make('line', { x1: x, y1: bottom - 20, x2: x, y2: bottom, class: 'economic-sanction-line' });
+    const name = context.documentObject.createElementNS(ns, 'title'); name.textContent = readableDate(date) + ' · ' + publicNarrative(record.metric || record.topic || record.title, 'Sanctions action'); tick.append(name);
   });
+  if (sanctionRecords.length) make('text', { x: left + 6, y: bottom - 6, class: 'economic-current-label' }).textContent = sanctionRecords.length + ' sanctions steps';
+  make('line', { x1: left, y1: top + height * yFor(0), x2: right, y2: top + height * yFor(0), class: 'economic-zero-line' });
+  make('text', { x: left + (right - left) * 0.62, y: top + height * yFor(0) + 20, class: 'economic-current-label' }).textContent = 'No growth';
   const plottedSeries = rows.map((row, index) => {
     const dates = asArray(row.source_ids).map(sourceDate).filter(date => /^2026-/.test(date)).sort();
     const explicit = asArray(row.snapshots).map(point => ({ date: String(point.date || '').slice(0, 10), value: Number(point.value) })).filter(point => /^2026-/.test(point.date) && Number.isFinite(point.value)).sort((a, b) => a.date.localeCompare(b.date));
@@ -5407,13 +5422,13 @@ function enhanceEconomyVisual(article, context) {
     make('line', { x1: end.x, y1: end.y, x2: right, y2: end.y, class: lineClass + ' scenario', style: seriesStyle });
     points.forEach((point,pointIndex)=>make('circle', { cx: point.x, cy: point.y, r: pointIndex===points.length-1 && row.country === 'Iran' ? 6 : 4.5, class: pointIndex===points.length-1 && row.country === 'Iran' ? 'economic-point iran' : 'economic-point', style: 'fill:' + seriesColors[index], 'data-economic-snapshot': row.country }));
     const startY=startLabelY.get(index), endY=endLabelY.get(index);
-    make('line', { x1: 190, y1: startY, x2: start.x - 7, y2: start.y, class: 'economic-label-leader', style: seriesStyle });
+    make('line', { x1: 272, y1: startY, x2: start.x - 7, y2: start.y, class: 'economic-label-leader', style: seriesStyle });
     const startLabel=make('text', { x: 10, y: startY + 5, class: row.country === 'Iran' ? 'economic-start-label iran' : 'economic-start-label', style: 'fill:' + seriesColors[index] });
     startLabel.textContent = row.country + ' · ' + Number(row.prewar).toFixed(1) + '%';
-    make('line', { x1: end.x + 7, y1: end.y, x2: 930, y2: endY, class: 'economic-label-leader', style: seriesStyle });
+    make('line', { x1: end.x + 7, y1: end.y, x2: 878, y2: endY, class: 'economic-label-leader', style: seriesStyle });
     const rawDelta=Number(row.delta); const delta=Number.isFinite(rawDelta) ? rawDelta : Number(row.current) - Number(row.prewar); const deltaText=(delta > 0 ? '+' : '') + delta.toFixed(1) + ' pp';
-    const endLabel=make('text', { x: 940, y: endY + 5, class: row.country === 'Iran' ? 'economic-end-label iran' : 'economic-end-label', style: 'fill:' + seriesColors[index] });
-    endLabel.textContent = row.country + ' · ' + Number(row.current).toFixed(1) + '% · ' + deltaText;
+    const endLabel=make('text', { x: 886, y: endY + 5, class: row.country === 'Iran' ? 'economic-end-label iran' : 'economic-end-label', style: 'fill:' + seriesColors[index] });
+    endLabel.textContent = row.country + ' · ' + Number(row.current).toFixed(1) + '%';
   });
   const legend = append(section, 'div', 'economic-chart-legend');
   append(legend, 'span', 'economic-legend observed', 'Recorded forecast snapshots'); append(legend, 'span', 'economic-legend scenario', 'If nothing else changed'); append(legend, 'span', 'economic-legend sanctions', 'Sanctions timing — not an inferred GDP point'); append(legend, 'span', 'economic-legend election', 'Nov. 3 election reference');
@@ -5556,7 +5571,8 @@ function applyVisualSweep(article, context) {
     const modes = new Set(routes.map(route => String(route.mode || '').toLowerCase()));
     const entries = [['military', 'Military or strike'], ['shipping', 'Shipping'], ['facility', 'Facility or loss']].filter(([kind]) => kinds.has(kind))
       .concat(Object.entries(FACILITY_WORDS).filter(([state]) => states.has(state)).map(([state, label]) => [`state-${state.toLowerCase().replace(/_/g, '-')}`, label]))
-      .concat([['maritime', 'Sea route, schematic'], ['pipeline', 'Pipeline, schematic'], ['rail', 'Rail, schematic']].filter(([mode]) => modes.has(mode)));
+      .concat([['maritime', 'Sea route, schematic'], ['pipeline', 'Pipeline, schematic'], ['rail', 'Rail, schematic']].filter(([mode]) => modes.has(mode)))
+      .concat(points.length > 1 ? [['count', 'Records that share a place. Select the number to list them']] : []);
     if (!entries.length) return;
     const legend = append(section, 'div', 'visualization-legend map-legend');
     legend.setAttribute('role', 'group');
@@ -5566,7 +5582,210 @@ function applyVisualSweep(article, context) {
       const sign = append(item, 'i', `map-key map-key--${mark}`); sign.setAttribute('aria-hidden', 'true');
       append(item, 'span', '', label);
     });
+    routeLines(section, routes);
   }
+
+  // Pictures that carry the story of the war pages. Each one draws records the page already holds:
+  // one mark is one record, a gap is named, and a mark leads to the record behind it.
+  const STORY_TOPICS = ['Military', 'Hormuz', 'Economy', 'Diplomacy', 'Losses and damage', 'Wider record'];
+
+  function storyFrame(host, title, meaning, name) {
+    const section = append(host, 'section', `story-visual story-${name}`);
+    append(section, 'h3', '', title);
+    const note = append(section, 'p', 'plain-meaning'); append(note, 'strong', '', 'What this means'); note.append(meaning);
+    return section;
+  }
+
+  function openRecord(target) {
+    if (!target) return;
+    target.hidden = false;
+    for (let node = target; node; node = node.parentElement) if (node.tagName === 'DETAILS') node.open = true;
+    if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+    target.scrollIntoView({ block: 'center' }); target.focus({ preventScroll: true });
+  }
+
+  const dayNumber = value => Date.parse(`${String(value).slice(0, 10)}T12:00:00Z`) / 86400000;
+  const share = (value, low, high) => `${Math.max(0, Math.min(100, (value - low) / (high - low) * 100)).toFixed(3)}%`;
+
+  function monthRuler(host, first, last) {
+    const ruler = append(host, 'div', 'story-months'); ruler.setAttribute('aria-hidden', 'true');
+    calendar(first, last, 'day').filter(day => day.endsWith('-01')).forEach(day => {
+      append(ruler, 'span', '', monthName(day).slice(0, 3)).style.left = share(dayNumber(day), dayNumber(first), dayNumber(last) + 1);
+    });
+    return ruler;
+  }
+
+  // Each phase is as wide as its wording. Phases overlap because the record says they did.
+  function phaseBands(host, first, last, phases) {
+    const list = append(host, 'ol', 'story-phases');
+    phases.forEach(([name, when, from, through]) => {
+      const row = append(list, 'li');
+      const band = append(row, 'span', 'story-phase'); append(band, 'strong', '', name); append(band, 'small', '', when);
+      const line = append(row, 'i', 'story-phase-line'); line.setAttribute('aria-hidden', 'true');
+      const low = dayNumber(first); const high = dayNumber(last) + 1; const start = parseFloat(share(dayNumber(from), low, high)); const end = parseFloat(share(dayNumber(through) + 1, low, high));
+      if (start < 55) band.style.marginLeft = `${start}%`; else { band.style.marginRight = `${100 - end}%`; band.style.textAlign = 'right'; }
+      line.style.marginLeft = share(dayNumber(from), low, high);
+      line.style.width = share(dayNumber(through) + 1 - Math.max(low, dayNumber(from)), 0, high - low);
+    });
+    return list;
+  }
+
+  function attackerOnRecord(value) {
+    return { IRAN: 'Iran', IRAN_ALLEGED: 'Iran, alleged or assessed', IRAN_ASSESSED: 'Iran, alleged or assessed', HEZBOLLAH: 'Hezbollah', USA: 'United States', US_ISR_COMBINED_ATTRIBUTION_UNRESOLVED: 'United States or Israel, not settled' }[value] || 'Not established';
+  }
+
+  function strikeLanes(host, strikes) {
+    const dated = strikes.filter(strike => isDay(strike.event_date));
+    if (!dated.length) return null;
+    const section = storyFrame(host, 'Who each strike record names, and when', 'Each mark is one strike record on the day it happened. The last row matters most: for many strikes, the record does not establish who did it.', 'strikes');
+    const days = dated.map(strike => strike.event_date).sort(); const first = days[0]; const last = days[days.length - 1];
+    const chart = append(section, 'div', 'story-lanes'); monthRuler(chart, first, last);
+    const order = ['Iran', 'Iran, alleged or assessed', 'Hezbollah', 'United States', 'United States or Israel, not settled', 'Not established'];
+    order.forEach(name => {
+      const rows = dated.filter(strike => attackerOnRecord(strike.actor) === name).sort((a, b) => a.event_date.localeCompare(b.event_date));
+      if (!rows.length) return;
+      const lane = append(chart, 'div', 'story-lane'); lane.dataset.settled = String(!/alleged|not settled|Not established/.test(name));
+      const label = append(lane, 'p', 'story-lane-name', name); append(label, 'strong', '', ` ${rows.length}`);
+      const track = append(lane, 'div', 'story-track'); track.setAttribute('role', 'img');
+      track.setAttribute('aria-label', `${name}: ${rows.length} strike records, ${dayName(rows[0].event_date)} to ${dayName(rows[rows.length - 1].event_date)}`);
+      const stacked = new Map(); let deepest = 0;
+      rows.forEach(strike => {
+        // Marks that would touch stand on top of each other, so none is hidden.
+        const slot = Math.floor((dayNumber(strike.event_date) - dayNumber(first)) / 5); const level = stacked.get(slot) || 0; stacked.set(slot, level + 1); deepest = Math.max(deepest, level);
+        const mark = append(track, 'i', 'story-mark'); mark.title = `${dayName(strike.event_date)}: ${publicNarrative(strike.name, 'Strike record')}`;
+        mark.style.left = share(slot * 5 + 2.5, 0, dayNumber(last) + 5 - dayNumber(first)); mark.style.setProperty('--level', String(level));
+      });
+      track.style.setProperty('--levels', String(deepest + 1));
+    });
+    append(section, 'p', 'chart-hint', `Marks stack in five-day steps so that none is hidden. These strike records run from ${dayName(first)} to ${dayName(last)}. Later attacks are in All Events.`);
+    const separate = dated.filter(strike => strike.operational_effect).length;
+    const steps = append(section, 'ol', 'story-steps');
+    [[strikes.length, 'strike records', 'An attack happened and a source documents it.'],
+      [strikes.filter(strike => strike.impact_grade || strike.effect).length, 'describe what was seen', 'Damage, casualties, an interception, or no confirmed impact.'],
+      [separate, 'carry a separate finding on the operating result', separate ? 'The rest leave it open.' : 'None of these records does. The operating result stays open unless another record establishes it.']
+    ].forEach(([value, label, note]) => { const step = append(steps, 'li'); step.dataset.empty = String(!value); append(step, 'strong', '', String(value)); append(step, 'span', '', label); append(step, 'p', '', note); });
+    return section;
+  }
+
+  function facilityBoard(host, rows, words, open) {
+    const section = storyFrame(host, 'Every tracked site, one tile each', 'Most tiles have a broken outline. Those sites are assumed to be working, or their status is not classified. Only the solid tiles rest on a confirmed finding.', 'sites');
+    const groups = new Map();
+    rows.forEach(row => { const place = publicNarrative(row.record.country || row.record.host, 'Country not stated'); if (!groups.has(place)) groups.set(place, []); groups.get(place).push(row); });
+    const alone = [...groups].filter(([, sites]) => sites.length === 1);
+    alone.forEach(([place]) => groups.delete(place));
+    if (alone.length) groups.set('One site each', alone.map(([place, [site]]) => ({ ...site, place })));
+    const board = append(section, 'div', 'story-board');
+    [...groups].sort((a, b) => (a[0] === 'One site each') - (b[0] === 'One site each') || b[1].length - a[1].length || a[0].localeCompare(b[0])).forEach(([place, sites]) => {
+      const group = append(board, 'section', 'story-board-group'); append(group, 'h4', '', place);
+      const list = append(group, 'ul');
+      sites.sort((a, b) => words.order.indexOf(a.state) - words.order.indexOf(b.state)).forEach(site => {
+        const tile = append(append(list, 'li'), 'button', 'story-site'); tile.type = 'button'; tile.dataset.state = site.state.toLowerCase().replace(/_/g, '-');
+        append(tile, 'i', `story-site-mark ${words.states[site.state][1]}`).setAttribute('aria-hidden', 'true');
+        append(tile, 'strong', '', publicNarrative(site.record.name || site.record.facility_name, site.id)); append(tile, 'small', '', [site.place, words.states[site.state][0]].filter(Boolean).join(': '));
+        tile.addEventListener('click', () => openRecord(open(site.id)));
+      });
+    });
+    return section;
+  }
+
+  function launchTally(host) {
+    const section = storyFrame(host, 'One attack, followed as far as the record goes', 'Jordan first said two of 20 missiles got through and hit empty ground. Later reporting showed damaged aircraft. The first count was not the whole story.', 'tally');
+    const row = append(section, 'div', 'story-dots'); row.setAttribute('role', 'img'); row.setAttribute('aria-label', 'Jordan reported 20 ballistic missiles launched: 18 intercepted and 2 fallen in unpopulated areas.');
+    for (let index = 0; index < 20; index += 1) append(row, 'i', index < 18 ? 'story-dot is-stopped' : 'story-dot');
+    const key = append(section, 'ul', 'story-key');
+    [['is-stopped', '18 intercepted, Jordan said'], ['', '2 fell in unpopulated areas, Jordan first said'], ['is-later', 'Aircraft damage, established later. How many missiles caused it is not on record']].forEach(([mark, label]) => { const item = append(key, 'li'); append(item, 'i', `story-dot ${mark}`).setAttribute('aria-hidden', 'true'); append(item, 'span', '', label); });
+    return section;
+  }
+
+  function launchCounts(host, rows) {
+    const known = rows.filter(row => Number(row.quantity) > 0); if (!known.length) return null;
+    const section = storyFrame(host, 'What was fired, as far as anyone has counted', 'These are weapons fired, not hits. An open end means “at least this many”. The totals overlap, so they cannot be added up.', 'fired');
+    [['Running totals', row => /CUMULATIVE/.test(row.evidence_type)], ['Single events', row => !/CUMULATIVE/.test(row.evidence_type)]].forEach(([title, test]) => {
+      const group = known.filter(test).sort((a, b) => b.quantity - a.quantity); if (!group.length) return;
+      append(section, 'h4', '', title); const top = group[0].quantity; const list = append(section, 'ul', 'story-bars');
+      group.forEach(row => {
+        const item = append(list, 'li'); const least = row.quantity_qualifier === '>';
+        const name = append(item, 'span', 'story-bar-name', publicNarrative(row.munition, 'Weapon type not stated'));
+        append(name, 'small', '', `${publicNarrative(row.actor, 'Actor not stated')}, ${row.period_end && row.period_start !== row.period_end ? `through ${dayName(row.period_end)}` : dayName(row.period_end || row.period_start || row.event_date || '')}`.replace(/, $/, ''));
+        const track = append(item, 'span', 'story-bar-track'); const bar = append(track, 'i', least ? 'story-bar is-open' : 'story-bar'); bar.style.width = share(row.quantity, 0, top * 1.35);
+        append(track, 'strong', '', `${least ? 'More than ' : ''}${formatNumber(row.quantity)}`);
+      });
+    });
+    append(section, 'p', 'chart-hint', 'The two groups use different scales.');
+    return section;
+  }
+
+  function lossState(record) {
+    const status = String(record.status || '');
+    if (/CLAIM|TARGETED|REPORTED|PROBABLE|UNRESOLVED/.test(status) || /DAMAGED_OR_DESTROYED|DESTROYED_OR_(RENDERED|DAMAGED)/.test(status)) return 'open';
+    if (/DESTROYED|SUNK|LOST|SEIZED|LOSS_SUPPORTED/.test(status)) return 'gone';
+    return /DAMAGED|DISABLED|INOPERABLE/.test(status) ? 'damaged' : 'open';
+  }
+
+  function lossTiles(host, losses, sideOf) {
+    const section = storyFrame(host, 'Every loss record, one tile each', 'Each tile is one record, and the number is how many items it covers. A question mark means nobody has given a number. These are not scores: the sides were not counted the same way.', 'losses');
+    const words = { gone: 'Destroyed, lost or seized', damaged: 'Damaged or disabled', open: 'Reported or claimed, or not settled' };
+    const key = append(section, 'ul', 'story-key'); Object.entries(words).forEach(([state, label]) => { const item = append(key, 'li'); append(item, 'i', `story-tile is-${state}`).setAttribute('aria-hidden', 'true'); append(item, 'span', '', label); });
+    const groups = new Map(); losses.forEach(record => { const [label] = sideOf(record); if (!groups.has(label)) groups.set(label, []); groups.get(label).push(record); });
+    groups.forEach((records, label) => {
+      const group = append(section, 'section', 'story-tile-group'); append(group, 'h4', '', `${label}: ${records.length} records`);
+      Object.entries(words).forEach(([state, word]) => {
+        const matching = records.filter(record => lossState(record) === state); if (!matching.length) return;
+        const row = append(group, 'div', 'story-tile-row'); append(row, 'p', '', `${word} (${matching.length})`); const list = append(row, 'ul');
+        matching.forEach(record => {
+          const count = record.quantity === null || record.quantity === undefined || record.quantity === '' ? '?' : formatNumber(record.quantity);
+          const tile = append(append(list, 'li'), 'button', `story-tile is-${state}`, count); tile.type = 'button'; tile.dataset.lossTile = record.loss_id;
+          tile.title = publicNarrative(record.item, 'Loss record'); tile.setAttribute('aria-label', `${tile.title}. ${plainLabel(record.status, 'Status unresolved')}. ${lossQuantityLabel(record)}. Open the record.`);
+          tile.addEventListener('click', () => openRecord(host.ownerDocument.getElementById(`loss-${String(record.loss_id).replace(/[^A-Za-z0-9_-]/g, '-')}`)));
+        });
+      });
+    });
+    return section;
+  }
+
+  // A schematic route is drawn as what it is: named stops in order, with no claim about distance.
+  function routeLines(section, routes) {
+    const named = routes.map(route => ({ route, stops: routeContextLabels([route]).map(stop => stop.label) })).filter(row => row.stops.length > 1);
+    if (!named.length) return;
+    const host = append(section, 'section', 'story-visual story-routes'); append(host, 'h3', '', 'The same routes, stop by stop');
+    append(host, 'p', 'chart-hint', 'Stops are in order. The spacing does not show distance, and no line shows how much is moving.');
+    named.forEach(({ route, stops }) => {
+      const row = append(host, 'div', 'story-route'); row.dataset.mode = String(route.mode || '').toLowerCase(); append(row, 'h4', '', publicNarrative(route.name, 'Route'));
+      const list = append(row, 'ol'); stops.forEach(stop => append(list, 'li', '', stop));
+    });
+  }
+
+  // Records that share a place are counted there. The points themselves never move.
+  function countPlaces(map, points) {
+    const box = map.getContainer(); if (!box || !points.length || typeof box.querySelectorAll !== 'function') return [];
+    const groups = [];
+    points.forEach(point => {
+      const at = map.project(point.geometry.coordinates); const near = groups.find(group => Math.hypot(group.x - at.x, group.y - at.y) < 34);
+      if (near) near.points.push(point); else groups.push({ x: at.x, y: at.y, points: [point] });
+    });
+    box.querySelectorAll('.map-count').forEach(node => node.remove());
+    return groups.filter(group => group.points.length > 1).map(group => {
+      const status = group.points.some(point => point.properties.operationalStatus); const size = status ? 20 : Math.min(48, 20 + Math.sqrt(group.points.length) * 5);
+      const badge = append(box, 'button', `map-count${status ? ' map-count--corner' : ''}`, String(group.points.length)); badge.type = 'button';
+      badge.setAttribute('aria-label', `${group.points.length} records at or near this place. List them.`);
+      badge.style.cssText = `left:${group.x + (status ? 11 : 0)}px;top:${group.y - (status ? 11 : 0)}px;width:${size}px;height:${size}px`;
+      badge.addEventListener('click', event => { event.stopPropagation(); listPlace(box, group.points); });
+      return [group.x - size / 2, group.y - size / 2, group.x + size / 2, group.y + size / 2];
+    });
+  }
+
+  function listPlace(box, points) {
+    const section = box.closest('.guide-maplibre-view'); if (!section) return;
+    const old = section.querySelector('.map-place-list'); if (old) old.remove();
+    const panel = element(box.ownerDocument, 'section', 'map-place-list'); box.closest('.visualization-shell').after(panel);
+    const heading = append(panel, 'h3', '', `${points.length} records at or near this place`); heading.tabIndex = -1;
+    const list = append(panel, 'ul');
+    points.forEach(point => { const button = append(append(list, 'li'), 'button', 'map-imagery-button', publicNarrative(point.properties.title, 'Mapped record')); button.type = 'button'; button.addEventListener('click', () => { if (section._atlasFocusIndex) section._atlasFocusIndex(Number(point.properties.recordIndex)); section.scrollIntoView({ block: 'start' }); }); });
+    const close = append(panel, 'button', 'action', 'Close this list'); close.type = 'button'; close.addEventListener('click', () => { panel.remove(); box.focus(); });
+    heading.focus();
+  }
+
+  const StoryVisual = Object.freeze({ phaseBands, strikeLanes, facilityBoard, launchTally, launchCounts, lossTiles, openRecord });
 
   // Shows as many place names as fit without covering each other. The most important go first.
   function placeNames(map, names, points) {
@@ -5575,7 +5794,7 @@ function applyVisualSweep(article, context) {
     // The strait is what most of these maps are about, so its name is placed before any other.
     const rank = row => /Strait of Hormuz/.test(row.node.textContent) ? -1 : row.priority;
     const taken = []; const named = []; let count = 0;
-    const dots = points.map(point => map.project(point.geometry.coordinates)).map(at => [at.x - 8, at.y - 8, at.x + 8, at.y + 8]);
+    const dots = points.map(point => map.project(point.geometry.coordinates)).map(at => [at.x - 8, at.y - 8, at.x + 8, at.y + 8]); taken.push(...countPlaces(map, points));
     const hits = (box, others) => others.some(other => box[0] < other[2] && box[2] > other[0] && box[1] < other[3] && box[3] > other[1]);
     names.slice().sort((a, b) => rank(a) - rank(b)).forEach(row => {
       const eligible = (row.priority <= 2 || zoom >= 5.2) && (row.priority <= 0 || count < budget);
@@ -5585,7 +5804,7 @@ function applyVisualSweep(article, context) {
       if (row.node.hidden) return;
       const at = map.project(row.marker.getLngLat()); const w = row.node.offsetWidth / 2 + 3; const h = row.node.offsetHeight / 2 + 2;
       // A name may step aside a little to leave a marker or another name clear.
-      const places = [[0, 0], [0, -h - 6], [0, h + 6], [w + 8, 0], [-w - 8, 0]]
+      const places = [[0, 0], [0, -h - 6], [0, h + 6], [w + 8, 0], [-w - 8, 0], [0, -2 * h - 16], [0, 2 * h + 16], [w + 26, 0], [-w - 26, 0], [w, -h - 16], [-w, -h - 16], [w, h + 16], [-w, h + 16], [w + 40, -h - 24], [-w - 40, -h - 24]]
         .map(([dx, dy]) => ({ dx, dy, box: [at.x + dx - w, at.y + dy - h, at.x + dx + w, at.y + dy + h] }))
         .filter(({ box }) => box[0] >= 0 && box[1] >= 0 && box[2] <= width && box[3] <= height && !hits(box, taken));
       const place = places.find(({ box }) => !hits(box, dots)) || places[0];
@@ -5661,7 +5880,8 @@ function applyVisualSweep(article, context) {
       : String(record.imagery_type || evidence.imagery_type || 'Imagery evidence');
     // A record without a written title is named by its place. Its identifier stays in the text equivalent.
     const title = recordTitle(evidence); const place = item && item.point && item.point.label;
-    return [date, kind, place && /^[A-Z0-9-]+$/.test(title) ? place : title].filter(Boolean).join(' · ');
+    const named = /^BDA-[A-Z0-9-]+$/.test(title) ? title.replace(/^BDA-(FAC-)?[A-Z]{2,3}-/, '').replace(/-/g, ' ').toLowerCase().replace(/^./, letter => letter.toUpperCase()).replace(/\blng\b/i, 'LNG') : title;
+    return [date, kind, place && /^[A-Z0-9-]+$/.test(title) ? place : named].filter(Boolean).join(' · ');
   }
 
   const VisualAid = Object.freeze({ appendChartEquivalent, appendTextEquivalent, imageryControlLabel, isDay, isMonth, monthName, dayName, shown, calendar, createLegend, placeNames });
@@ -5861,6 +6081,6 @@ function applyVisualSweep(article, context) {
   }
 
   return Object.freeze({
-    themeTone, DEFAULT_ROUTE_KEY, PRIMARY_SECTIONS, ROUTE_DEFINITIONS, ROUTES, ROUTE_ALIASES, PAGE_SECTION_DEFINITIONS, DATASET_LABELS, DISPLAY_TERMS, AFFILIATED_ACTORS, PERSON_PROFILES, PAGE_OWNERS, ThemeChoice, AppShell, PublicNavigation, EvidenceDrawer, ActorIdentity, EvidenceStatus, MapView, eventTemporalValues, eventEvidenceValues, formatEvidenceClock, propositionStatusLabel, knowledgeJudgmentDisplay, objectiveChangeLabel, lossQuantityLabel, materialAssetClass, displayTerm, publicNarrative, recordDay, VisualAid, routeHref, parseRoute, routesForPrimary, pageSectionsFor, modelData, recordArray, sortActorDirectory, validateRegistry, mount
+    themeTone, DEFAULT_ROUTE_KEY, PRIMARY_SECTIONS, ROUTE_DEFINITIONS, ROUTES, ROUTE_ALIASES, PAGE_SECTION_DEFINITIONS, DATASET_LABELS, DISPLAY_TERMS, AFFILIATED_ACTORS, PERSON_PROFILES, PAGE_OWNERS, ThemeChoice, AppShell, PublicNavigation, EvidenceDrawer, ActorIdentity, EvidenceStatus, MapView, eventTemporalValues, eventEvidenceValues, formatEvidenceClock, propositionStatusLabel, knowledgeJudgmentDisplay, objectiveChangeLabel, lossQuantityLabel, materialAssetClass, displayTerm, publicNarrative, recordDay, VisualAid, StoryVisual, routeHref, parseRoute, routesForPrimary, pageSectionsFor, modelData, recordArray, sortActorDirectory, validateRegistry, mount
   });
 }));
