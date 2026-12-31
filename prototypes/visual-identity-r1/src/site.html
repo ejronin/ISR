@@ -37,12 +37,12 @@
     </header>
     <section aria-labelledby="stand-h"><h2 id="stand-h">Where it stands</h2><ul class="standing">{{standing}}</ul></section>
     <section aria-labelledby="reg-h"><h2 id="reg-h">{{days}} days reviewed, {{have}} with an entry</h2>
-      <figure>
-        <div class="wide">{{svg:charts/register-wide.svg}}</div><div class="narrow">{{svg:charts/calendar-narrow.svg}}</div>
+      <figure><div class="has-mid">
+        <div class="wide">{{svg:charts/register-wide.svg}}</div><div class="narrow">{{svg:charts/calendar-narrow.svg}}</div><div class="mid">{{svg:charts/register-mid.svg}}</div>
         <figcaption>
           <ul class="key"><li><i class="k-bar"></i>Entries that day</li><li><i class="k-gap wide-only"></i><i class="k-none narrow-only"></i>Reviewed, none recorded ({{none}} days)</li><li><i class="k-hatch"></i>Not yet closed</li></ul>
           <p class="note">More ink means more entries, not a worse day. Source: the Guide's own chronology, {{first}} to {{last}}. <a href="#timeline">Read the months as a table</a></p>
-        </figcaption>
+        </figcaption></div>
       </figure>
     </section>
     <section aria-labelledby="ways-h"><h2 id="ways-h">Start with what you have</h2>
@@ -81,7 +81,7 @@
       <section><h2>Where this comes from</h2><ol class="chain"><li><div><a href="#sample-document">Shelf ledger, March 1974</a><br><span class="quiet">Original record, read in full, copy held</span></div></li><li><div>Notice to readers, 9 March 1974<br><span class="quiet">Issued by the claimant, so not independent</span></div></li></ol></section>
     </div>
     <section><h2>Six ways a count can be known</h2>
-      <figure class="intervals"><div class="wide">{{svg:charts/intervals-wide.svg}}</div><div class="narrow">{{svg:charts/intervals-narrow.svg}}</div>
+      <figure class="intervals"><div class="fits-40"><div class="wide">{{svg:charts/intervals-wide.svg}}</div><div class="narrow">{{svg:charts/intervals-narrow.svg}}</div></div>
       <figcaption><p class="note">Invented counts. A closed block is one agreed figure, a bracketed bar is a range, and brackets facing away are two figures nobody has reconciled. Zero is a count. “None recorded” is not.</p></figcaption></figure></section>
     {{pager_claims}}
   </article>
@@ -104,7 +104,7 @@
     <section class="narrowish"><h2>Source entries by type</h2>{{families}}<p class="note">Source: the Guide's own source register. A type describes the publisher. It doesn't rate the truth of an article.</p></section>
     <section><h2>Where the publishers are based</h2>
       <div class="sheet-map">
-        <figure class="frame"><div class="wide">{{svg:charts/geography-wide.svg}}</div><div class="narrow">{{svg:charts/geography-narrow.svg}}</div></figure>
+        <figure class="frame"><div class="fits-40"><div class="wide">{{svg:charts/geography-wide.svg}}</div><div class="narrow">{{svg:charts/geography-narrow.svg}}</div></div></figure>
         <table><caption>Not on this sheet</caption><thead><tr><th scope="col">Publisher country</th><th scope="col">Entries</th></tr></thead><tbody>{{outside}}</tbody></table>
       </div>
       <p class="note">Tinted countries have at least one publisher in the register; the number is source entries. Outlines are for reference and take no position on borders. The sheet shows no sites, routes or events. Geography: Natural Earth 5.1.1, public domain.</p>

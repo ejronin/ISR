@@ -123,7 +123,7 @@
   {
    "check": "Enter opens the first result",
    "result": "PASS",
-   "detail": "http://127.0.0.1:55980/site.html#timeline"
+   "detail": "http://127.0.0.1:58606/site.html#timeline"
   },
   {
    "check": "Focus moves to the new heading",
@@ -253,7 +253,7 @@
   {
    "check": "Slow phone (1.6 Mbit/s, 4x CPU): largest paint under 2.5 s, layout shift under 0.1",
    "result": "PASS",
-   "detail": "{'lcp': 1212, 'cls': 0.0012, 'bytes': 577696, 'nodes': 3027}"
+   "detail": "{'lcp': 1244, 'cls': 0.0012, 'bytes': 587919, 'nodes': 3062}"
   },
   {
    "check": "No sideways scrolling, 320 px to 1440 px and 200% text (68 page, width and theme combinations)",
@@ -267,6 +267,16 @@
   },
   {
    "check": "Text contrast meets AA as rendered (68 page, width and theme combinations)",
+   "result": "PASS",
+   "detail": "[]"
+  },
+  {
+   "check": "Chart labels at least 12 px on screen (68 page, width and theme combinations)",
+   "result": "PASS",
+   "detail": "[]"
+  },
+  {
+   "check": "Each chart shows exactly one drawing (68 page, width and theme combinations)",
    "result": "PASS",
    "detail": "[]"
   },
@@ -306,6 +316,6 @@
    "detail": "[]"
   }
  ],
- "texts_measured": 6137,
+ "texts_measured": 6141,
  "lowest_text_contrast": 5.39
 }

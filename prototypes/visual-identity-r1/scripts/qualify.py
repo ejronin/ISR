@@ -50,6 +50,8 @@ AUDIT = r"""() => {
     if (m) { const r = svg.querySelector('.step-' + m.slice(3)), q = getComputedStyle(r); const c = px(q.fill); c[3] = +q.fillOpacity; b = over(c, b); }
     const fg = over(px(f), b), a = lum(fg), z = lum(b), k = (Math.max(a, z) + .05) / (Math.min(a, z) + .05), size = parseFloat(s.fontSize), big = size >= 24 || (size >= 18.66 && +s.fontWeight >= 600);
     out.texts++; out.min = Math.min(out.min, k); if (k < (big ? 3 : 4.5)) out.low.push([t.data.trim().slice(0, 30), +k.toFixed(2)]); }
+  out.tiny = [...document.querySelectorAll('svg.chart text')].filter(vis).map(e => parseFloat(getComputedStyle(e).fontSize) * (e.ownerSVGElement.getBoundingClientRect().width / e.ownerSVGElement.viewBox.baseVal.width)).filter(x => x < 11.9).slice(0, 2);
+  out.twice = [...document.querySelectorAll('figure')].filter(f => vis(f) && f.querySelector('.wide') && [...f.querySelectorAll('.wide,.mid,.narrow')].filter(vis).length !== 1).length;
   out.low = out.low.slice(0, 6); return out; }"""
 
 def view_job(job):
@@ -131,7 +133,7 @@ with ThreadPoolExecutor(6) as ex:
     for n, ok, d in inter.result(): check(n, ok, d)
     st.result()
 def every(name, bad): hits = [(a["job"], bad(a)) for a in audits if bad(a)]; check(f"{name} ({len(audits)} page, width and theme combinations)", not hits, hits[:4])
-every("No sideways scrolling, 320 px to 1440 px and 200% text", lambda a: a["overflow"] > 0 and a["overflow"]); every("Nothing spills past the edge", lambda a: a["spill"]); every("Text contrast meets AA as rendered", lambda a: a["low"]); every("Controls have names", lambda a: a["unnamed"])
+every("No sideways scrolling, 320 px to 1440 px and 200% text", lambda a: a["overflow"] > 0 and a["overflow"]); every("Nothing spills past the edge", lambda a: a["spill"]); every("Text contrast meets AA as rendered", lambda a: a["low"]); every("Chart labels at least 12 px on screen", lambda a: a["tiny"]); every("Each chart shows exactly one drawing", lambda a: a["twice"]); every("Controls have names", lambda a: a["unnamed"])
 every("Images have text alternatives", lambda a: a["images"]); every("No duplicate ids or broken references", lambda a: a["dup"] or a["refs"] or a["links"]); every("One main heading, no skipped levels", lambda a: a["h1"] != 1 or a["skip"]); every("Targets at least 24 px, inline links aside", lambda a: a["small"])
 every("No console errors", lambda a: a["errs"]); every("No outside requests", lambda a: a["ext"])
 report = {"checks": RESULTS, "texts_measured": sum(a["texts"] for a in audits), "lowest_text_contrast": round(min(a["min"] for a in audits), 2)}

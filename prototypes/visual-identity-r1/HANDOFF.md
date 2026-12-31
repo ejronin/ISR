@@ -15,6 +15,7 @@ Serve this folder (`python -m http.server`) and open `index.html`. It links the 
 | Page source | `src/*.html`, assembled by `scripts/build_pages.py`. Do not edit the HTML in this folder's root |
 | Logo and icons | `logo/`, `icons/`: SVG, drawn by `scripts/build_marks.py`. `*-live.svg` take their color from CSS |
 | Charts | `scripts/build_charts.py` reads `data/aggregates.json`, `data/fixtures.json` and the repository's reviewed geography |
+| Brand book as design-system files | `scripts/build_design_system.py OUT` |
 | Fonts and licenses | `fonts/`, with upstream hashes in `manifest.json` |
 | Style layer for the current site | `integration/public-shell.identity.css` |
 
@@ -49,7 +50,7 @@ Worth an editorial look, not changed here: "Overview" appears in two sections, "
 
 ## Breakpoints
 
-80 rem: notes sit in the margin. 64 rem: index folds into Contents. 48 rem: single column and narrow charts. Tested down to 320 px, which is the same as 400% zoom on a 1280 px screen.
+80 rem: notes sit in the margin. 64 rem: index folds into Contents. 48 rem: single column. Charts choose their drawing by the width they are given, not the screen. Tested down to 320 px, which is the same as 400% zoom on a 1280 px screen.
 
 ## Moving it into the site
 
@@ -65,6 +66,8 @@ The site uses hash routes such as `#/war/timeline/`; the prototype uses plain na
 `qualification.json` holds the results: contrast as rendered, focus, keyboard flow, names, headings, reflow, 200% text, text spacing, reduced motion, no-script, slow-phone load, data totals, copied wording and font hashes. Repeat it with:
 
     python scripts/qualify.py --built-home <text of the built home page> --model <data/public-current-state.json>
+
+The existing build was checked too. A release build from this branch gives the same site, byte for byte, as one from the base revision, apart from the commit id in `build-info.json`. All 89 repository tests and validators pass; on Windows four need time-zone data on the Python path, and `gate3-v2-sep7-replay` needs to reach GitHub. `run_public_browser_qualification.sh` needs Linux and was not run here.
 
 Limits: Chromium only; no screen-reader session and no test with readers; the accessibility checks are this repository's own and no third-party audit tool was run. The style layer was viewed on Home and Sources at two sizes, not on every page.
 

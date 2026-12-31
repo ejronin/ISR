@@ -73,12 +73,16 @@ section > .choices + * { margin-top: var(--space-5); }
 .chart text { font: 400 15px var(--gothic); fill: var(--quiet); }
 .chart text.strong { font-weight: 600; fill: var(--ink); }
 .chart .step-1 { fill: var(--record); fill-opacity: .16; } .chart .step-2 { fill: var(--record); fill-opacity: .36; } .chart .step-3 { fill: var(--record); fill-opacity: .86; } .chart .step-4 { fill: var(--met); }
-.chart text.value { fill: var(--ink); font-size: 14px; } .chart text.on-3, .chart text.on-4 { fill: var(--sheet); font-weight: 600; }
+.chart text.value { fill: var(--ink); } .chart text.on-3, .chart text.on-4 { fill: var(--sheet); font-weight: 600; }
 .chart .land { fill: var(--sheet); stroke: var(--control); stroke-width: .8; stroke-linejoin: round; } .chart .land.has { fill: var(--record); fill-opacity: .3; }
 .chart .graticule { fill: none; stroke: var(--control); stroke-width: .6; stroke-dasharray: 2 4; }
 .chart .label { paint-order: stroke; stroke: var(--halo, var(--ground)); stroke-width: 3px; stroke-linejoin: round; }
 figure figcaption { margin-top: var(--space-4); }
-.narrow { display: none; }
+/* A chart picks its drawing by the room it has, so its labels never shrink below 12 px */
+figure { container-type: inline-size; }
+.wide, .mid, .wide-only { display: none; } .narrow { max-width: 34rem; }
+@container (min-width: 40rem) { .has-mid .narrow, .fits-40 .narrow, .has-mid .narrow-only { display: none; } .has-mid .mid, .fits-40 .wide, .has-mid .wide-only { display: block; } }
+@container (min-width: 60rem) { .mid, .narrow, .has-mid .narrow, .narrow-only { display: none; } .wide, .wide-only { display: block; } .has-mid .mid { display: none; } }
 .key { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; margin-top: var(--space-4); font-size: var(--size-note); }
 .key li { display: flex; align-items: center; gap: .5rem; }
 .key i { width: 1.25rem; height: 1rem; flex: none; }
@@ -87,7 +91,7 @@ figure figcaption { margin-top: var(--space-4); }
 .key .k-none { height: 1.1rem; background: linear-gradient(var(--statement-text) 0 0) 0 0/6px 1.5px, linear-gradient(var(--statement-text) 0 0) 0 100%/6px 1.5px, linear-gradient(var(--statement-text) 0 0) 100% 0/6px 1.5px, linear-gradient(var(--statement-text) 0 0) 100% 100%/6px 1.5px; background-repeat: no-repeat; border: solid var(--statement-text); border-width: 0 1.5px; }
 .key .k-gap { border: 2px solid var(--statement-text); border-top: 0; height: .5rem; }
 .key .k-hatch { background: repeating-linear-gradient(45deg, var(--control) 0 1.5px, transparent 1.5px 5px); }
-.frame { --halo: var(--sheet); position: relative; overflow: hidden; border: 1px solid var(--control); background: var(--sheet); }
+.frame { --halo: var(--sheet); position: relative; overflow: hidden; border: 1px solid var(--control); background: var(--sheet); } .frame .narrow { max-width: none; }
 .scroll { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-feature-settings: "tnum"; }
 caption { text-align: left; font-weight: 600; padding-bottom: var(--space-2); }
@@ -218,8 +222,7 @@ dialog .index li a { padding: .6rem 0; }
   .steps { grid-template-columns: 1fr; gap: var(--space-4); } .steps li { min-height: 0; }
 }
 @media (max-width: 48rem) {
-  .wide { display: none; } .narrow { display: block; }
-  .top .find { display: none; } .top .open-index { margin-left: auto; }
+  .top .find { display: none; } .top [data-theme-toggle] { margin-left: auto; }
   main { padding-top: var(--space-6); }
   .view > * + * { margin-top: var(--space-7); }
   .ways, .two, .meet, .filters, .sheet-map { grid-template-columns: minmax(0, 1fr); }
@@ -247,9 +250,9 @@ dialog .index li a { padding: .6rem 0; }
 .ways .months { grid-template-columns: 1fr 1fr; }
 .chain.plain li { grid-template-columns: 1fr; } .chain.plain li::before { display: none; }
 .related { display: flex; flex-wrap: wrap; gap: .5rem 2.5rem; padding-left: .75rem; }
-.narrowish { max-width: 46rem; } .narrow-only { display: none; }
+.narrowish { max-width: 46rem; }
 .empty > * + * { margin-top: var(--space-3); }
-@media (max-width: 48rem) { .wide-only { display: none; } .narrow-only { display: block; } .key i.narrow-only { display: block; } .review nav { order: 3; margin: 0; } .review > .button { margin-left: auto; } }
+@media (max-width: 48rem) { .review nav { order: 3; margin: 0; } .review > .button { margin-left: auto; } }
 
 /* Bar lengths for the source register (content policy forbids inline styles) */
 .bars .w100 { width: 100.00%; } .bars .w32 { width: 31.61%; } .bars .w2 { width: 2.07%; } .bars .w0 { width: 0.39%; }

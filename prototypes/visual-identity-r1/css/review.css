@@ -32,3 +32,4 @@
 .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); } .trio img { width: 100%; height: auto; border: 1px solid var(--control); } .trio figcaption { margin-top: .75rem; } .trio figcaption p { margin-top: .25rem; } .phones { max-width: 62rem; }
 @media (max-width: 64rem) { .dir-a { grid-template-columns: 1fr; } }
 @media (max-width: 48rem) { .idea, .logos, .doors li, .trio { grid-template-columns: minmax(0, 1fr); } .idea svg { width: 8rem; } .dir-b { grid-template-columns: 1fr 4rem; } .gridmap { font-size: var(--size-note); gap: .4rem; } }
+.timing svg { min-width: 40rem; }
