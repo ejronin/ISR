@@ -3,7 +3,11 @@
   'use strict';
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const page = document.documentElement, data = window.ARCHIVE, ROOT = document.body.dataset.root || '';
-  const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { /* optional */ } } };
+  /* Choices last between visits where the browser allows it, and at least for this page where it does not. */
+  const kept = new Map(), store = {
+    get(k) { try { return localStorage.getItem(k); } catch { return kept.get(k) ?? null; } },
+    set(k, v) { v === null ? kept.delete(k) : kept.set(k, v); try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { /* kept covers this page */ } },
+  };
 
   /* Theme follows the device. A choice is kept only while it differs. */
   const device = matchMedia('(prefers-color-scheme: dark)'), button = $('[data-theme-button]');
@@ -16,6 +20,9 @@
   const query = new URLSearchParams(location.search);
   if (query.has('palette')) store.set('r2palette', query.get('palette') === 'carbon' ? 'carbon' : null);
   if (store.get('r2palette')) page.dataset.palette = 'carbon';
+
+  /* Some viewers block form submission, so Enter in the header search opens the Find page itself. */
+  $('#q-bar')?.addEventListener('keydown', e => { if (e.key !== 'Enter' || e.isComposing) return; e.preventDefault(); location.href = `${e.target.form.getAttribute('action')}?q=${encodeURIComponent(e.target.value.trim())}`; });
 
   const sheet = (label, cls) => {
     const d = document.createElement('dialog'); d.className = cls || ''; d.setAttribute('aria-label', label);

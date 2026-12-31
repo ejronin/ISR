@@ -5,8 +5,8 @@
   "Firefox and Safari",
   "Real readers"
  ],
- "passed": 34,
- "of": 34,
+ "passed": 37,
+ "of": 37,
  "checks": [
   {
    "check": "All 55 links lead somewhere inside the candidate",
@@ -67,6 +67,11 @@
    "check": "Filters survive a reload",
    "passed": true,
    "detail": "3"
+  },
+  {
+   "check": "Header search opens the results",
+   "passed": true,
+   "detail": "4"
   },
   {
    "check": "Headings, names, images and labels on 55 pages",
@@ -144,6 +149,11 @@
    "detail": "lowest 5.55 over 8120 texts"
   },
   {
+   "check": "Theme button works without storage",
+   "passed": true,
+   "detail": ""
+  },
+  {
    "check": "Theme choice carries to the next page",
    "passed": true,
    "detail": "dark"
@@ -157,6 +167,11 @@
    "check": "Timeline year agrees with the data",
    "passed": true,
    "detail": "18 of 18"
+  },
+  {
+   "check": "Works in a locked-down frame with no storage",
+   "passed": true,
+   "detail": "4 documents"
   },
   {
    "check": "Year filter counts any overlapping date",

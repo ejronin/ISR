@@ -50,7 +50,7 @@ main:focus, h1:focus { outline: 0; box-shadow: none; }
 .bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem var(--s5); padding: var(--s4) var(--gutter); }
 .bar .name { font-weight: 600; font-size: 1.125rem; text-decoration: none; }
 .sample { padding: .15rem .6rem; background: var(--note-wash); border: 1px dashed var(--control); font-size: var(--t-note); }
-.bar form { margin-left: auto; position: relative; flex: 0 1 22rem; } .bar .sample + .btn { margin-left: auto; }
+.bar form { margin-left: auto; position: relative; flex: 1 1 13rem; max-width: 22rem; } .bar .sample + .btn { margin-left: auto; }
 ::placeholder { color: var(--quiet); opacity: 1; }
 main { container: main / inline-size; flex: 1; width: 100%; max-width: 86rem; padding: var(--s6) var(--gutter) var(--s8); }
 .foot { padding: var(--s5) var(--gutter); border-top: 1px solid var(--rule); color: var(--quiet); font-size: var(--t-note); display: flex; flex-wrap: wrap; gap: .25rem 2rem; }
