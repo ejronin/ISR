@@ -1,0 +1,602 @@
+{
+ "brackets/paper": {
+  "contrast": [
+   {
+    "text": "ink",
+    "on": "ground",
+    "need": 4.5,
+    "ratio": 13.66
+   },
+   {
+    "text": "ink",
+    "on": "sheet",
+    "need": 4.5,
+    "ratio": 15.42
+   },
+   {
+    "text": "quiet",
+    "on": "ground",
+    "need": 4.5,
+    "ratio": 5.81
+   },
+   {
+    "text": "quiet",
+    "on": "sheet",
+    "need": 4.5,
+    "ratio": 6.55
+   },
+   {
+    "text": "record",
+    "on": "ground",
+    "need": 4.5,
+    "ratio": 6.43
+   },
+   {
+    "text": "record",
+    "on": "sheet",
+    "need": 4.5,
+    "ratio": 7.26
+   },
+   {
+    "text": "record",
+    "on": "record-wash",
+    "need": 4.5,
+    "ratio": 5.97
+   },
+   {
+    "text": "ink",
+    "on": "record-wash",
+    "need": 4.5,
+    "ratio": 12.69
+   },
+   {
+    "text": "ink",
+    "on": "statement-wash",
+    "need": 4.5,
+    "ratio": 13.19
+   },
+   {
+    "text": "ink",
+    "on": "note-wash",
+    "need": 4.5,
+    "ratio": 13.5
+   },
+   {
+    "text": "quiet",
+    "on": "note-wash",
+    "need": 4.5,
+    "ratio": 5.74
+   },
+   {
+    "text": "quiet",
+    "on": "record-wash",
+    "need": 4.5,
+    "ratio": 5.39
+   },
+   {
+    "text": "statement-text",
+    "on": "ground",
+    "need": 4.5,
+    "ratio": 6.51
+   },
+   {
+    "text": "statement-text",
+    "on": "sheet",
+    "need": 4.5,
+    "ratio": 7.34
+   },
+   {
+    "text": "statement-text",
+    "on": "statement-wash",
+    "need": 4.5,
+    "ratio": 6.28
+   },
+   {
+    "text": "on-spine",
+    "on": "spine",
+    "need": 4.5,
+    "ratio": 13.66
+   },
+   {
+    "text": "note",
+    "on": "spine",
+    "need": 4.5,
+    "ratio": 10.13
+   },
+   {
+    "text": "control",
+    "on": "ground",
+    "need": 3,
+    "ratio": 4.0
+   },
+   {
+    "text": "control",
+    "on": "sheet",
+    "need": 3,
+    "ratio": 4.51
+   }
+  ],
+  "apart": [
+   {
+    "pair": [
+     "record",
+     "statement"
+    ],
+    "typical": 33.9,
+    "protanopia": 18.7,
+    "deuteranopia": 29.4,
+    "tritanopia": 35.7
+   },
+   {
+    "pair": [
+     "record",
+     "note"
+    ],
+    "typical": 45.8,
+    "protanopia": 41.0,
+    "deuteranopia": 47.1,
+    "tritanopia": 42.9
+   },
+   {
+    "pair": [
+     "statement",
+     "note"
+    ],
+    "typical": 23.7,
+    "protanopia": 23.8,
+    "deuteranopia": 18.7,
+    "tritanopia": 16.6
+   }
+  ]
+ },
+ "brackets/night": {
+  "contrast": [
+   {
+    "text": "ink",
+    "on": "ground",
+    "need": 4.5,
+    "ratio": 14.67
+   },
+   {
+    "text": "ink",
+    "on": "sheet",
+    "need": 4.5,
+    "ratio": 12.76
+   },
+   {
+    "text": "quiet",
+    "on": "ground",
+    "need": 4.5,
+    "ratio": 8.58
+   },
+   {
+    "text": "quiet",
+    "on": "sheet",
+    "need": 4.5,
+    "ratio": 7.46
+   },
+   {
+    "text": "record",
+    "on": "ground",
+    "need": 4.5,
+    "ratio": 9.19
+   },
+   {
+    "text": "record",
+    "on": "sheet",
+    "need": 4.5,
+    "ratio": 7.99
+   },
+   {
+    "text": "record",
+    "on": "record-wash",
+    "need": 4.5,
+    "ratio": 6.15
+   },
+   {
+    "text": "ink",
+    "on": "record-wash",
+    "need": 4.5,
+    "ratio": 9.81
+   },
+   {
+    "text": "ink",
+    "on": "statement-wash",
+    "need": 4.5,
+    "ratio": 11.1
+   },
+   {
+    "text": "ink",
+    "on": "note-wash",
+    "need": 4.5,
+    "ratio": 10.5
+   },
+   {
+    "text": "quiet",
+    "on": "note-wash",
+    "need": 4.5,
+    "ratio": 6.14
+   },
+   {
+    "text": "quiet",
+    "on": "record-wash",
+    "need": 4.5,
+    "ratio": 5.74
+   },
+   {
+    "text": "statement-text",
+    "on": "ground",
+    "need": 4.5,
+    "ratio": 10.01
+   },
+   {
+    "text": "statement-text",
+    "on": "sheet",
+    "need": 4.5,
+    "ratio": 8.71
+   },
+   {
+    "text": "statement-text",
+    "on": "statement-wash",
+    "need": 4.5,
+    "ratio": 7.58
+   },
+   {
+    "text": "on-spine",
+    "on": "spine",
+    "need": 4.5,
+    "ratio": 16.23
+   },
+   {
+    "text": "note",
+    "on": "spine",
+    "need": 4.5,
+    "ratio": 12.21
+   },
+   {
+    "text": "control",
+    "on": "ground",
+    "need": 3,
+    "ratio": 5.86
+   },
+   {
+    "text": "control",
+    "on": "sheet",
+    "need": 3,
+    "ratio": 5.1
+   }
+  ],
+  "apart": [
+   {
+    "pair": [
+     "record",
+     "statement"
+    ],
+    "typical": 22.2,
+    "protanopia": 16.8,
+    "deuteranopia": 9.8,
+    "tritanopia": 28.0
+   },
+   {
+    "pair": [
+     "record",
+     "note"
+    ],
+    "typical": 20.2,
+    "protanopia": 18.0,
+    "deuteranopia": 20.3,
+    "tritanopia": 19.2
+   },
+   {
+    "pair": [
+     "statement",
+     "note"
+    ],
+    "typical": 23.7,
+    "protanopia": 23.8,
+    "deuteranopia": 18.7,
+    "tritanopia": 16.6
+   }
+  ]
+ },
+ "carbon/paper": {
+  "contrast": [
+   {
+    "text": "ink",
+    "on": "ground",
+    "need": 4.5,
+    "ratio": 12.56
+   },
+   {
+    "text": "ink",
+    "on": "sheet",
+    "need": 4.5,
+    "ratio": 14.91
+   },
+   {
+    "text": "quiet",
+    "on": "ground",
+    "need": 4.5,
+    "ratio": 5.55
+   },
+   {
+    "text": "quiet",
+    "on": "sheet",
+    "need": 4.5,
+    "ratio": 6.59
+   },
+   {
+    "text": "record",
+    "on": "ground",
+    "need": 4.5,
+    "ratio": 6.8
+   },
+   {
+    "text": "record",
+    "on": "sheet",
+    "need": 4.5,
+    "ratio": 8.08
+   },
+   {
+    "text": "record",
+    "on": "record-wash",
+    "need": 4.5,
+    "ratio": 6.5
+   },
+   {
+    "text": "ink",
+    "on": "record-wash",
+    "need": 4.5,
+    "ratio": 12.0
+   },
+   {
+    "text": "ink",
+    "on": "statement-wash",
+    "need": 4.5,
+    "ratio": 12.41
+   },
+   {
+    "text": "ink",
+    "on": "note-wash",
+    "need": 4.5,
+    "ratio": 13.32
+   },
+   {
+    "text": "quiet",
+    "on": "note-wash",
+    "need": 4.5,
+    "ratio": 5.89
+   },
+   {
+    "text": "quiet",
+    "on": "record-wash",
+    "need": 4.5,
+    "ratio": 5.3
+   },
+   {
+    "text": "statement-text",
+    "on": "ground",
+    "need": 4.5,
+    "ratio": 6.27
+   },
+   {
+    "text": "statement-text",
+    "on": "sheet",
+    "need": 4.5,
+    "ratio": 7.44
+   },
+   {
+    "text": "statement-text",
+    "on": "statement-wash",
+    "need": 4.5,
+    "ratio": 6.2
+   },
+   {
+    "text": "on-spine",
+    "on": "spine",
+    "need": 4.5,
+    "ratio": 12.56
+   },
+   {
+    "text": "note",
+    "on": "spine",
+    "need": 4.5,
+    "ratio": 10.78
+   },
+   {
+    "text": "control",
+    "on": "ground",
+    "need": 3,
+    "ratio": 3.89
+   },
+   {
+    "text": "control",
+    "on": "sheet",
+    "need": 3,
+    "ratio": 4.62
+   }
+  ],
+  "apart": [
+   {
+    "pair": [
+     "record",
+     "statement"
+    ],
+    "typical": 41.1,
+    "protanopia": 32.9,
+    "deuteranopia": 40.9,
+    "tritanopia": 39.9
+   },
+   {
+    "pair": [
+     "record",
+     "note"
+    ],
+    "typical": 55.7,
+    "protanopia": 51.4,
+    "deuteranopia": 56.6,
+    "tritanopia": 45.0
+   },
+   {
+    "pair": [
+     "statement",
+     "note"
+    ],
+    "typical": 21.2,
+    "protanopia": 21.1,
+    "deuteranopia": 17.9,
+    "tritanopia": 9.4
+   }
+  ]
+ },
+ "carbon/night": {
+  "contrast": [
+   {
+    "text": "ink",
+    "on": "ground",
+    "need": 4.5,
+    "ratio": 15.76
+   },
+   {
+    "text": "ink",
+    "on": "sheet",
+    "need": 4.5,
+    "ratio": 14.06
+   },
+   {
+    "text": "quiet",
+    "on": "ground",
+    "need": 4.5,
+    "ratio": 8.88
+   },
+   {
+    "text": "quiet",
+    "on": "sheet",
+    "need": 4.5,
+    "ratio": 7.92
+   },
+   {
+    "text": "record",
+    "on": "ground",
+    "need": 4.5,
+    "ratio": 9.43
+   },
+   {
+    "text": "record",
+    "on": "sheet",
+    "need": 4.5,
+    "ratio": 8.41
+   },
+   {
+    "text": "record",
+    "on": "record-wash",
+    "need": 4.5,
+    "ratio": 6.49
+   },
+   {
+    "text": "ink",
+    "on": "record-wash",
+    "need": 4.5,
+    "ratio": 10.84
+   },
+   {
+    "text": "ink",
+    "on": "statement-wash",
+    "need": 4.5,
+    "ratio": 11.64
+   },
+   {
+    "text": "ink",
+    "on": "note-wash",
+    "need": 4.5,
+    "ratio": 10.59
+   },
+   {
+    "text": "quiet",
+    "on": "note-wash",
+    "need": 4.5,
+    "ratio": 5.96
+   },
+   {
+    "text": "quiet",
+    "on": "record-wash",
+    "need": 4.5,
+    "ratio": 6.11
+   },
+   {
+    "text": "statement-text",
+    "on": "ground",
+    "need": 4.5,
+    "ratio": 11.58
+   },
+   {
+    "text": "statement-text",
+    "on": "sheet",
+    "need": 4.5,
+    "ratio": 10.33
+   },
+   {
+    "text": "statement-text",
+    "on": "statement-wash",
+    "need": 4.5,
+    "ratio": 8.56
+   },
+   {
+    "text": "on-spine",
+    "on": "spine",
+    "need": 4.5,
+    "ratio": 16.88
+   },
+   {
+    "text": "note",
+    "on": "spine",
+    "need": 4.5,
+    "ratio": 13.96
+   },
+   {
+    "text": "control",
+    "on": "ground",
+    "need": 3,
+    "ratio": 5.79
+   },
+   {
+    "text": "control",
+    "on": "sheet",
+    "need": 3,
+    "ratio": 5.16
+   }
+  ],
+  "apart": [
+   {
+    "pair": [
+     "record",
+     "statement"
+    ],
+    "typical": 13.6,
+    "protanopia": 9.0,
+    "deuteranopia": 11.1,
+    "tritanopia": 17.0
+   },
+   {
+    "pair": [
+     "record",
+     "note"
+    ],
+    "typical": 27.6,
+    "protanopia": 26.6,
+    "deuteranopia": 28.3,
+    "tritanopia": 14.9
+   },
+   {
+    "pair": [
+     "statement",
+     "note"
+    ],
+    "typical": 21.2,
+    "protanopia": 21.1,
+    "deuteranopia": 17.9,
+    "tritanopia": 9.4
+   }
+  ]
+ }
+}

@@ -1,0 +1,130 @@
+{
+ "findings": [
+  {
+   "what": "Filters came before results.",
+   "why": "Nine fields stood between the reader and the first record."
+  },
+  {
+   "what": "Search looked for an exact phrase.",
+   "why": "Two words that were not side by side found nothing, and a misspelling gave no hint."
+  },
+  {
+   "what": "A document had no page.",
+   "why": "It could not be read at length, and its notes could not sit beside the text."
+  },
+  {
+   "what": "Every date looked exact.",
+   "why": "The record card has one place for a date, so a range had to be given as its first day."
+  },
+  {
+   "what": "A chart hid missing months.",
+   "why": "The line chart drops months with no figure and joins its neighbors, so a gap looks like a sudden rise."
+  },
+  {
+   "what": "The phone menu hid most of the site.",
+   "why": "Two rows scroll sideways and show only a few places at a time."
+  },
+  {
+   "what": "Everything had the same weight.",
+   "why": "Record cards, notes and page sections used the same borders and spacing, so nothing led."
+  }
+ ],
+ "tasks": [
+  {
+   "task": "See the first record, desktop",
+   "before": "806 pixels down the page",
+   "after": "349 pixels down the page"
+  },
+  {
+   "task": "See the first record, phone",
+   "before": "1164 pixels, about 1.4 screens",
+   "after": "373 pixels, on the first screen"
+  },
+  {
+   "task": "Search for “boxes annexe”",
+   "before": "0 found. The words must sit side by side",
+   "after": "3 found. The words can be anywhere"
+  },
+  {
+   "task": "Search for “anexe”, misspelled",
+   "before": "0 found, with no help",
+   "after": "0 found, then “Did you mean annexe?”"
+  },
+  {
+   "task": "See where you can go, phone",
+   "before": "7 of 33 menu links can be seen; the rest are off the edge or on other pages",
+   "after": "One tap on Contents lists all 27 folders"
+  },
+  {
+   "task": "Read a document with its notes",
+   "before": "No page for a document. Its details sit in a closed drawer inside a card",
+   "after": "One click opens its own page"
+  }
+ ],
+ "images": {
+  "before-find": [
+   1440,
+   900
+  ],
+  "after-find": [
+   1440,
+   900
+  ],
+  "before-phone": [
+   390,
+   844
+  ],
+  "after-phone": [
+   390,
+   844
+  ],
+  "before-doc": [
+   1440,
+   900
+  ],
+  "after-doc": [
+   1440,
+   900
+  ],
+  "before-time": [
+   1440,
+   900
+  ],
+  "after-time": [
+   1440,
+   900
+  ],
+  "before-money": [
+   1440,
+   900
+  ],
+  "after-money": [
+   1440,
+   900
+  ],
+  "before-doc-phone": [
+   390,
+   844
+  ],
+  "after-doc-phone": [
+   390,
+   844
+  ],
+  "before-time-phone": [
+   390,
+   844
+  ],
+  "after-time-phone": [
+   390,
+   844
+  ],
+  "before-money-phone": [
+   390,
+   844
+  ],
+  "after-money-phone": [
+   390,
+   844
+  ]
+ }
+}

@@ -1,0 +1,197 @@
+{
+ "browser": "Chromium only",
+ "not_tested": [
+  "Screen readers",
+  "Firefox and Safari",
+  "Real readers"
+ ],
+ "passed": 37,
+ "of": 37,
+ "checks": [
+  {
+   "check": "All 56 links lead somewhere inside the candidate",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Choosing the device theme forgets the choice",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "Clear restores all",
+   "passed": true,
+   "detail": "48"
+  },
+  {
+   "check": "Contents can be narrowed",
+   "passed": true,
+   "detail": "1"
+  },
+  {
+   "check": "Contents lists 27 folders",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "Controls are at least 24 pixels",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Disputed filter count matches the data",
+   "passed": true,
+   "detail": "4"
+  },
+  {
+   "check": "Empty and unopened folders say different things",
+   "passed": true,
+   "detail": "This folder was opened and is empty. Nothing is recorded here. / This folder has not been reviewed. There may be documents in it."
+  },
+  {
+   "check": "Escape closes Contents and returns focus",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "Every keyboard stop shows focus",
+   "passed": true,
+   "detail": "24 stops []"
+  },
+  {
+   "check": "Everything can be read without JavaScript",
+   "passed": true,
+   "detail": "(48, 27, 48, 4, 5)"
+  },
+  {
+   "check": "Filters survive a reload",
+   "passed": true,
+   "detail": "3"
+  },
+  {
+   "check": "Header search opens the results",
+   "passed": true,
+   "detail": "4"
+  },
+  {
+   "check": "Headings, names, images and labels on 56 pages",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Larger text",
+   "passed": true,
+   "detail": "19 to 21.85"
+  },
+  {
+   "check": "Misspelling offers a word that works",
+   "passed": true,
+   "detail": "annexe"
+  },
+  {
+   "check": "No motion when reduced motion is set",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "check": "No page errors or failed loads",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "check": "No sideways scroll at 200% text",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "check": "No sideways scroll at 320",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "check": "No sideways scroll at 390",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Notes can be hidden",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "Only files under prototypes/ differ from the merged site",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Removing every chip brings all documents back",
+   "passed": true,
+   "detail": "48"
+  },
+  {
+   "check": "Search is kept in the address",
+   "passed": true,
+   "detail": "find.html?q=boxes"
+  },
+  {
+   "check": "Slash key goes to search; matches are marked",
+   "passed": true,
+   "detail": "4"
+  },
+  {
+   "check": "Slider names a month with no figure",
+   "passed": true,
+   "detail": "June 1976: no figure"
+  },
+  {
+   "check": "Text contrast as rendered, two themes and two palettes",
+   "passed": true,
+   "detail": "lowest 5.55 over 8884 texts"
+  },
+  {
+   "check": "Theme button works without storage",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "Theme choice carries to the next page",
+   "passed": true,
+   "detail": "dark"
+  },
+  {
+   "check": "Timeline works with arrow keys and Enter",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "Timeline year agrees with the data",
+   "passed": true,
+   "detail": "18 of 18"
+  },
+  {
+   "check": "Works in a locked-down frame with no storage",
+   "passed": true,
+   "detail": "4 documents"
+  },
+  {
+   "check": "Year filter counts any overlapping date",
+   "passed": true,
+   "detail": "3"
+  },
+  {
+   "check": "build.py gives the same files again",
+   "passed": true,
+   "detail": "57 files ok"
+  },
+  {
+   "check": "build_tokens.py gives the same files again",
+   "passed": true,
+   "detail": "], 13.6, 9.0, 11.1, 17.0), (['record', 'note'], 27.6, 26.6, 28.3, 14.9), (['statement', 'note'], 21.2, 21.1, 17.9, 9.4)]"
+  },
+  {
+   "check": "fixtures.py gives the same files again",
+   "passed": true,
+   "detail": "fixtures ok"
+  }
+ ]
+}

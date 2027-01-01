@@ -220,7 +220,9 @@ async function loadDirectRoute(cdp, route) {
           const host = document.querySelector('.wol-cytoscape-host');
           const rect = host?.getBoundingClientRect();
           return {
-            canvasCount: document.querySelectorAll('.wol-cytoscape-host canvas').length,
+            stories: document.querySelectorAll('.wol-cytoscape-host .handover-column').length,
+            unnamedStories: [...document.querySelectorAll('.wol-cytoscape-host .handover-column')].filter(node => !/Open this story/.test(node.getAttribute('aria-label') || '')).length,
+            linksShown: new Set([...document.querySelectorAll('.wol-cytoscape-host .handover-stack > i')].map(node => node.dataset.edge).filter(Boolean)).size,
             status: document.querySelector('.wol-graph-status')?.textContent || '',
             nodes: document.querySelector('.wol-node-picker')?.options.length || 0,
             renderedNodes: Number(host?.dataset.graphNodes || 0),
@@ -238,17 +240,19 @@ async function loadDirectRoute(cdp, route) {
             crowns: [...document.querySelectorAll('.wol-hall-rank')].filter(node => /👑/.test(node.textContent || '')).length
           };
         })()`);
-        assert(wolGraph.canvasCount > 0, 'WOL Cytoscape graph did not create a canvas');
+        assert(wolGraph.stories > 1, 'WOL connections board shows no stories');
+        assert.equal(wolGraph.unnamedStories, 0, 'WOL connections board has a story without a text name');
+        assert.equal(wolGraph.linksShown, wolGraph.renderedEdges, 'WOL connections board does not show every recorded link');
         assert(wolGraph.nodes > 1, 'WOL graph exposes no selectable source nodes');
         assert(wolGraph.renderedNodes >= 16, 'WOL graph did not render the compiled awardee + megaphone network (dual-role identities must remain one node)');
         assert(wolGraph.renderedEdges >= 9, 'WOL graph rendered no meaningful propagation web');
-        assert(wolGraph.width > 0 && wolGraph.height >= 480, 'WOL Cytoscape canvas has no usable rendered area');
+        assert(wolGraph.width > 0 && wolGraph.height >= 480, 'WOL connections board has no usable rendered area');
         assert(wolGraph.flags > 0, 'WOL rendered no receipt-backed country flag assets');
         assert.equal(wolGraph.flagOrder, true, 'WOL country flags must precede identity text consistently');
         assert(wolGraph.markers > 0, 'WOL rendered no role/authenticity markers');
         assert(/🏆 Hall of Shame/.test(wolGraph.hallTitle), 'WOL Hall of Shame trophy treatment is missing');
         assert(wolGraph.crowns > 0, 'WOL Hall of Shame king crown treatment is missing');
-        assert(/Showing the full network|direct connection|Amplifies/.test(wolGraph.status), 'WOL graph status did not initialize');
+        assert(/Showing all \d+ stories|connected to|passed on/.test(wolGraph.status), 'WOL graph status did not initialize');
 
         const awardeeEvidence = await cdp.eval(`(() => {
           const buttons = [...document.querySelectorAll('.wol-awardee-button')];

@@ -29,6 +29,9 @@
     return { type: 'category', data: rows.map(row => String(row.label)), axisLabel: { ...ink(), hideOverlap: true }, axisLine: line('border-strong'), ...extra };
   }
 
+  // Date words, map keys and name placement live with the Guide's other wording, in public-ia.js.
+  const aid = () => root.AtlasPublicIA.VisualAid;
+
   function waterStyle() {
     return { version: 8, sources: {}, layers: [{ id: 'guide-water', type: 'background', paint: { 'background-color': tone('map-water') } }] };
   }
@@ -174,28 +177,6 @@
     return echartsCapabilityPromise;
   }
 
-  function appendChartEquivalent(section, rows, options) {
-    const details = append(section, 'details', 'visualization-text-equivalent');
-    const equivalentKey = options && options.key || 'chart-values';
-    details.dataset.phase1ChartEquivalent = equivalentKey;
-    details.dataset.phase5ChartEquivalent = equivalentKey;
-    append(details, 'summary', '', options && options.valuesLabel || 'Numeric values for this chart');
-    if (options && options.numericNote) append(details, 'p', '', options.numericNote);
-    const table = append(details, 'table');
-    append(table, 'caption', '', options && options.tableCaption || options && options.title || 'Chart values');
-    const thead = append(table, 'thead');
-    const hr = append(thead, 'tr');
-    const ch = append(hr, 'th', '', options && options.categoryLabel || 'Category'); ch.scope = 'col';
-    const vh = append(hr, 'th', '', options && options.valueLabel || 'Value'); vh.scope = 'col';
-    const tbody = append(table, 'tbody');
-    asArray(rows).forEach(row => {
-      const tr = append(tbody, 'tr');
-      const th = append(tr, 'th', '', String(row.label)); th.scope = 'row';
-      append(tr, 'td', '', row.display === undefined ? String(row.value) : String(row.display));
-    });
-    return details;
-  }
-
   function chartFrame(context, rows, options, className) {
     const documentObject = context.documentObject;
     const section = element(documentObject, 'section', `guide-visualization guide-echarts-view ${className || ''}`.trim());
@@ -211,7 +192,7 @@
     const status = append(section, 'p', 'visualization-local-state', 'Preparing chart…');
     status.setAttribute('role', 'status');
     status.setAttribute('aria-live', 'polite');
-    appendChartEquivalent(section, rows, options || {});
+    aid().appendChartEquivalent(section, rows, options || {});
     return { section, host, status };
   }
 
@@ -220,7 +201,38 @@
     if (!section.isConnected) return null;
     const chart = capability.echarts.init(host, null, { renderer: 'svg' });
     section._atlasChart = chart;
+    const view = context.windowObject || root;
+    if (typeof view.ResizeObserver === 'function') new view.ResizeObserver(() => { if (host.isConnected && host.clientWidth) chart.resize(); }).observe(host);
     return chart;
+  }
+
+  function drawChart(context, frame, message, build) {
+    const { section, host, status } = frame;
+    Promise.resolve().then(async () => {
+      try {
+        const chart = await initEChart(context, section, host);
+        if (!chart) return;
+        build(chart);
+        chartReady(section, status);
+      } catch (error) {
+        chartFallback(section, status, error, message);
+      }
+    });
+    return section;
+  }
+
+  function handCursor(map, layer) {
+    const set = cursor => () => { map.getCanvas().style.cursor = cursor; };
+    map.on('mouseenter', layer, set('pointer'));
+    map.on('mouseleave', layer, set(''));
+  }
+
+  function openMap(capability, container, maxZoom, context) {
+    return new capability.maplibregl.Map({
+      container, maxZoom, style: waterStyle(),
+      attributionControl: false, scrollZoom: false, dragRotate: false, touchPitch: false, pitchWithRotate: false, renderWorldCopies: false,
+      maxBounds: [[-90, -5], [110, 65]], fadeDuration: reducedMotion(context.windowObject || root) ? 0 : 180
+    });
   }
 
   function chartReady(section, status) {
@@ -239,31 +251,30 @@
   function createCategoryBars(context, options) {
     const rows = asArray(options && options.rows).filter(row => row && Number.isFinite(Number(row.value)));
     const frame = chartFrame(context, rows, options || {}, 'guide-category-bars');
-    const { section, host, status } = frame;
-    Promise.resolve().then(async () => {
-      try {
-        const chart = await initEChart(context, section, host);
-        if (!chart) return;
-        chart.setOption({
-          animation: !reducedMotion(context.windowObject || root),
-          backgroundColor: 'transparent',
-          grid: { left: 12, right: 24, top: 12, bottom: 12, containLabel: true },
-          xAxis: valueAxis(),
-          yAxis: categoryAxis(rows, { axisLabel: { color: tone('text-primary'), width: 150, overflow: 'truncate' } }),
-          series: [{
-            type: 'bar',
-            data: rows.map(row => Number(row.value)),
-            barMaxWidth: 24,
-            itemStyle: { color: tone('accent-blue') },
-            label: { show: true, position: 'right', color: tone('text-primary') }
-          }]
-        });
-        chartReady(section, status);
-      } catch (error) {
-        chartFallback(section, status, error, 'Chart unavailable; numeric values remain below.');
-      }
+    const { section, host } = frame;
+    const monthly = rows.length > 1 && rows.every(row => aid().isMonth(row.label));
+    const labels = monthly ? aid().calendar(...[rows.map(row => String(row.label)).sort()].flatMap(all => [all[0], all[all.length - 1]]), 'month') : [];
+    const byMonth = new Map(rows.map(row => [String(row.label), row]));
+    if (monthly) section.dataset.chartGaps = labels.filter(label => !byMonth.has(label)).join(',');
+    else if (host.style) host.style.height = `${Math.max(2, rows.length) * 54 + 24}px`;
+    return drawChart(context, frame, 'Chart unavailable; numeric values remain below.', chart => {
+      const bar = { type: 'bar', itemStyle: { color: tone('accent-blue') } };
+      chart.setOption(monthly ? {
+        animation: false,
+        backgroundColor: 'transparent',
+        grid: { left: 8, right: 8, top: 30, bottom: 8, containLabel: true },
+        xAxis: { type: 'category', data: labels, axisTick: { show: false }, axisLine: line('border-strong'), axisLabel: { color: tone('text-primary'), fontSize: 14, lineHeight: 18, interval: 0, formatter: label => `${aid().monthName(label).replace(' ', '\n')}${byMonth.has(label) ? '' : '\nnone\ncounted'}` } },
+        yAxis: valueAxis(),
+        series: [{ ...bar, barCategoryGap: '28%', data: labels.map(label => byMonth.has(label) ? Number(byMonth.get(label).value) : null), label: { show: true, position: 'top', color: tone('text-primary'), fontSize: 15 } }]
+      } : {
+        animation: false,
+        backgroundColor: 'transparent',
+        grid: { left: 0, right: 20 + 8 * Math.max(...rows.map(row => aid().shown(row).length)), top: 4, bottom: 4, containLabel: true },
+        xAxis: { type: 'value', show: false, min: 0 },
+        yAxis: { type: 'category', inverse: true, data: rows.map(row => String(row.label)), axisTick: { show: false }, axisLine: line('border-strong'), axisLabel: { color: tone('text-primary'), fontSize: 15, lineHeight: 18, width: Math.min(190, Math.max(96, host.clientWidth * 0.34)), overflow: 'break' } },
+        series: [{ ...bar, barMaxWidth: 28, data: rows.map(row => Number(row.value)), label: { show: true, position: 'right', color: tone('text-primary'), fontSize: 15, formatter: point => aid().shown(rows[point.dataIndex]) } }]
+      });
     });
-    return section;
   }
 
 
@@ -273,37 +284,37 @@
       .slice()
       .sort((a, b) => String(a.label).localeCompare(String(b.label)));
     const frame = chartFrame(context, rows, options || {}, 'guide-time-series');
-    const { section, host, status } = frame;
-    Promise.resolve().then(async () => {
-      try {
-        const chart = await initEChart(context, section, host);
-        if (!chart) return;
-        const pointsOnly = Boolean(options && options.pointsOnly);
-        chart.setOption({
-          animation: !reducedMotion(context.windowObject || root),
-          backgroundColor: 'transparent',
-          grid: { left: 48, right: 20, top: 20, bottom: 46, containLabel: true },
-          xAxis: categoryAxis(rows, { boundaryGap: pointsOnly }),
-          yAxis: valueAxis({ minInterval: Number(options && options.minInterval || 1), name: String(options && options.axisName || '') }),
-          series: [{
-            type: 'line',
-            name: String(options && options.seriesName || options && options.title || 'Reported values'),
-            data: rows.map(row => Number(row.value)),
-            connectNulls: false,
-            showSymbol: true,
-            symbolSize: 9,
-            lineStyle: { width: pointsOnly ? 0 : 2, color: tone('accent-blue') },
-            itemStyle: { color: tone('accent-blue') },
-            label: { show: Boolean(options && options.showLabels), position: 'top', color: tone('text-primary') }
-          }]
-        });
-        section.dataset.seriesMode = pointsOnly ? 'accepted-points' : 'accepted-line';
-        chartReady(section, status);
-      } catch (error) {
-        chartFallback(section, status, error, 'Chart unavailable; reported observations remain below.');
-      }
+    const { section, host } = frame;
+    return drawChart(context, frame, 'Chart unavailable; reported observations remain below.', chart => {
+      const pointsOnly = Boolean(options && options.pointsOnly);
+      const dated = rows.every(row => aid().isDay(row.label));
+      const axisName = String(options && options.axisName || '');
+      chart.setOption({
+        animation: false,
+        useUTC: true,
+        backgroundColor: 'transparent',
+        grid: { left: 8, right: 28, top: 48, bottom: 8, containLabel: true },
+        xAxis: dated
+          ? { type: 'time', boundaryGap: ['6%', '6%'], axisLine: line('border-strong'), splitLine: { show: false }, axisLabel: { ...ink(), fontSize: 14, hideOverlap: true, formatter: value => aid().dayName(new Date(value).toISOString()) } }
+          : categoryAxis(rows, { boundaryGap: pointsOnly }),
+        yAxis: valueAxis({ min: 0, boundaryGap: [0, '14%'], minInterval: Number(options && options.minInterval || 1), name: axisName ? axisName.charAt(0).toUpperCase() + axisName.slice(1) : '', nameGap: 20, nameTextStyle: { ...ink(), align: 'left', fontSize: 14 } }),
+        series: [{
+          type: 'line',
+          name: String(options && options.seriesName || options && options.title || 'Reported values'),
+          data: rows.map(row => dated ? [String(row.label), Number(row.value)] : Number(row.value)),
+          // A reported total stands until the next report, so the line steps and never slopes between two reports.
+          step: pointsOnly ? false : 'end',
+          connectNulls: false,
+          showSymbol: true,
+          symbol: 'circle',
+          symbolSize: 11,
+          lineStyle: { width: pointsOnly ? 0 : 2, color: tone('accent-blue') },
+          itemStyle: { color: tone('accent-blue') },
+          label: { show: rows.length <= 8 || Boolean(options && options.showLabels), position: 'top', color: tone('text-primary'), fontSize: 14, formatter: point => Number(rows[point.dataIndex].value).toLocaleString('en-US') }
+        }]
+      });
+      section.dataset.seriesMode = pointsOnly ? 'accepted-points' : 'accepted-line';
     });
-    return section;
   }
 
   function createEventDensity(context, options) {
@@ -312,77 +323,38 @@
       .slice()
       .sort((a, b) => String(a.label).localeCompare(String(b.label)));
     const frame = chartFrame(context, rows, options || {}, 'guide-event-density');
-    const { section, host, status } = frame;
+    const { section, host } = frame;
     let chart = null;
-    let silentRange = false;
-    let pendingRange = null;
-    const indexForDate = (date, fallback) => {
-      const exact = rows.findIndex(row => String(row.label) === String(date));
-      if (exact >= 0) return exact;
-      if (!rows.length) return fallback;
-      if (fallback === 0) {
-        const next = rows.findIndex(row => String(row.label) >= String(date));
-        return next >= 0 ? next : rows.length - 1;
-      }
-      for (let i = rows.length - 1; i >= 0; i -= 1) if (String(rows[i].label) <= String(date)) return i;
-      return 0;
+    let range = null;
+    const values = new Map(rows.map(row => [String(row.label), Number(row.value)]));
+    const days = rows.length && rows.every(row => aid().isDay(row.label)) ? aid().calendar(String(rows[0].label), String(rows[rows.length - 1].label), 'day') : rows.map(row => String(row.label));
+    // The chosen window keeps the record color. Days outside it stay visible, in the quiet one.
+    const bars = () => days.map(day => values.has(day)
+      ? { value: values.get(day), itemStyle: { color: tone(!range || day >= range[0] && day <= range[1] ? 'accent-blue' : 'border-subtle') } }
+      : { value: null });
+    section._atlasSetRange = (startDate, endDate) => {
+      range = [String(startDate), String(endDate)];
+      if (chart) chart.setOption({ series: [{ data: bars() }] });
     };
-    const applyRange = (startDate, endDate) => {
-      pendingRange = [startDate, endDate];
-      if (!chart || !rows.length) return;
-      const startValue = indexForDate(startDate, 0);
-      const endValue = indexForDate(endDate, rows.length - 1);
-      silentRange = true;
-      chart.dispatchAction({ type: 'dataZoom', startValue, endValue });
-      silentRange = false;
-    };
-    section._atlasSetRange = applyRange;
-    Promise.resolve().then(async () => {
-      try {
-        chart = await initEChart(context, section, host);
-        if (!chart) return;
-        chart.setOption({
-          animation: !reducedMotion(context.windowObject || root),
-          backgroundColor: 'transparent',
-          grid: { left: 44, right: 16, top: 12, bottom: 58 },
-          xAxis: categoryAxis(rows, { boundaryGap: true }),
-          yAxis: valueAxis({ name: 'records' }),
-          dataZoom: [
-            { type: 'inside', filterMode: 'none', zoomOnMouseWheel: false, moveOnMouseWheel: false, moveOnMouseMove: true },
-            { type: 'slider', filterMode: 'none', height: 24, bottom: 10, borderColor: tone('border-strong'), textStyle: ink(), brushSelect: false }
-          ],
-          series: [{
-            type: 'bar',
-            name: 'Records',
-            data: rows.map(row => Number(row.value)),
-            barMaxWidth: 12,
-            itemStyle: { color: tone('accent-blue') }
-          }]
-        });
-        chart.on('datazoom', event => {
-          if (silentRange || !rows.length) return;
-          const payload = event && event.batch && event.batch[0] || event || {};
-          const startIndex = Number.isFinite(Number(payload.startValue))
-            ? Number(payload.startValue)
-            : Math.round((Number(payload.start || 0) / 100) * Math.max(0, rows.length - 1));
-          const endIndex = Number.isFinite(Number(payload.endValue))
-            ? Number(payload.endValue)
-            : Math.round((Number(payload.end === undefined ? 100 : payload.end) / 100) * Math.max(0, rows.length - 1));
-          const start = rows[Math.max(0, Math.min(rows.length - 1, startIndex))];
-          const end = rows[Math.max(0, Math.min(rows.length - 1, endIndex))];
-          if (!start || !end) return;
-          section.dispatchEvent(new CustomEvent('guide:chart-range', {
-            bubbles: true,
-            detail: { startDate: String(start.label), endDate: String(end.label) }
-          }));
-        });
-        if (pendingRange) applyRange(pendingRange[0], pendingRange[1]);
-        chartReady(section, status);
-      } catch (error) {
-        chartFallback(section, status, error, 'Chart unavailable; daily record counts remain below.');
-      }
+    host.after(element(context.documentObject, 'p', 'chart-hint', 'Select a day in the chart to see its records. A day with no bar has no record in the Guide.'));
+    return drawChart(context, frame, 'Chart unavailable; daily record counts remain below.', drawn => {
+      chart = drawn;
+      chart.setOption({
+        animation: false,
+        backgroundColor: 'transparent',
+        grid: { left: 8, right: 8, top: 36, bottom: 8, containLabel: true },
+        xAxis: { type: 'category', data: days, axisTick: { show: false }, axisLine: line('border-strong'), axisLabel: { ...ink(), fontSize: 14, hideOverlap: true, interval: (index, day) => day.endsWith('-01'), formatter: day => aid().isDay(day) ? aid().monthName(day).slice(0, 3) : day } },
+        yAxis: valueAxis({ name: 'Records in a day', nameGap: 16, nameTextStyle: { ...ink(), align: 'left', fontSize: 14 } }),
+        series: [{ type: 'bar', name: 'Records', barCategoryGap: '12%', cursor: 'pointer', data: bars() }]
+      });
+      chart.getZr().on('click', event => {
+        const at = chart.convertFromPixel({ gridIndex: 0 }, [event.offsetX, event.offsetY]);
+        const near = Math.round(at && at[0]);
+        const index = [0, 1, -1, 2, -2].map(step => near + step).find(candidate => values.has(days[candidate]));
+        if (index === undefined) return;
+        section.dispatchEvent(new CustomEvent('guide:chart-range', { bubbles: true, detail: { startDate: days[index], endDate: days[index] } }));
+      });
     });
-    return section;
   }
 
   function routeSources(route) {
@@ -449,20 +421,6 @@
     ));
   }
 
-  function imageryControlLabel(item) {
-    const record = item && item.record || {};
-    const evidence = item && item.evidenceRecord || {};
-    const nested = evidence.event && typeof evidence.event === 'object' ? evidence.event : {};
-    const date = String(
-      record.capture_date || record.publication_date || record.imagery_date || record.date ||
-      evidence.imagery_date || evidence.date || evidence.event_date || nested.event_date || ''
-    ).trim();
-    const kind = evidence.observation_id
-      ? 'Physical damage observation'
-      : String(record.imagery_type || evidence.imagery_type || 'Imagery evidence');
-    return [date, kind, recordTitle(evidence)].filter(Boolean).join(' · ');
-  }
-
   function imageryAreaGeoJSON(imagery) {
     const features = [];
     asArray(imagery).forEach((item, index) => {
@@ -497,7 +455,7 @@
     return 'military';
   }
 
-  function pointsGeoJSON(records, ia, context, relatedRecords, excludedRecords) {
+  function pointsGeoJSON(records, ia, context, relatedRecords, excludedRecords, kind) {
     const features = [];
     asArray(records).forEach((record, index) => {
       if (excludedRecords && excludedRecords.has(record)) return;
@@ -510,7 +468,7 @@
         properties: {
           recordIndex: index,
           title: recordTitle(record),
-          kind: pointKind(record),
+          kind: kind || pointKind(record),
           operationalStatus: String(record && record._visualOperationalStatus || '')
         }
       });
@@ -557,98 +515,18 @@
     return { type: 'FeatureCollection', features };
   }
 
-  function geometryCenter(feature) {
-    const coordinates = [];
-    const walk = value => {
-      if (!Array.isArray(value)) return;
-      if (value.length >= 2 && Number.isFinite(Number(value[0])) && Number.isFinite(Number(value[1]))) {
-        coordinates.push([Number(value[0]), Number(value[1])]);
-        return;
-      }
-      value.forEach(walk);
-    };
-    walk(feature && feature.geometry && feature.geometry.coordinates);
-    if (!coordinates.length) return null;
-    const lons = coordinates.map(value => value[0]);
-    const lats = coordinates.map(value => value[1]);
-    return [(Math.min(...lons) + Math.max(...lons)) / 2, (Math.min(...lats) + Math.max(...lats)) / 2];
-  }
-
-  function addProgressiveLabels(map, maplibregl, documentObject, geography, contextLabels) {
-    const candidates = [];
-    const seen = new Set();
-    asArray(geography && geography.features)
-      .filter(feature => feature && feature.properties && feature.properties.layer === 'regional_50m')
-      .forEach(feature => {
-        const label = String(feature.properties.name || '').trim();
-        if (!label || seen.has(label)) return;
-        const center = geometryCenter(feature);
-        if (!center) return;
-        seen.add(label);
-        candidates.push({ label, lon: center[0], lat: center[1], priority: 2, kind: 'country' });
-      });
-    asArray(geography && geography.metadata && geography.metadata.labels).forEach(row => {
-      const label = String(row && row.label || '').trim();
-      const lat = Number(row && row.lat); const lon = Number(row && row.lon);
-      if (!label || seen.has(label) || !Number.isFinite(lat) || !Number.isFinite(lon)) return;
-      seen.add(label);
-      candidates.push({ label, lat, lon, priority: row.kind === 'water' ? 0 : Number(row.priority ?? 1), kind: row.kind || 'place' });
-    });
-    asArray(contextLabels).forEach(row => {
-      const label = String(row && row.label || '').trim();
-      const lat = Number(row && row.lat); const lon = Number(row && row.lon);
-      if (!label || seen.has(label) || !Number.isFinite(lat) || !Number.isFinite(lon)) return;
-      seen.add(label);
-      candidates.push({ label, lat, lon, priority: Number(row.priority || 0), kind: row.kind || 'place' });
-    });
-    const markers = candidates.slice(0, 80).map(row => {
-      const node = element(documentObject, 'span', `guide-map-label guide-map-label--${row.kind}`, row.label);
-      node.dataset.labelPriority = String(row.priority);
-      const marker = new maplibregl.Marker({ element: node, anchor: 'center' }).setLngLat([row.lon, row.lat]).addTo(map);
-      return { marker, node, priority: row.priority };
-    });
-    const update = () => {
-      const zoom = map.getZoom();
-      const width = map.getContainer()?.clientWidth || 0;
-      const budget = zoom < 3.2 ? (width <= 480 ? 4 : 7) : zoom < 5.2 ? (width <= 480 ? 9 : 18) : markers.length;
-      let shown = 0;
-      markers.forEach(row => {
-        const eligible = row.priority <= 0 || row.priority <= 2 || zoom >= 5.2;
-        const visible = eligible && (row.priority <= 0 || shown < budget);
-        row.node.hidden = !visible;
-        if (visible && row.priority > 0) shown += 1;
-      });
-    };
+  function addProgressiveLabels(map, maplibregl, context, geography, contextLabels, points, involved) {
+    const markers = aid().placeLabels(context, geography, contextLabels, involved).map(row => ({
+      ...row, marker: new maplibregl.Marker({ element: row.node, anchor: 'center' }).setLngLat([row.lon, row.lat]).addTo(map)
+    }));
+    const update = () => aid().placeNames(map, markers, asArray(points));
     update();
-    map.on('zoom', update);
+    map.on('move', update);
+    map.on('resize', update);
     return markers;
   }
 
-  function addMarkerImages(map, documentObject) {
-    const definitions = {
-      military: { shape: 'diamond', fill: tone('statement') },
-      shipping: { shape: 'circle', fill: tone('accent-blue') },
-      facility: { shape: 'square', fill: '#7d8993' }
-    };
-    Object.entries(definitions).forEach(([name, definition]) => {
-      if (map.hasImage(name)) return;
-      const canvas = documentObject.createElement('canvas');
-      canvas.width = 28; canvas.height = 28;
-      const ctx = canvas.getContext('2d');
-      ctx.clearRect(0, 0, 28, 28);
-      ctx.fillStyle = definition.fill;
-      ctx.strokeStyle = tone('map-water');
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      if (definition.shape === 'circle') ctx.arc(14, 14, 7, 0, Math.PI * 2);
-      else if (definition.shape === 'diamond') { ctx.moveTo(14, 5); ctx.lineTo(23, 14); ctx.lineTo(14, 23); ctx.lineTo(5, 14); ctx.closePath(); }
-      else { ctx.rect(6, 6, 16, 16); }
-      ctx.fill(); ctx.stroke();
-      map.addImage(name, ctx.getImageData(0, 0, 28, 28), { pixelRatio: 1 });
-    });
-  }
-
-  function addReferenceLayers(map) {
+  function addReferenceLayers(map, geography) {
     const add = (type, paint) => [['context', 'western_context_110m', 0, 3.8], ['regional', 'regional_50m', 0, 6.2], ['hormuz', 'hormuz_10m', 5, 24]]
       .forEach(([scale, layerName, minzoom, maxzoom]) => map.addLayer({
         id: `guide-${type === 'fill' ? 'land' : 'boundary'}-${scale}`, type, source: 'guide-reference', minzoom, maxzoom,
@@ -670,7 +548,7 @@
     map.addLayer({
       id: 'guide-routes', type: 'line', source: 'guide-routes',
       paint: {
-        'line-color': ['match', ['get', 'mode'], 'maritime', tone('accent-blue'), 'pipeline', tone('statement'), tone('text-secondary')],
+        'line-color': ['match', ['get', 'mode'], 'maritime', tone('accent-blue'), 'pipeline', tone('series-3'), tone('text-secondary')],
         'line-width': ['interpolate', ['linear'], ['zoom'], 2, 2.2, 7, 4.5],
         'line-opacity': 0.88,
         'line-dasharray': ['match', ['get', 'mode'], 'pipeline', ['literal', [3, 2]], 'rail', ['literal', [1, 2]], ['literal', [1, 0]]]
@@ -680,21 +558,14 @@
       id: 'guide-route-selected', type: 'line', source: 'guide-routes',
       filter: ['==', ['get', 'routeId'], '__none__'],
       paint: {
-        'line-color': tone('accent-blue'),
+        'line-color': tone('note'),
         'line-width': ['interpolate', ['linear'], ['zoom'], 2, 5, 7, 8],
         'line-opacity': 1
       }
     });
     map.addLayer({
       id: 'guide-route-flow', type: 'symbol', source: 'guide-routes',
-      layout: {
-        'symbol-placement': 'line-center',
-        'text-field': ['match', ['get', 'mode'], 'maritime', '›', 'pipeline', '◆', 'rail', 'Ⅱ', ''],
-        'text-size': 18,
-        'text-allow-overlap': false,
-        'text-rotation-alignment': 'map'
-      },
-      paint: { 'text-color': tone('text-primary'), 'text-halo-color': tone('map-water'), 'text-halo-width': 1.2 }
+      layout: { 'symbol-placement': 'line-center', 'icon-image': ['get', 'mode'], 'icon-rotation-alignment': 'viewport', 'icon-allow-overlap': true }
     });
   }
 
@@ -704,25 +575,10 @@
       type: 'circle',
       source: 'guide-points',
       filter: ['!=', ['get', 'operationalStatus'], ''],
+      layout: { 'circle-sort-key': ['match', ['get', 'operationalStatus'], 'RED', 1, 0] },
       paint: {
-        'circle-radius': ['match', ['get', 'operationalStatus'],
-          'RED', 7,
-          'YELLOW', 12,
-          'BLUE', 9,
-          'GREEN', 9,
-          'PRESUMED_OPERABLE', 9,
-          'PREWAR_DRAWDOWN', 9,
-          9
-        ],
-        'circle-color': ['match', ['get', 'operationalStatus'],
-          'RED', '#d94b4b',
-          'YELLOW', '#e3bf4f',
-          'BLUE', '#4f9ed8',
-          'GREEN', '#56a86c',
-          'PRESUMED_OPERABLE', '#6bb5a9',
-          'PREWAR_DRAWDOWN', '#9c78d3',
-          '#7d8993'
-        ],
+        'circle-radius': ['match', ['get', 'operationalStatus'], 'RED', 10, 'YELLOW', 12, 11],
+        'circle-color': ['match', ['get', 'operationalStatus'], ...['RED', 'YELLOW', 'BLUE', 'GREEN', 'PRESUMED_OPERABLE', 'PREWAR_DRAWDOWN'].flatMap(state => [state, tone(`state-${state.toLowerCase().replace('_', '-')}`)]), tone('border-strong')],
         'circle-stroke-color': tone('map-water'),
         'circle-stroke-width': 2,
         'circle-opacity': 0.96
@@ -731,11 +587,11 @@
     map.addLayer({
       id: 'guide-point-ring', type: 'circle', source: 'guide-points',
       filter: ['==', ['get', 'recordIndex'], -1],
-      paint: { 'circle-radius': 12, 'circle-color': tone('map-water'), 'circle-stroke-color': tone('text-primary'), 'circle-stroke-width': 2.5, 'circle-opacity': 0.9 }
+      paint: { 'circle-radius': 17, 'circle-color': tone('note'), 'circle-stroke-color': tone('text-primary'), 'circle-stroke-width': 2.5, 'circle-opacity': 1 }
     });
     map.addLayer({
       id: 'guide-points', type: 'symbol', source: 'guide-points',
-      layout: { 'icon-image': ['get', 'kind'], 'icon-size': 0.72, 'icon-allow-overlap': false }
+      layout: { 'icon-image': ['case', ['!=', ['get', 'operationalStatus'], ''], 'state', ['get', 'kind']], 'icon-allow-overlap': false }
     });
   }
 
@@ -874,13 +730,13 @@
     const nav = append(section, 'div', 'visualization-mode-controls');
     nav.setAttribute('role', 'group');
     nav.setAttribute('aria-label', 'Map scope');
-    const labels = { theater: 'THEATER', gulf: 'GULF', hormuz: 'HORMUZ' };
+    const labels = { theater: 'Whole region', gulf: 'The Gulf', hormuz: 'Hormuz' };
     const buttons = new Map();
-    const activate = mode => {
+    const activate = (mode, still) => {
       buttons.forEach((button, key) => button.setAttribute('aria-pressed', String(key === mode)));
       const bounds = mode === 'theater' ? theaterBounds : CAMERA_PRESETS[mode];
       if (!bounds) return;
-      map.fitBounds(bounds, { padding: mode === 'hormuz' ? 36 : 48, duration: reducedMotion(windowObject) ? 0 : 520 });
+      map.fitBounds(bounds, { padding: mode === 'hormuz' ? 36 : 48, duration: still || reducedMotion(windowObject) ? 0 : 520 });
     };
     requested.forEach(mode => {
       if (!labels[mode]) return;
@@ -890,50 +746,7 @@
       button.addEventListener('click', () => activate(mode));
       buttons.set(mode, button);
     });
-  }
-
-  function createLegend(section, routes) {
-    const legend = append(section, 'div', 'visualization-legend map-legend');
-    legend.setAttribute('aria-label', 'Map legend');
-    const entries = [['◆', 'Military / strike'], ['●', 'Shipping / maritime'], ['■', 'Facility / loss']];
-    const modes = new Set(asArray(routes).map(route => String(route.mode || '').toLowerCase()));
-    if (modes.has('maritime')) entries.push(['━', 'Maritime · schematic']);
-    if (modes.has('pipeline')) entries.push(['┄', 'Pipeline · schematic']);
-    if (modes.has('rail')) entries.push(['┈', 'Rail · schematic']);
-    if (!modes.size) entries.push(['━', 'Route']);
-    entries.forEach(([mark, label]) => {
-      const item = append(legend, 'span', 'visualization-legend-item');
-      append(item, 'b', '', mark); append(item, 'span', '', label);
-    });
-  }
-
-  function appendTextEquivalent(section, context, records, routes, ia, relatedRecords, imagery) {
-    const equivalent = append(section, 'details');
-    equivalent.dataset.phase5MapEquivalent = 'locations';
-    equivalent.dataset.phase6MapEquivalent = 'geography';
-    const mapped = [];
-    asArray(records).forEach(record => {
-      const point = ia.MapView.pointFromRecord(record, context.services.locationResolver, asArray(relatedRecords));
-      if (point && Number.isFinite(Number(point.lat)) && Number.isFinite(Number(point.lon))) mapped.push({ record, point });
-    });
-    append(equivalent, 'summary', '', `Text equivalent for this map (${mapped.length} locations)`);
-    const list = append(equivalent, 'ul');
-    mapped.forEach(item => append(list, 'li', '', `${String(item.point.label || recordTitle(item.record))} · ${String(item.point.precision || 'recorded location')} · ${recordTitle(item.record)}`));
-    asArray(routes).forEach(route => {
-      const authority = String(route.authority_class || '').replaceAll('_', ' ').toLowerCase();
-      append(list, 'li', '', `${String(route.name || route.id || route.route_id || 'Route')} · ${authority || 'route'} · ${String(route.note || route.description || '')}`.trim());
-    });
-    asArray(imagery).forEach(item => {
-      const placement = item.tier === 'A'
-        ? 'image available at mapped location'
-        : item.tier === 'B'
-          ? 'mapped site footprint'
-          : item.tier === 'C'
-            ? 'location confirmed; source links available'
-            : 'source links available; location not confirmed';
-      append(list, 'li', '', `${item.evidenceRecord && item.evidenceRecord.observation_id ? 'Physical damage observation' : String(item.record && item.record.imagery_type || 'Imagery evidence')} · ${recordTitle(item.evidenceRecord)} · ${placement}${item.point ? ` · ${item.point.label} · ${item.point.precision}` : ''}`);
-    });
-    return equivalent;
+    activate(requested[0], true);
   }
 
   function renderFallback(section, context, options, ia, error) {
@@ -975,7 +788,6 @@
     const relatedRecords = asArray(options && options.relatedRecords);
     const imagery = options && options.imagery ? imageryDescriptors(records, ia, context, relatedRecords) : [];
     const overlayRecords = new Set(imagery.filter(item => item.tier === 'A' || item.tier === 'B').map(item => item.evidenceRecord));
-    createLegend(section, routes);
     const recordIndexByKey = new Map();
     records.forEach((record, index) => recordKeys(record).forEach(key => recordIndexByKey.set(key, index)));
     let focusRecordByIndex = null;
@@ -994,8 +806,9 @@
       return true;
     };
     section.dataset.mapSelectableRecords = String(recordIndexByKey.size);
-    const points = pointsGeoJSON(records, ia, context, relatedRecords, overlayRecords);
+    const points = pointsGeoJSON(records, ia, context, relatedRecords, overlayRecords, options && (options.pointKind || options.imagery && 'picture'));
     const routeData = routesGeoJSON(routes, ia);
+    aid().createLegend(section, asArray(routes), points.features);
     const geography = root.ATLAS_REFERENCE_GEOGRAPHY;
     const fallbackLatLon = options && (options.viewportOverride || options.fallbackViewport) || [[8, 28], [42, 70]];
     const theaterBounds = derivedBounds(points, routeData, ia, fallbackLatLon, imagery);
@@ -1008,14 +821,14 @@
     section.dataset.mapImageryOverlayCount = String(imagery.filter(item => item.tier === 'A').length);
     section.dataset.mapImageryFootprintCount = String(imagery.filter(item => item.tier === 'B').length);
     section.dataset.mapImageryLocationCount = String(imagery.filter(item => item.tier === 'C').length);
-    appendTextEquivalent(section, context, records, routes, ia, relatedRecords, imagery);
+    aid().appendTextEquivalent(section, context, records, routes, ia, relatedRecords, imagery, recordTitle);
     addRouteSelectionControls(section, routeData.records, selection, context, ia);
     if (imagery.length) {
       const imageryControls = append(section, 'div', 'map-imagery-controls');
       append(imageryControls, 'p', 'map-control-label', imagery.length > 1 ? 'Imagery and damage records shown' : 'Imagery or damage record');
       imagery.forEach(item => {
         const index = records.indexOf(item.evidenceRecord);
-        const button = append(imageryControls, 'button', 'map-imagery-button', imageryControlLabel(item));
+        const button = append(imageryControls, 'button', 'map-imagery-button', aid().imageryControlLabel(item, recordTitle));
         button.type = 'button';
         const stableKey = recordKeys(item.evidenceRecord)[0];
         if (stableKey) button.dataset.imageryRecordId = stableKey;
@@ -1038,29 +851,19 @@
         const capability = await loadMapLibre(documentObject, context.windowObject || root);
         if (!section.isConnected) return;
         status.textContent = 'Drawing geographic context…';
-        const map = new capability.maplibregl.Map({
-          container: viewport,
-          style: waterStyle(),
-          attributionControl: false,
-          scrollZoom: false,
-          dragRotate: false,
-          touchPitch: false,
-          pitchWithRotate: false,
-          maxZoom: Number(options && options.maxZoom || 10),
-          renderWorldCopies: false,
-          fadeDuration: reducedMotion(context.windowObject || root) ? 0 : 180
-        });
+        const map = openMap(capability, viewport, Number(options && options.maxZoom || 10), context);
         section._atlasMapLibre = map;
         map.on('load', () => {
           if (!section.isConnected) { map.remove(); return; }
           map.addSource('guide-reference', { type: 'geojson', data: referenceLayers(geography) });
           map.addSource('guide-routes', { type: 'geojson', data: routeData.collection });
           map.addSource('guide-points', { type: 'geojson', data: points });
-          addReferenceLayers(map);
+          addReferenceLayers(map, geography);
+          aid().markerImages(map, documentObject, tone);
           if (routeData.collection.features.length) addRouteLayers(map);
           if (imagery.length) addImageryLayers(map, imagery);
-          if (points.features.length) { addMarkerImages(map, documentObject); addPointLayers(map); }
-          section._atlasMapLibreLabels = addProgressiveLabels(map, capability.maplibregl, documentObject, geography, options && options.contextLabels);
+          if (points.features.length) addPointLayers(map);
+          section._atlasMapLibreLabels = addProgressiveLabels(map, capability.maplibregl, context, geography, options && options.contextLabels, points.features);
 
           map.fitBounds(theaterBounds, { padding: 48, duration: 0 });
           createCameraControls(section, map, theaterBounds, context.windowObject || root, options && options.cameraModes);
@@ -1089,6 +892,7 @@
             section.dispatchEvent(new CustomEvent('guide:map-selection', { bubbles: true, detail: { type: 'record', recordIndex: index, record: records[index] } }));
             if (feature) map.easeTo({ center: feature.geometry.coordinates, duration: reducedMotion(context.windowObject || root) ? 0 : 260 });
           };
+          section._atlasFocusIndex = focusRecordByIndex;
           if (pendingFocusKey && recordIndexByKey.has(pendingFocusKey)) {
             focusRecordByIndex(recordIndexByKey.get(pendingFocusKey));
             pendingFocusKey = '';
@@ -1106,8 +910,7 @@
               renderSelection(selection, context, ia, route, 'route');
               section.dispatchEvent(new CustomEvent('guide:map-selection', { bubbles: true, detail: { type: 'route', recordIndex: Number(feature.properties.recordIndex), record: route } }));
             });
-            map.on('mouseenter', 'guide-routes', () => { map.getCanvas().style.cursor = 'pointer'; });
-            map.on('mouseleave', 'guide-routes', () => { map.getCanvas().style.cursor = ''; });
+            handCursor(map, 'guide-routes');
           }
           if (imageryAreaGeoJSON(imagery).features.length) {
             map.on('click', 'guide-imagery-areas', event => {
@@ -1118,8 +921,7 @@
               const index = records.indexOf(item.evidenceRecord);
               focusRecordByIndex(index);
             });
-            map.on('mouseenter', 'guide-imagery-areas', () => { map.getCanvas().style.cursor = 'pointer'; });
-            map.on('mouseleave', 'guide-imagery-areas', () => { map.getCanvas().style.cursor = ''; });
+            handCursor(map, 'guide-imagery-areas');
           }
           if (points.features.length) {
             map.on('click', 'guide-points', event => {
@@ -1129,8 +931,7 @@
               const index = Number(feature.properties.recordIndex);
               focusRecordByIndex(index);
             });
-            map.on('mouseenter', 'guide-points', () => { map.getCanvas().style.cursor = 'pointer'; });
-            map.on('mouseleave', 'guide-points', () => { map.getCanvas().style.cursor = ''; });
+            handCursor(map, 'guide-points');
           }
           section._atlasReset = () => {
             clearReadableSelection();
@@ -1188,8 +989,8 @@
       const fromRow = byName.get(normalizedGeographyName(relationship && relationship.from));
       const toRow = byName.get(normalizedGeographyName(relationship && relationship.to));
       if (!fromRow || !toRow) return;
-      const from = geometryCenter(fromRow.feature);
-      const to = geometryCenter(toRow.feature);
+      const from = aid().countryAnchor(fromRow.region.name);
+      const to = aid().countryAnchor(toRow.region.name);
       if (!from || !to) return;
       const recordIndex = accepted.length;
       accepted.push(relationship);
@@ -1260,7 +1061,7 @@
     const selection = append(shell, 'aside', 'visualization-selection-rail map-selection-card');
     selection.hidden = true;
     const controls = append(section, 'div', 'visualization-mode-controls');
-    const reset = append(controls, 'button', 'visualization-mode-button', 'RESET');
+    const reset = append(controls, 'button', 'visualization-mode-button', 'Show all');
     reset.type = 'button';
 
     const equivalent = append(section, 'details', 'visualization-text-equivalent');
@@ -1289,23 +1090,12 @@
         if (!geography || !resolved.length) throw new Error('No accepted state geography is available for this actor set.');
         const capability = await loadMapLibre(documentObject, context.windowObject || root);
         if (!section.isConnected) return;
-        const map = new capability.maplibregl.Map({
-          container: viewport,
-          style: waterStyle(),
-          attributionControl: false,
-          scrollZoom: false,
-          dragRotate: false,
-          touchPitch: false,
-          pitchWithRotate: false,
-          maxZoom: 7,
-          renderWorldCopies: false,
-          fadeDuration: reducedMotion(context.windowObject || root) ? 0 : 180
-        });
+        const map = openMap(capability, viewport, 7, context);
         section._atlasMapLibre = map;
         map.on('load', () => {
           if (!section.isConnected) { map.remove(); return; }
           map.addSource('guide-reference', { type: 'geojson', data: referenceLayers(geography) });
-          addReferenceLayers(map);
+          addReferenceLayers(map, geography);
           map.addSource('guide-actor-regions', { type: 'geojson', data: { type: 'FeatureCollection', features: resolved.map(row => row.feature) } });
           map.addLayer({
             id: 'guide-actor-regions',
@@ -1333,7 +1123,7 @@
               type: 'line',
               source: 'guide-regional-relationships',
               paint: {
-                'line-color': ['match', ['get', 'relationClass'], 'mediation', tone('statement'), 'proposal', tone('text-secondary'), tone('accent-blue')],
+                'line-color': ['match', ['get', 'relationClass'], 'mediation', tone('series-3'), 'proposal', tone('text-secondary'), tone('accent-blue')],
                 'line-width': ['match', ['get', 'relationClass'], 'agreement', 3.1, 'mediation', 2.5, 2.1],
                 'line-opacity': 0.94,
                 'line-dasharray': ['match', ['get', 'relationClass'], 'mediation', ['literal', [4, 2]], 'proposal', ['literal', [1, 2]], ['literal', [1, 0]]]
@@ -1348,6 +1138,7 @@
             });
           }
 
+          addProgressiveLabels(map, capability.maplibregl, context, geography, [], [], resolved.map(row => String(row.region.name)));
           const bounds = featureCoordinateBounds(resolved.map(row => row.feature));
           if (bounds) {
             section.dataset.mapBounds = JSON.stringify([[bounds[0][1], bounds[0][0]], [bounds[1][1], bounds[1][0]]]);
@@ -1393,8 +1184,7 @@
             const feature = event.features && event.features[0];
             if (feature && feature.properties && feature.properties.actorId) focusRegion(feature.properties.actorId);
           });
-          map.on('mouseenter', 'guide-actor-regions', () => { map.getCanvas().style.cursor = 'pointer'; });
-          map.on('mouseleave', 'guide-actor-regions', () => { map.getCanvas().style.cursor = ''; });
+          handCursor(map, 'guide-actor-regions');
           if (map.getLayer('guide-regional-relationships')) {
             map.on('click', 'guide-regional-relationships', event => {
               const feature = event.features && event.features[0];
@@ -1414,8 +1204,7 @@
               if (drawer && asArray(relationship.source_ids).length) card.append(drawer);
               section.dispatchEvent(new CustomEvent('guide:relationship-select', { bubbles: true, detail: { relationship } }));
             });
-            map.on('mouseenter', 'guide-regional-relationships', () => { map.getCanvas().style.cursor = 'pointer'; });
-            map.on('mouseleave', 'guide-regional-relationships', () => { map.getCanvas().style.cursor = ''; });
+            handCursor(map, 'guide-regional-relationships');
           }
           map.on('click', event => {
             const layers = ['guide-actor-regions', 'guide-regional-relationships'].filter(id => map.getLayer(id));

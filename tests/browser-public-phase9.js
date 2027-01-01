@@ -313,7 +313,8 @@ async function route(cdp, hash, key) {
           outcome: normalize(section.querySelector('.claim-finding p:last-child')?.textContent),
           unresolved: [...section.querySelectorAll('.unresolved-box li')].map(node => normalize(node.textContent)),
           supporting: [...section.querySelectorAll('.support-column li')].map(node => normalize(node.textContent)),
-          contrary: [...section.querySelectorAll('.contrary-column li')].map(node => normalize(node.textContent))
+          contrary: [...section.querySelectorAll('.contrary-column li')].map(node => node.dataset.recordId || normalize(node.textContent)),
+          rawRecordNumbers: [...section.querySelectorAll('li')].filter(node => /^(EV|PRE)-/.test(node.textContent)).length
         }))
       };
     })()`);
@@ -326,6 +327,8 @@ async function route(cdp, hash, key) {
       const supporting = Array.isArray(claim.evidence_supporting_claim) && claim.evidence_supporting_claim.length
         ? claim.evidence_supporting_claim.map(value => String(value).trim())
         : ['No supporting evidence is recorded in this case file.'];
+      assert.equal(actual.rawRecordNumbers, 0, `Claim Checks shows a bare record number at record ${index + 1}`);
+      assert.notEqual(actual.verdict, 'Unknown', `Claim Checks hides the recorded finding at record ${index + 1}`);
       assert.equal(actual.title, String(claim.claim || '').trim(), `Claim Checks title/order changed at record ${index + 1}`);
       assert.equal(actual.outcome, String(claim.what_actually_happened || '').trim(), `Claim Checks outcome changed at record ${index + 1}`);
       assert.deepEqual(actual.unresolved, (claim.unresolved_questions || []).map(value => String(value).trim()), `Claim Checks unresolved list changed at record ${index + 1}`);
@@ -502,7 +505,7 @@ async function route(cdp, hash, key) {
         return {
           visible,
           labels,
-          machine: [...new Set((visible + ' ' + labels).match(/\\b[A-Za-z][A-Za-z0-9]*(?:_[A-Za-z0-9]+)+\\b/g) || [])],
+          machine: [...new Set((visible + ' ' + labels).replace(/@\\w+/g, '').match(/\\b[A-Za-z][A-Za-z0-9]*(?:_[A-Za-z0-9]+)+\\b/g) || [])],
           internal: ['Do not add the headline categories', 'No machine-readable footprint/damage polygons were supplied', 'Do not create polygons or percentages from prose'].filter(phrase => visible.includes(phrase))
         };
       })()`);
@@ -617,7 +620,7 @@ async function route(cdp, hash, key) {
     assert.equal(shippingVisual.renderer, 'maplibre-gl-js');
     assert.equal(shippingVisual.rendererVersion, '6.11.2');
     assert(shippingVisual.routeCount >= 4, 'supported oil/shipping route geometry is not rendered in the MapLibre proof');
-    assert.deepEqual(shippingVisual.cameraModes, ['THEATER', 'GULF', 'HORMUZ']);
+    assert.deepEqual(shippingVisual.cameraModes, ['Whole region', 'The Gulf', 'Hormuz']);
     assert(shippingVisual.labels.length > 0, 'continuous map lacks progressive geographic or route labels');
     assert(/\/assets\/releases\/maplibre-gl-worker\.[a-f0-9]{64}\.js$/.test(new URL(shippingVisual.worker).pathname), 'MapLibre worker is not same-origin content-addressed');
     assert.match(shippingVisual.text, /\bschematic\b/i, 'Shipping presentation does not identify route geometry as schematic');
@@ -654,7 +657,7 @@ async function route(cdp, hash, key) {
     assert(economyVisual.snapshotPoints >= economyVisual.economies * 2, 'economy chart lost recorded start/end snapshot points');
     assert.equal(economyVisual.seriesKeyItems, economyVisual.economies, 'economy series key does not identify every plotted economy');
     assert.match(economyVisual.seriesKeyText, /→/, 'economy key does not show start-to-current direction');
-    assert.match(economyVisual.seriesKeyText, /pp/, 'economy key does not show the forecast change');
+    assert.match(economyVisual.seriesKeyText, /points/, 'economy key does not show the forecast change');
     assert.equal(economyVisual.tableRows, economyVisual.economies);
     assert.equal(economyVisual.scenarioLines, economyVisual.economies, 'economy no-change scenario is missing a future segment for one or more economies');
     assert(economyVisual.sanctions >= 1, 'economy timeline has no accepted sanctions markers');

@@ -90,8 +90,8 @@ assert(source.includes("_visualOperationalStatus: facilityPresentationState(id, 
 assert(source.includes("const accepted = acceptedFacilityOperationalState(adjudication.classifiedById.get(id))"), 'four-state evidence classification must take precedence over the display-only assumption');
 assert(source.includes("'PREWAR_DRAWDOWN'") && source.includes("'PRESUMED_OPERABLE'"), 'facility display must distinguish prewar withdrawal from assumed operating status');
 assert(source.includes("'Teal means presumed operating") && source.includes('Purple identifies an accepted prewar withdrawal'), 'map legend must explain distinct non-adjudicated display states');
-assert(read('js/public-visualization-renderer.js').includes("'PREWAR_DRAWDOWN', '#9c78d3'"), 'purple prewar withdrawal marker color missing');
-assert(read('js/public-visualization-renderer.js').includes("'PRESUMED_OPERABLE', '#6bb5a9'"), 'teal presumed-operation marker color missing');
+assert(read('js/public-visualization-renderer.js').includes("'PREWAR_DRAWDOWN'") && read('css/public-shell.css').includes('--state-prewar-drawdown: #9c78d3'), 'purple prewar withdrawal marker color missing');
+assert(read('js/public-visualization-renderer.js').includes("'PRESUMED_OPERABLE'") && read('css/public-shell.css').includes('--state-presumed-operable: #6bb5a9'), 'teal presumed-operation marker color missing');
 assert(!source.includes('function facilityMapStatus('), 'facility colors are being inferred inside the renderer instead of supplied by evidence authority');
 assert(!readerLayerSource.includes('positiveDamage'), 'reader support still infers facility state from damage/presence text');
 assert(!readerRegistrySource.includes("'US-INCIRLIK':['operating'"), 'reader registry still hard-codes the superseded Incirlik operating bucket');

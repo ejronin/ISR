@@ -225,9 +225,9 @@ async function routeKey(cdp, key) { return route(cdp, ia.ROUTES.get(key)); }
     assert.equal(shipping.mapModes, 'maritime,pipeline,rail');
     assert(shipping.bounds[0][1] <= 32.6, 'Red Sea/Suez was clipped from the derived route bounds');
     assert.equal(shipping.inside, true, `long-distance shipping routes do not fit the map: ${JSON.stringify({bounds: shipping.bounds, fitted: shipping.fitted})}`);
-    assert.match(shipping.legend, /Maritime · schematic/);
-    assert.match(shipping.legend, /Pipeline · schematic/);
-    assert.match(shipping.legend, /Rail · schematic/);
+    assert.match(shipping.legend, /Sea route, schematic/);
+    assert.match(shipping.legend, /Pipeline, schematic/);
+    assert.match(shipping.legend, /Rail, schematic/);
     assert.match(shipping.mapText, /routes are schematic/i);
     assert.match(shipping.mapText, /not live tracking/i);
     assert.match(shipping.mapText, /not.*exact surveyed alignments/i);
@@ -283,9 +283,9 @@ async function routeKey(cdp, key) { return route(cdp, ia.ROUTES.get(key)); }
     assert.equal(economy.mapModes, 'maritime,pipeline,rail');
     assert(economy.bounds && economy.bounds[0][1] <= 32.6, 'Economy transport owner clipped Red Sea/Suez from route bounds');
     assert.equal(economy.inside, true, `Economy transport routes do not fit their owning MapView: ${JSON.stringify({bounds: economy.bounds, fitted: economy.fitted})}`);
-    assert.match(economy.legend, /Maritime · schematic/);
-    assert.match(economy.legend, /Pipeline · schematic/);
-    assert.match(economy.legend, /Rail · schematic/);
+    assert.match(economy.legend, /Sea route, schematic/);
+    assert.match(economy.legend, /Pipeline, schematic/);
+    assert.match(economy.legend, /Rail, schematic/);
     assert.deepEqual(economy.directoryRouteIds, [], 'Economy must not duplicate the Shipping & Trade route directory');
     assert.match(economy.text, /Open Shipping & Trade routes/i, 'Economy does not cross-link to the canonical route directory');
     assert.deepEqual(economy.countries.sort(), ['Bahrain', 'Iran', 'Kuwait', 'Oman', 'Qatar', 'Saudi Arabia', 'United Arab Emirates'].sort());

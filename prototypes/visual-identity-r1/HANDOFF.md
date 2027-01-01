@@ -37,6 +37,26 @@ On 2026-12-31 the owner approved moving the whole site to this design. All 27 pa
 
 **Plain language first.** Say what a chart means in one or two ordinary sentences, then show it. Where a summary makes a strong claim, follow it with attributed, dated, linked quotations from sources already in the record. Say what the record cannot show. `tests/public-content-redesign.test.js` checks quotation length, links and figures.
 
+## Second visual pass: scope and authority
+
+Authorized by the owner on 2026-12-31, after pull request 408 merged at `243face12a7fd6b8b63699aa7b826e381a4fd1f8` and that revision went live. This section records what the design team may and may not do. The work is in `prototypes/archive-r2/` on the branch `design/visual-pass-r2`.
+
+**Why.** All 27 live pages share the theme, but only eight prototype views were built in full and the existing renderers stayed. The second pass rebuilds components instead of recoloring them.
+
+**The design team may** replace general interface components, layout, typography, colors, navigation and restrained motion. It may choose the palette after comparing the current one with one alternative. Routine aesthetic choices need no further approval.
+
+**It covers** document search, general navigation, responsive reading, timelines of neutral historical documents, and aggregate financial charts that carry no operational information. All of it is shown with labelled synthetic fixtures.
+
+**It must keep** source and provenance labels, uncertainty, existing data, existing interfaces and current access permissions.
+
+**It must leave untouched** current-conflict maps, pins, routes, forecasts, the operational timeline and its analysis, and any targeting-relevant data. It does not gather evidence, change data, schemas or release logic, widen permissions, add paid dependencies, or publish the live site.
+
+**Widened the same day.** The owner sent a second brief that names "the operational maps and documents of military record", then an addendum (2026-12-31, 14:16 UTC): "You are the design and visual authority for ISR. Do not treat the previous implementation as a constraint." It allows whole components, layouts, navigation, typography, palettes, "non-operational and operational chart designs" and interactions to be replaced, and it asks to keep factual integrity, source attribution, accessibility and release qualification.
+
+**How that is read.** The look of the live site's pages, including its maps, operational charts and military-record pages, may be redesigned. The limit on data stays in full: no point, route, figure, record, source, forecast, schema, permission or release rule changes, and nothing is published. The result is on branch `design/site-rebuild-r3`; read `prototypes/site-r3/HANDOFF.md`.
+
+**It ends** as a separate branch and review page for the owner. Merging it needs a new decision.
+
 ## Rules that carry meaning
 
 - **Rose is a statement, petrol is a record.** Never use either for good, bad, or a party to the war.
@@ -110,3 +130,7 @@ Anthropic's frontend-design and Design plugins are published but not installed o
 ## Licenses
 
 Guide Gothic is a renamed subset of Source Sans Pro, Guide Roman of STIX General, both SIL OFL 1.1. They are renamed because the licenses reserve the original names. Geography is Natural Earth 5.1.1, public domain. Logo, icons and charts are original.
+
+### War pages, December 31, 2026
+
+The owner then named the conflict maps, map points, routes, forecasts, war timeline, campaigns, bases, weapons, losses and damage images as part of the request: rework them to fit the style and find better ways to tell the story visually. The points, routes, figures, records and sources stay unchanged. See `prototypes/site-r3/HANDOFF.md`.

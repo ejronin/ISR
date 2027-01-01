@@ -1,0 +1,781 @@
+{
+ "note": "Synthetic. Every place, person, date, sum and document is invented to test the design.",
+ "unit": "tern",
+ "foreign": "port mark",
+ "exchange": [
+  {
+   "month": "1971-01",
+   "low": 1.99,
+   "high": 2.05,
+   "close": 2.03
+  },
+  {
+   "month": "1971-02",
+   "low": 2.02,
+   "high": 2.08,
+   "close": 2.06
+  },
+  {
+   "month": "1971-03",
+   "low": 2.03,
+   "high": 2.07,
+   "close": 2.07
+  },
+  {
+   "month": "1971-04",
+   "low": 2.03,
+   "high": 2.1,
+   "close": 2.04
+  },
+  {
+   "month": "1971-05",
+   "low": 2.04,
+   "high": 2.1,
+   "close": 2.07
+  },
+  {
+   "month": "1971-06",
+   "low": 2.04,
+   "high": 2.11,
+   "close": 2.08
+  },
+  {
+   "month": "1971-07",
+   "low": 2.02,
+   "high": 2.1,
+   "close": 2.05
+  },
+  {
+   "month": "1971-08",
+   "low": 2.02,
+   "high": 2.06,
+   "close": 2.03
+  },
+  {
+   "month": "1971-09",
+   "low": 2.02,
+   "high": 2.06,
+   "close": 2.05
+  },
+  {
+   "month": "1971-10",
+   "low": 2.02,
+   "high": 2.08,
+   "close": 2.04
+  },
+  {
+   "month": "1971-11",
+   "low": 2.02,
+   "high": 2.05,
+   "close": 2.03
+  },
+  {
+   "month": "1971-12",
+   "low": 1.99,
+   "high": 2.06,
+   "close": 2.0
+  },
+  {
+   "month": "1972-01",
+   "low": 1.98,
+   "high": 2.03,
+   "close": 1.99
+  },
+  {
+   "month": "1972-02",
+   "low": 1.97,
+   "high": 2.0,
+   "close": 1.98
+  },
+  {
+   "month": "1972-03",
+   "low": 1.96,
+   "high": 2.01,
+   "close": 1.99
+  },
+  {
+   "month": "1972-04",
+   "low": 1.96,
+   "high": 2.0,
+   "close": 1.97
+  },
+  {
+   "month": "1972-05",
+   "low": 1.96,
+   "high": 2.01,
+   "close": 1.98
+  },
+  {
+   "month": "1972-06",
+   "low": 1.96,
+   "high": 2.0,
+   "close": 1.99
+  },
+  {
+   "month": "1972-07",
+   "low": 1.99,
+   "high": 2.01,
+   "close": 2.01
+  },
+  {
+   "month": "1972-08",
+   "low": 2.0,
+   "high": 2.04,
+   "close": 2.04
+  },
+  {
+   "month": "1972-09",
+   "low": 2.03,
+   "high": 2.07,
+   "close": 2.06
+  },
+  {
+   "month": "1972-10",
+   "low": 2.03,
+   "high": 2.08,
+   "close": 2.07
+  },
+  {
+   "month": "1972-11",
+   "low": 2.07,
+   "high": 2.12,
+   "close": 2.09
+  },
+  {
+   "month": "1972-12",
+   "low": 2.09,
+   "high": 2.11,
+   "close": 2.09
+  },
+  {
+   "month": "1973-01",
+   "low": 2.08,
+   "high": 2.14,
+   "close": 2.13
+  },
+  {
+   "month": "1973-02",
+   "low": 2.1,
+   "high": 2.2,
+   "close": 2.17
+  },
+  {
+   "month": "1973-03",
+   "low": 2.15,
+   "high": 2.21,
+   "close": 2.2
+  },
+  {
+   "month": "1973-04",
+   "low": 2.18,
+   "high": 2.22,
+   "close": 2.22
+  },
+  {
+   "month": "1973-05",
+   "low": 2.2,
+   "high": 2.25,
+   "close": 2.21
+  },
+  {
+   "month": "1973-06",
+   "low": 2.19,
+   "high": 2.25,
+   "close": 2.22
+  },
+  {
+   "month": "1973-07",
+   "low": 2.2,
+   "high": 2.3,
+   "close": 2.27
+  },
+  {
+   "month": "1973-08",
+   "low": 2.25,
+   "high": 2.29,
+   "close": 2.26
+  },
+  {
+   "month": "1973-09",
+   "low": 2.24,
+   "high": 2.29,
+   "close": 2.27
+  },
+  {
+   "month": "1973-10",
+   "low": 2.26,
+   "high": 2.37,
+   "close": 2.33
+  },
+  {
+   "month": "1973-11",
+   "low": 2.31,
+   "high": 2.41,
+   "close": 2.39
+  },
+  {
+   "month": "1973-12",
+   "low": 2.35,
+   "high": 2.43,
+   "close": 2.39
+  },
+  {
+   "month": "1974-01",
+   "low": 2.38,
+   "high": 2.46,
+   "close": 2.43
+  },
+  {
+   "month": "1974-02",
+   "low": 2.41,
+   "high": 2.49,
+   "close": 2.45
+  },
+  {
+   "month": "1974-03",
+   "low": 2.42,
+   "high": 2.54,
+   "close": 2.53
+  },
+  {
+   "month": "1974-04",
+   "low": 2.51,
+   "high": 2.62,
+   "close": 2.59
+  },
+  {
+   "month": "1974-05",
+   "low": 2.56,
+   "high": 2.61,
+   "close": 2.6
+  },
+  {
+   "month": "1974-06",
+   "low": 2.57,
+   "high": 2.63,
+   "close": 2.6
+  },
+  {
+   "month": "1974-07",
+   "low": 2.59,
+   "high": 2.68,
+   "close": 2.67
+  },
+  {
+   "month": "1974-08",
+   "low": 2.64,
+   "high": 2.75,
+   "close": 2.72
+  },
+  {
+   "month": "1974-09",
+   "low": 2.69,
+   "high": 2.74,
+   "close": 2.72
+  },
+  {
+   "month": "1974-10",
+   "low": 2.71,
+   "high": 2.78,
+   "close": 2.76
+  },
+  {
+   "month": "1974-11",
+   "low": 2.73,
+   "high": 2.8,
+   "close": 2.78
+  },
+  {
+   "month": "1974-12",
+   "low": 2.77,
+   "high": 2.81,
+   "close": 2.8
+  },
+  {
+   "month": "1975-01",
+   "low": 2.76,
+   "high": 2.86,
+   "close": 2.83
+  },
+  {
+   "month": "1975-02",
+   "low": 2.81,
+   "high": 2.97,
+   "close": 2.92
+  },
+  {
+   "month": "1975-03",
+   "low": 2.9,
+   "high": 3.0,
+   "close": 2.98
+  },
+  {
+   "month": "1975-04",
+   "low": 2.94,
+   "high": 3.04,
+   "close": 3.02
+  },
+  {
+   "month": "1975-05",
+   "low": 2.98,
+   "high": 3.12,
+   "close": 3.09
+  },
+  {
+   "month": "1975-06",
+   "low": 3.06,
+   "high": 3.16,
+   "close": 3.12
+  },
+  {
+   "month": "1975-07",
+   "low": 3.1,
+   "high": 3.24,
+   "close": 3.23
+  },
+  {
+   "month": "1975-08",
+   "low": 3.19,
+   "high": 3.32,
+   "close": 3.31
+  },
+  {
+   "month": "1975-09",
+   "low": 3.27,
+   "high": 3.42,
+   "close": 3.41
+  },
+  {
+   "month": "1975-10",
+   "low": 3.4,
+   "high": 3.53,
+   "close": 3.5
+  },
+  {
+   "month": "1975-11",
+   "low": 3.47,
+   "high": 3.54,
+   "close": 3.52
+  },
+  {
+   "month": "1975-12",
+   "low": 3.49,
+   "high": 3.64,
+   "close": 3.59
+  },
+  {
+   "month": "1976-01",
+   "low": 3.58,
+   "high": 3.7,
+   "close": 3.68
+  },
+  {
+   "month": "1976-02",
+   "low": 3.66,
+   "high": 3.78,
+   "close": 3.77
+  },
+  {
+   "month": "1976-03",
+   "low": 3.74,
+   "high": 3.93,
+   "close": 3.93
+  },
+  {
+   "month": "1976-04",
+   "low": 3.88,
+   "high": 4.04,
+   "close": 3.99
+  },
+  {
+   "month": "1976-05",
+   "low": null,
+   "high": null,
+   "close": null
+  },
+  {
+   "month": "1976-06",
+   "low": null,
+   "high": null,
+   "close": null
+  },
+  {
+   "month": "1976-07",
+   "low": null,
+   "high": null,
+   "close": null
+  },
+  {
+   "month": "1976-08",
+   "low": null,
+   "high": null,
+   "close": null
+  },
+  {
+   "month": "1976-09",
+   "low": 4.47,
+   "high": 4.78,
+   "close": 4.71
+  },
+  {
+   "month": "1976-10",
+   "low": 4.69,
+   "high": 4.82,
+   "close": 4.78
+  },
+  {
+   "month": "1976-11",
+   "low": 4.72,
+   "high": 4.89,
+   "close": 4.85
+  },
+  {
+   "month": "1976-12",
+   "low": 4.82,
+   "high": 5.08,
+   "close": 5.0
+  },
+  {
+   "month": "1977-01",
+   "low": 4.94,
+   "high": 5.1,
+   "close": 5.03
+  },
+  {
+   "month": "1977-02",
+   "low": 5.02,
+   "high": 5.19,
+   "close": 5.11
+  },
+  {
+   "month": "1977-03",
+   "low": 5.1,
+   "high": 5.19,
+   "close": 5.12
+  },
+  {
+   "month": "1977-04",
+   "low": 5.1,
+   "high": 5.2,
+   "close": 5.12
+  },
+  {
+   "month": "1977-05",
+   "low": 5.09,
+   "high": 5.29,
+   "close": 5.26
+  },
+  {
+   "month": "1977-06",
+   "low": 5.2,
+   "high": 5.39,
+   "close": 5.36
+  },
+  {
+   "month": "1977-07",
+   "low": 5.33,
+   "high": 5.39,
+   "close": 5.35
+  },
+  {
+   "month": "1977-08",
+   "low": 5.27,
+   "high": 5.39,
+   "close": 5.32
+  },
+  {
+   "month": "1977-09",
+   "low": 5.3,
+   "high": 5.43,
+   "close": 5.39
+  },
+  {
+   "month": "1977-10",
+   "low": 5.33,
+   "high": 5.57,
+   "close": 5.49
+  },
+  {
+   "month": "1977-11",
+   "low": 5.43,
+   "high": 5.6,
+   "close": 5.56
+  },
+  {
+   "month": "1977-12",
+   "low": 5.53,
+   "high": 5.74,
+   "close": 5.65
+  },
+  {
+   "month": "1978-01",
+   "low": 5.64,
+   "high": 5.73,
+   "close": 5.65
+  },
+  {
+   "month": "1978-02",
+   "low": 5.53,
+   "high": 5.73,
+   "close": 5.6
+  },
+  {
+   "month": "1978-03",
+   "low": 5.58,
+   "high": 5.72,
+   "close": 5.69
+  },
+  {
+   "month": "1978-04",
+   "low": 5.6,
+   "high": 5.73,
+   "close": 5.62
+  },
+  {
+   "month": "1978-05",
+   "low": 5.6,
+   "high": 5.72,
+   "close": 5.65
+  },
+  {
+   "month": "1978-06",
+   "low": 5.62,
+   "high": 5.71,
+   "close": 5.64
+  },
+  {
+   "month": "1978-07",
+   "low": 5.61,
+   "high": 5.73,
+   "close": 5.65
+  },
+  {
+   "month": "1978-08",
+   "low": 5.61,
+   "high": 5.73,
+   "close": 5.68
+  },
+  {
+   "month": "1978-09",
+   "low": 5.65,
+   "high": 5.85,
+   "close": 5.78
+  },
+  {
+   "month": "1978-10",
+   "low": 5.72,
+   "high": 5.91,
+   "close": 5.88
+  },
+  {
+   "month": "1978-11",
+   "low": 5.84,
+   "high": 5.99,
+   "close": 5.96
+  },
+  {
+   "month": "1978-12",
+   "low": 5.89,
+   "high": 6.09,
+   "close": 6.02
+  },
+  {
+   "month": "1979-01",
+   "low": 6.0,
+   "high": 6.19,
+   "close": 6.09
+  },
+  {
+   "month": "1979-02",
+   "low": 6.05,
+   "high": 6.2,
+   "close": 6.14
+  },
+  {
+   "month": "1979-03",
+   "low": 6.07,
+   "high": 6.24,
+   "close": 6.19
+  },
+  {
+   "month": "1979-04",
+   "low": 6.05,
+   "high": 6.28,
+   "close": 6.1
+  },
+  {
+   "month": "1979-05",
+   "low": 6.07,
+   "high": 6.17,
+   "close": 6.15
+  },
+  {
+   "month": "1979-06",
+   "low": 6.05,
+   "high": 6.24,
+   "close": 6.11
+  },
+  {
+   "month": "1979-07",
+   "low": 6.06,
+   "high": 6.21,
+   "close": 6.17
+  },
+  {
+   "month": "1979-08",
+   "low": 6.12,
+   "high": 6.23,
+   "close": 6.21
+  },
+  {
+   "month": "1979-09",
+   "low": 6.11,
+   "high": 6.26,
+   "close": 6.17
+  },
+  {
+   "month": "1979-10",
+   "low": 6.09,
+   "high": 6.26,
+   "close": 6.16
+  },
+  {
+   "month": "1979-11",
+   "low": 6.13,
+   "high": 6.26,
+   "close": 6.15
+  },
+  {
+   "month": "1979-12",
+   "low": 6.1,
+   "high": 6.25,
+   "close": 6.19
+  }
+ ],
+ "prices": [
+  {
+   "year": 1971,
+   "rise": null,
+   "index": 100.0,
+   "buys": 100.0
+  },
+  {
+   "year": 1972,
+   "rise": 4,
+   "index": 104.0,
+   "buys": 96.2
+  },
+  {
+   "year": 1973,
+   "rise": 7,
+   "index": 111.3,
+   "buys": 89.9
+  },
+  {
+   "year": 1974,
+   "rise": 11,
+   "index": 123.5,
+   "buys": 81.0
+  },
+  {
+   "year": 1975,
+   "rise": 13,
+   "index": 139.6,
+   "buys": 71.6
+  },
+  {
+   "year": 1976,
+   "rise": 18,
+   "index": 164.7,
+   "buys": 60.7
+  },
+  {
+   "year": 1977,
+   "rise": 12,
+   "index": 184.5,
+   "buys": 54.2
+  },
+  {
+   "year": 1978,
+   "rise": 6,
+   "index": 195.5,
+   "buys": 51.1
+  },
+  {
+   "year": 1979,
+   "rise": 5,
+   "index": 205.3,
+   "buys": 48.7
+  }
+ ],
+ "years": [
+  {
+   "year": 1971,
+   "income": 2100,
+   "spent": 1960,
+   "state": "supported",
+   "first": null
+  },
+  {
+   "year": 1972,
+   "income": 2480,
+   "spent": 2310,
+   "state": "supported",
+   "first": null
+  },
+  {
+   "year": 1973,
+   "income": 2760,
+   "spent": 2840,
+   "state": "supported",
+   "first": null
+  },
+  {
+   "year": 1974,
+   "income": 3190,
+   "spent": 3105,
+   "state": "supported",
+   "first": null
+  },
+  {
+   "year": 1975,
+   "income": 3420,
+   "spent": 3560,
+   "state": "partial",
+   "first": null
+  },
+  {
+   "year": 1976,
+   "income": 3650,
+   "spent": 3980,
+   "state": "supported",
+   "first": null
+  },
+  {
+   "year": 1977,
+   "income": 4130,
+   "spent": 4520,
+   "state": "disputed",
+   "first": 4310
+  },
+  {
+   "year": 1978,
+   "income": 4710,
+   "spent": 4640,
+   "state": "supported",
+   "first": null
+  },
+  {
+   "year": 1979,
+   "income": 5020,
+   "spent": 4890,
+   "state": "unverified",
+   "first": null
+  }
+ ],
+ "sources": {
+  "exchange": "Bank slips kept with the day book, folder 5/4",
+  "prices": "Treasurer’s price list, folder 5/4",
+  "years": "Annual statements, folder 5/2, and the audit, folder 5/5"
+ }
+}
