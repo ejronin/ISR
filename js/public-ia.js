@@ -37,7 +37,7 @@
 
     { key: 'hormuz.overview', primary: 'themes', slug: 'overview', path: "/themes/hormuz/", navOrder: 1, modelPage: 'hormuz_economy', label: "Hormuz", title: "Hormuz & Economy", owner: 'HormuzOverviewPage', dataKeys: ['analysis.hormuz', 'analysis.sanctions_network', 'ledger.shipping', 'gate3.shipping', 'current.chronology'], related: ['hormuz.shipping', 'hormuz.economy', 'hormuz.sanctions', 'hormuz.talks', 'talks.mou'] },
     { key: 'hormuz.shipping', primary: 'themes', slug: 'shipping', path: "/themes/shipping/", navOrder: 2, modelPage: 'hormuz_economy', label: "Shipping & Trade", title: "Shipping & Trade", owner: 'ShippingPage', dataKeys: ['ledger.shipping', 'analysis.oil_routes', 'analysis.hormuz', 'current.material_losses', 'gate3.shipping', 'current.chronology'], related: ['hormuz.overview', 'hormuz.economy', 'hormuz.sanctions', 'hormuz.talks', 'military.losses'] },
-    { key: 'hormuz.economy', primary: 'themes', slug: 'economy', path: "/themes/economy/", navOrder: 3, modelPage: 'hormuz_economy', label: "Oil & Economic Effects", title: "Oil & Economic Effects", owner: 'EconomyPage', dataKeys: ['ledger.economics', 'analysis.china_oil_shift', 'analysis.oil_routes', 'gate3.economics'], related: ['hormuz.shipping', 'hormuz.sanctions', 'hormuz.overview'] },
+    { key: 'hormuz.economy', primary: 'themes', slug: 'economy', path: "/themes/economy/", navOrder: 3, modelPage: 'hormuz_economy', label: "Oil & Economic Effects", title: "Oil & Economic Effects", owner: 'EconomyPage', dataKeys: ['ledger.economics', 'analysis.china_oil_shift', 'analysis.oil_routes', 'analysis.sanctions_network', 'gate3.economics'], related: ['hormuz.shipping', 'hormuz.sanctions', 'hormuz.overview'] },
     { key: 'hormuz.sanctions', primary: 'themes', slug: 'sanctions', path: "/themes/sanctions/", navOrder: 4, modelPage: 'hormuz_economy', label: "Sanctions & Economy", title: "Sanctions & Impact", owner: 'SanctionsPage', dataKeys: ['analysis.sanctions_network', 'ledger.economics', 'gate3.economics', 'current.chronology'], related: ['hormuz.overview', 'hormuz.economy', 'hormuz.shipping', 'hormuz.talks'] },
     { key: 'hormuz.talks', primary: 'diplomacy', slug: 'talks', path: "/diplomacy/hormuz/", navOrder: 2, modelPage: 'hormuz_economy', label: "Current Hormuz Talks", title: "Current Hormuz Talks", owner: 'HormuzNegotiationsPage', dataKeys: ['current.chronology', 'analysis.hormuz', 'gate3.diplomacy'], related: ['talks.mou', 'talks.overview', 'hormuz.shipping', 'hormuz.sanctions'] },
 
@@ -400,7 +400,18 @@
       .replace(/>=\s*(\d[\d,.]*)/g, 'at least $1')
       .replace(/>\s*(\d[\d,.]*)/g, 'more than $1')
       .replace(MACHINE_TOKEN_PATTERN, token => DISPLAY_TERMS[token] || machineTokenLabel(token))
-      .replace(ANY_MACHINE_TOKEN_PATTERN, token => machineTokenLabel(token));
+      .replace(ANY_MACHINE_TOKEN_PATTERN, token => machineTokenLabel(token))
+      .split(/([“"][^”"]*[”"])/).map((part, index) => index % 2 ? part : readableUnits(part)).join('');
+  }
+
+  // Money and oil are written one way on every page. Words inside quotation marks stay as they were said.
+  function readableUnits(value) {
+    return value
+      .replace(/\bUSD[ /]?(?:per barrel|\/?bbl)\b/g, 'dollars a barrel')
+      .replace(/\bUSD (?=\d)/g, '$').replace(/(\$\d[\d,.]*) ?m\b/g, '$1 million').replace(/(\$\d[\d,.]*) ?bn\b/g, '$1 billion')
+      .replace(/(\d) ?\/ ?bbl\b/g, '$1 a barrel')
+      .replace(/(\d) ?k bpd\b/g, '$1,000 barrels a day').replace(/(\d) ?m bpd\b/g, '$1 million barrels a day').replace(/\bbpd\b/g, 'barrels a day')
+      .replace(/(\d) ?mb\/d\b/g, '$1 million barrels a day').replace(/\bIRR (?=\d[\d,]*)([\d,.]*\d)/g, '$1 rials');
   }
 
   function machineTokenLabel(token) {
@@ -593,6 +604,46 @@
     return { actor: qualified || null, exact: false };
   }
 
+  // Flags come from the signed asset list. The page's resolver is kept here so that every shared picture can use the same flags.
+  let flagSource = null;
+  const SIDE_ALIASES = { 'U.S.': 'us', Turkey: 'tr', UK: 'gb', Iranian: 'ir', IRGC: 'ir', Israeli: 'il', IDF: 'il', CENTCOM: 'us', Pentagon: 'us' };
+
+  function flagImage(documentObject, code) {
+    const asset = flagSource && flagSource.resolve(code); if (!asset) return null;
+    const flag = element(documentObject, 'img', 'actor-flag'); flag.src = asset.path; flag.alt = `${(Object.entries(STATE_FLAG_CODES).find(([, value]) => value === code) || ['State'])[0]} flag`; flag.width = 24; flag.height = 18; flag.decoding = 'async'; return flag;
+  }
+
+  function sideCodes(name) {
+    const text = String(name || '');
+    return [...Object.entries(STATE_FLAG_CODES), ...Object.entries(SIDE_ALIASES)].map(([state, code]) => [text.search(new RegExp(`(^|[^A-Za-z])${state.replace(/\./g, '\\.')}(?![A-Za-z])`)), code])
+      .filter(([at]) => at >= 0).sort((a, b) => a[0] - b[0]).map(([, code]) => code).filter((code, index, all) => all.indexOf(code) === index).slice(0, 3);
+  }
+
+  // One way to name a side everywhere: its flag or flags, then its name. A side without a state keeps its name alone.
+  function sideTag(host, name, tag = 'span', codes = sideCodes(name)) {
+    const node = append(host, tag, 'side-tag'); codes.forEach(code => { const flag = flagImage(host.ownerDocument, code); if (flag) node.append(flag); });
+    if (!codes.length && /commercial|ships? at sea/i.test(name)) node.append(guideIcon(host.ownerDocument, 'shipping'));
+    append(node, 'span', '', name); return node;
+  }
+
+  // The one icon set. Maps, keys, routes and charts all draw from it.
+  const ICONS = {
+    military: 'M12 1l2.4 6L20 4.500l-2 5.800 5 2.700-5.600 1.800L19 21l-5.200-3L12 23l-1.800-5L5 21l1.600-6.200L1 13l5-2.700L4 4.500 9.600 7z',
+    shipping: 'M11 3h2v3h4v5l4 1.500-2.500 6.500c-1.600 0-2-1-3.200-1s-1.700 1-3.300 1-2-1-3.300-1-1.700 1-3.200 1L3 12.500 7 11V6h4z',
+    facility: 'M4 21V9l8-6 8 6v12h-5v-6H9v6z', money: 'M2 6h20v12H2zM12 9a3 3 0 100 6 3 3 0 000-6z', picture: 'M9 5L7.500 7.500H3V19h18V7.500h-4.500L15 5zM12 9.500a3.700 3.700 0 110 7.400 3.700 3.700 0 010-7.400z',
+    pipeline: 'M2 6h4v3h12V6h4v12h-4v-3H6v3H2z', rail: 'M7 3h10a2 2 0 012 2v10a2 2 0 01-2 2l2 4h-2.500l-1-2h-7l-1 2H5l2-4a2 2 0 01-2-2V5a2 2 0 012-2zM7.500 6v5h9V6zM8 13v2h2v-2zM14 13v2h2v-2z',
+    oil: 'M12 2c4 5.500 6.500 8.600 6.500 12.200a6.500 6.500 0 11-13 0C5.500 10.600 8 7.500 12 2z', plane: 'M11 2h2l1 7 8 5v2l-8-2.500-.6 5 2.600 2V22l-4-1-4 1v-1.500l2.600-2-.6-5L2 16v-2l8-5z',
+    basket: 'M2 3h4l1 3h15l-3 9H8L5 5H2zM9 17.500a2 2 0 110 4 2 2 0 010-4zM17 17.500a2 2 0 110 4 2 2 0 010-4z', shield: 'M12 2l8 3v6c0 5-3.500 9-8 11-4.500-2-8-6-8-11V5z',
+    bank: 'M12 2l10 5v2H2V7zM4 11h3v7H4zM10.500 11h3v7h-3zM17 11h3v7h-3zM2 20h20v2H2z', exchange: 'M3 8h13V4l6 6H3zM21 16H8v4l-6-6h19z', growth: 'M3 3h2v16h16v2H3zM7 7l5 5 3-3 6 6-1.500 1.500L15 12l-3 3-6.500-6.500z',
+    crypto: 'M6 6h12v12H6zM9 9v6h6V9zM9 2h2v3H9zM13 2h2v3h-2zM9 19h2v3H9zM13 19h2v3h-2zM2 9h3v2H2zM2 13h3v2H2zM19 9h3v2h-3zM19 13h3v2h-3z'
+  };
+  ICONS.maritime = ICONS.shipping;
+
+  function guideIcon(documentObject, name) {
+    const svg = documentObject.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('class', 'guide-icon'); svg.setAttribute('aria-hidden', 'true');
+    const path = documentObject.createElementNS('http://www.w3.org/2000/svg', 'path'); path.setAttribute('d', ICONS[name]); path.setAttribute('fill-rule', 'evenodd'); svg.append(path); return svg;
+  }
+
   const ActorIdentity = Object.freeze({
     configure(model) { return this.createResolver(model); },
     resolve(value, modelActors) {
@@ -678,6 +729,7 @@
       return wrapper;
     },
     createResolver(model, stateFlagResolver) {
+      if (stateFlagResolver) flagSource = stateFlagResolver;
       const publicActors = model && model.datasets && model.datasets['current.actors'];
       const records = [
         ...(publicActors && Array.isArray(publicActors.payload) ? publicActors.payload : []),
@@ -1902,7 +1954,7 @@
   }
   // A calendar day in words. A value that is not a plain day or a UTC time is shown exactly as recorded.
   function recordDay(value) {
-    const matched = String(value || '').match(/^(\d{4}-\d{2}-\d{2})(?:T(\d{2}:\d{2})(?::\d{2})?Z)?$/);
+    const matched = String(value || '').match(/^(\d{4}-\d{2}-\d{2})(?:T(\d{2}:\d{2})(?::\d{2}(?:\.\d+)?)?Z)?$/);
     return matched ? `${readableDate(matched[1])}${matched[2] ? `, ${matched[2]} UTC` : ''}` : String(value || '');
   }
 
@@ -2905,8 +2957,10 @@
   }
 
   function EconomyPage(context) {
-    const frame = pageFrame(context, 'Oil flows, sanctions, insurance, infrastructure and growth forecasts.'); const economics = modelData(context.model, 'ledger.economics'); const currentEconomics = mergeCurrentRecords(economics, modelData(context.model, 'gate3.economics'), ['economic_id', 'id']); const china = modelData(context.model, 'analysis.china_oil_shift'); const oilRouteData = modelData(context.model, 'analysis.oil_routes'); const oilRoutes = asArray(oilRouteData.routes); frame.article.append(createRepresentativeMap(context, { typeLabel: 'Other transport routes', cameraModes: ['theater', 'gulf'], title: 'Economic exposure and transport alternatives', routes: oilRoutes, maxZoom: 5, description: 'Maritime, pipeline and rail corridor records connect chokepoint exposure with transport alternatives. Geometry is schematic and does not state capacity, current movement, exact alignment, or causation.' })); const forecast = addSection(frame.article, '2026 growth forecasts'); addBarChart(forecast, asArray(economics.forecast_context.rows).map(row => ({ label: row.country, value: row.delta, display: `${row.delta > 0 ? '+' : ''}${row.delta.toFixed(1)} points` })), { label: 'Change in 2026 real GDP growth forecasts, percentage points', note: publicNarrative(economics.forecast_context.note) }); const comparison = addSection(frame.article, 'GCC and Iran: forecast changes'); append(comparison, 'p', 'section-note', `${publicNarrative(economics.forecast_context.metric)} These are forecasts, not realized GDP or a measure of military success. Pre-war and current forecasts are compared within the same series.`); const comparisonGrid = append(comparison, 'div', 'comparison-grid economic-comparison'); const forecastRows = asArray(economics.forecast_context.rows); const gccNames = new Set(['Saudi Arabia', 'Oman', 'United Arab Emirates', 'Bahrain', 'Kuwait', 'Qatar']); [['GCC states', forecastRows.filter(row => gccNames.has(row.country))], ['Iran', forecastRows.filter(row => row.country === 'Iran')]].forEach(([label, rows]) => { const column = append(comparisonGrid, 'section', 'comparison-column'); append(column, 'h3', '', label); rows.forEach(row => { const card = addProvenanceCard(column, context, { kicker: 'Forecast · percentage points', title: row.country, text: `Pre-war forecast: ${row.prewar.toFixed(1)}%. Current forecast: ${row.current.toFixed(1)}%. Change: ${row.delta > 0 ? '+' : ''}${row.delta.toFixed(1)} percentage points.`, meta: 'Forecast comparison; not actual GDP output.', item: row }); card.dataset.economicComparisonCountry = row.country; appendActorIdentities(card, context, [row.country]); }); }); const current = addSection(frame.article, 'Recorded economic effects'); const list = append(current, 'div', 'record-list two-column-list'); currentEconomics.slice().reverse().forEach(record => addProvenanceCard(list, context, { kicker: readableDate(record.date), title: publicNarrative(record.topic || record.metric || record.economic_id), text: publicNarrative(record.finding || record.observed_state || record.status), meta: publicNarrative(record.causation_note || record.adjudication || record.status), item: record })); const trade = addSection(frame.article, 'China and trade adaptation'); append(trade, 'p', 'lead-copy', publicNarrative(china.assessment)); const tradeRoutes = append(trade, 'div', 'record-list'); asArray(china.routes).forEach(route => addProvenanceCard(tradeRoutes, context, { kicker: `${plainLabel(route.status)} · ${plainLabel(route.line_class)}`, title: publicNarrative(route.name), text: publicNarrative(route.flow_evidence), meta: publicNarrative(route.note), item: route })); const arcticLinks = asArray(china.linked_existing_routes); if (arcticLinks.length) { const arctic = append(trade, 'details', 'secondary-context arctic-context'); append(arctic, 'summary', '', 'Secondary context: Arctic / Northern Sea Route'); append(arctic, 'p', '', 'Russia’s Arctic oil route to China is relevant as alternative supply context. It is not evidence of Iranian wartime shipments or a measured replacement for lost Iranian volume.'); arcticLinks.forEach(route => { const card = addProvenanceCard(arctic, context, { kicker: 'Contextual link · not mapped', title: route.route_id, text: publicNarrative(route.note), item: route }); card.dataset.arcticRouteId = route.route_id; }); } const corridorIndex = addSection(frame.article, 'Strategic transport corridors'); append(corridorIndex, 'p', '', publicNarrative(oilRouteData.geometry_policy)); const corridorList = append(corridorIndex, 'div', 'record-list two-column-list'); oilRoutes.forEach(route => { const card = addProvenanceCard(corridorList, context, { kicker: `${plainLabel(route.mode)} · Schematic`, title: publicNarrative(route.name), text: publicNarrative(route.note), technicalId: route.id, technicalIdLabel: 'Stable corridor ID', item: route }); card.dataset.economyRouteId = route.id; }); const note = append(frame.article, 'aside', 'scope-note'); append(note, 'strong', '', 'What these numbers do not combine'); append(note, 'p', '', publicNarrative(economics.separation_rule)); renderRelatedLinks(frame.article, context); return frame.article;
+    const frame = pageFrame(context, 'Oil flows, sanctions, insurance, infrastructure and growth forecasts.'); const economics = modelData(context.model, 'ledger.economics'); const currentEconomics = mergeCurrentRecords(economics, modelData(context.model, 'gate3.economics'), ['economic_id', 'id']); const china = modelData(context.model, 'analysis.china_oil_shift'); const oilRouteData = modelData(context.model, 'analysis.oil_routes'); const oilRoutes = asArray(oilRouteData.routes); frame.article.append(createRepresentativeMap(context, { typeLabel: 'Other transport routes', cameraModes: ['theater', 'gulf'], title: 'Ways around the strait', routes: oilRoutes, maxZoom: 5, description: 'One sea route, one pipeline and two railways. The lines are schematic: they join named places and do not follow the exact track.' })); const forecast = addSection(frame.article, '2026 growth forecasts'); addBarChart(forecast, asArray(economics.forecast_context.rows).map(row => ({ label: row.country, value: row.delta, display: `${row.delta > 0 ? '+' : ''}${row.delta.toFixed(1)} points` })), { label: 'Change in 2026 real GDP growth forecasts, percentage points', note: publicNarrative(economics.forecast_context.note) }); const comparison = addSection(frame.article, 'GCC and Iran: forecast changes'); append(comparison, 'p', 'section-note', `${publicNarrative(economics.forecast_context.metric)} These are forecasts, not realized GDP or a measure of military success. Pre-war and current forecasts are compared within the same series.`); const comparisonGrid = append(comparison, 'div', 'comparison-grid economic-comparison'); const forecastRows = asArray(economics.forecast_context.rows); const gccNames = new Set(['Saudi Arabia', 'Oman', 'United Arab Emirates', 'Bahrain', 'Kuwait', 'Qatar']); [['GCC states', forecastRows.filter(row => gccNames.has(row.country))], ['Iran', forecastRows.filter(row => row.country === 'Iran')]].forEach(([label, rows]) => { const column = append(comparisonGrid, 'section', 'comparison-column'); append(column, 'h3', '', label); rows.forEach(row => { const card = addProvenanceCard(column, context, { kicker: 'Forecast · percentage points', title: row.country, text: `Pre-war forecast: ${row.prewar.toFixed(1)}%. Current forecast: ${row.current.toFixed(1)}%. Change: ${row.delta > 0 ? '+' : ''}${row.delta.toFixed(1)} percentage points.`, meta: 'Forecast comparison; not actual GDP output.', item: row }); card.dataset.economicComparisonCountry = row.country; appendActorIdentities(card, context, [row.country]); }); }); const current = addSection(frame.article, 'Recorded economic effects'); const list = append(current, 'div', 'record-list two-column-list'); currentEconomics.slice().reverse().forEach(record => addProvenanceCard(list, context, { kicker: readableDate(record.date), title: publicNarrative(record.topic || record.metric || record.economic_id), text: publicNarrative(record.finding || record.observed_state || record.status), meta: publicNarrative(record.causation_note || record.adjudication || record.status), item: record })); const trade = addSection(frame.article, 'China and trade adaptation'); append(trade, 'p', 'lead-copy', publicNarrative(china.assessment)); const tradeRoutes = append(trade, 'div', 'record-list'); asArray(china.routes).forEach(route => addProvenanceCard(tradeRoutes, context, { kicker: `${plainLabel(route.status)} · ${plainLabel(route.line_class)}`, title: publicNarrative(route.name), text: publicNarrative(route.flow_evidence), meta: publicNarrative(route.note), item: route })); const arcticLinks = asArray(china.linked_existing_routes); if (arcticLinks.length) { const arctic = append(trade, 'details', 'secondary-context arctic-context'); append(arctic, 'summary', '', 'Secondary context: Arctic / Northern Sea Route'); append(arctic, 'p', '', 'Russia’s Arctic oil route to China is relevant as alternative supply context. It is not evidence of Iranian wartime shipments or a measured replacement for lost Iranian volume.'); arcticLinks.forEach(route => { const card = addProvenanceCard(arctic, context, { kicker: 'Contextual link · not mapped', title: route.route_id, text: publicNarrative(route.note), item: route }); card.dataset.arcticRouteId = route.route_id; }); } const corridorIndex = addSection(frame.article, 'Strategic transport corridors'); append(corridorIndex, 'p', '', publicNarrative(oilRouteData.geometry_policy)); const corridorList = append(corridorIndex, 'div', 'record-list two-column-list'); oilRoutes.forEach(route => { const card = addProvenanceCard(corridorList, context, { kicker: `${plainLabel(route.mode)} · Schematic`, title: publicNarrative(route.name), text: publicNarrative(route.note), technicalId: route.id, technicalIdLabel: 'Stable corridor ID', item: route }); card.dataset.economyRouteId = route.id; }); const note = append(frame.article, 'aside', 'scope-note'); append(note, 'strong', '', 'What these numbers do not combine'); append(note, 'p', '', publicNarrative(economics.separation_rule)); renderRelatedLinks(frame.article, context); return frame.article;
   }
+
+  const stateWord = state => ({ 'high-risk': 'High risk', degraded: 'Harder to use', usable: 'Still usable', blocked: 'Blocked' }[state] || 'Not classified');
 
   function SanctionsPage(context) {
     const frame = pageFrame(
@@ -2938,6 +2992,8 @@
       'G3-US-IRAN-OFFER-REPORT-DENIAL-20260929'
     ]);
     const currentTalks = context.model.chronology.filter(item => currentTalkIds.has(item.event_id));
+
+    sanctionsAtWork(frame.article, context);
 
     const summary = addSection(frame.article, 'What changed', 'content-section sanctions-summary-section');
     append(summary, 'p', 'lead-copy', 'The wartime campaign increasingly targets the routes around sanctioned Iranian actors: financial facilitators, exchange houses, foreign banks, aviation and procurement networks, shipping and insurance structures, digital-asset infrastructure, and industrial suppliers.');
@@ -2986,21 +3042,22 @@
     frame.article.append(createRepresentativeMap(context, {
       typeLabel: 'Sanctions on the map',
       cameraModes: ['theater', 'gulf'],
-      title: 'Where named financial and commercial nodes sit',
+      title: 'Where the named banks, traders and go-betweens are',
       records: asArray(network.map_nodes),
+      pointKind: 'money',
       localSources,
       maxZoom: 4,
-      description: 'Points identify the jurisdiction or city associated with a named banking, trade or sanctions node. They are analytical location markers, not office-level coordinates and not targeting-quality data.'
+      description: 'Each marker stands for a country or city, not an office address.'
     }));
 
     if (liveSanctions.length) {
-      const latest = addSection(frame.article, 'Latest accepted sanctions updates');
-      append(latest, 'p', 'section-note', 'This section is fed by the normal accepted chronology, so later ROOK/Evidence Integration sanctions updates can appear without changing the financial-plumbing model.');
-      const latestList = append(latest, 'div', 'record-list two-column-list');
+      const latest = addSection(frame.article, 'Latest sanctions news');
+      append(latest, 'p', 'section-note', 'The newest sanctions entries in the event record, latest first.');
+      const latestList = append(latest, 'div', 'record-list');
       liveSanctions.forEach(item => renderEventCard(latestList, item, context, { detail: true, topic: 'Sanctions' }));
     }
 
-    const reach = addSection(frame.article, 'Primary vs secondary sanctions');
+    const reach = addSection(frame.article, 'Direct and secondary sanctions, in law');
     const reachGrid = append(reach, 'div', 'sanctions-reach-grid');
     asArray(network.sanctions_types).forEach(item => {
       const card = append(reachGrid, 'article', 'record-card sanctions-reach-card');
@@ -3015,7 +3072,7 @@
     // Visual IA: an evidence-led sanctions breakdown, not category-box art.
     // Associated actions are illustrative matches on approved target categories,
     // never transaction-level joins, inferred closures or new factual adjudications.
-    const routeBreakdown = addSection(frame.article, 'Which routes were pressured — and what is established');
+    const routeBreakdown = addSection(frame.article, 'Which routes came under pressure');
     routeBreakdown.classList.add('sanctions-route-breakdown');
     append(routeBreakdown,'p','section-note','Expand a route for its function, enforcement history, operating status, workarounds and source documents.');
     const routeMatrix = append(routeBreakdown,'div','sanctions-route-matrix');
@@ -3034,7 +3091,7 @@
       if(index===0) profile.open=true;
       const head=append(profile,'summary','sanctions-route-profile-summary');
       append(head,'strong','',publicNarrative(item.label));
-      const status=append(head,'span','sanctions-route-state',plainLabel(item.state||'unknown'));
+      const status=append(head,'span','sanctions-route-state',stateWord(item.state));
       status.dataset.sanctionsState=item.state||'unknown';
       const content=append(profile,'div','sanctions-route-profile-content');
       const summary=append(content,'div','sanctions-route-overview');
@@ -3043,7 +3100,7 @@
       append(role,'p','',publicNarrative(item.explanation));
       const consequence=append(summary,'section','sanctions-route-field');
       append(consequence,'h3','','What is established');
-      append(consequence,'p','','The accepted route model classifies this pathway as '+plainLabel(item.state||'unknown')+'. This describes legal/commercial exposure or remaining usability; it is not a measured transaction-loss count.');
+      append(consequence,'p','','The accepted route model describes this route as: '+stateWord(item.state).toLowerCase()+'. This describes legal/commercial exposure or remaining usability; it is not a measured transaction-loss count.');
       const residual=append(summary,'section','sanctions-route-field');
       append(residual,'h3','','Remaining access / limits');
       append(residual,'p','',item.id==='local-currency'
@@ -3057,7 +3114,7 @@
       if(!actions.length)append(chronology,'p','scope-note','No named legal action is established as a direct match for this generic pathway. Status is a model-level assessment, not a named-case finding.');
       for(const action of actions){
         const caseCard=append(chronology,'article','sanctions-route-case');
-        append(caseCard,'time','sanctions-route-case-date',String(action.date||'Date not recorded'));
+        append(caseCard,'time','sanctions-route-case-date',action.date ? readableDate(action.date) : 'Date not recorded');
         append(caseCard,'h4','',publicNarrative(action.title));
         append(caseCard,'p','', 'Targeted: '+publicNarrative(action.targeted_node));
         append(caseCard,'p','', 'Recorded outcome / limitation: '+publicNarrative(action.observed_effect));
@@ -3084,7 +3141,7 @@
       }
       selectedRoute.querySelector('.sanctions-selected-title').textContent = publicNarrative(item.label);
       selectedRoute.querySelector('.sanctions-selected-description').textContent =
-        'Recorded state: ' + publicNarrative(item.state || 'not classified') + '. ' +
+        'Recorded state: ' + stateWord(item.state).toLowerCase() + '. ' +
         publicNarrative(item.explanation || item.sublabel || '') +
         ' This state is not proof of a specific transaction being stopped.';
       // Generic plumbing categories are NOT the identities of named geographic entities.
@@ -3150,12 +3207,12 @@
     Object.entries(network.plumbing && network.plumbing.legend || {}).forEach(([state, explanation]) => {
       const item = append(legend, 'span', 'sanctions-state-key');
       item.dataset.sanctionsState = state;
-      append(item, 'strong', '', plainLabel(state));
+      append(item, 'strong', '', stateWord(state));
       append(item, 'span', '', publicNarrative(explanation));
     });
 
-    const cascadeSection = addSection(frame.article, 'Why one node can matter');
-    append(cascadeSection, 'p', 'lead-copy', 'A relatively obscure facilitator can matter more than its name suggests when several banks, suppliers or shipping relationships depend on it.');
+    const cascadeSection = addSection(frame.article, 'Why naming one helper matters');
+    append(cascadeSection, 'p', 'lead-copy', 'One little-known go-between can matter a great deal when several banks, suppliers or ships depend on it.');
     const cascade = append(cascadeSection, 'ol', 'sanctions-cascade');
     asArray(network.cascade).forEach(item => {
       const step = append(cascade, 'li', 'sanctions-cascade-step');
@@ -3236,7 +3293,7 @@
     });
 
     const boundary = append(frame.article, 'aside', 'scope-note sanctions-evidence-boundary');
-    append(boundary, 'strong', '', 'Designation ≠ damage.');
+    append(boundary, 'strong', '', 'Being named is not the same as being damaged.');
     append(boundary, 'p', '', publicNarrative(network.governing_rules && network.governing_rules.designation_is_not_damage));
 
     renderRelatedLinks(frame.article, context);
@@ -3604,7 +3661,7 @@
   function ClaimChecksPage(context) {
     const frame = pageFrame(context, 'A claim is not fact because a government, military, party or armed group said it. Each case shows the claim, current finding, observed outcome, evidence and unresolved questions.'); const claims = recordArray(modelData(context.model, 'current.claims')); const board = append(frame.article, 'section', 'content-section claim-tally'); append(board, 'h2', '', 'Where the claims stand'); const groups = new Map(); claims.forEach(claim => { const [family] = claimStanding(claim); groups.set(family, (groups.get(family) || 0) + 1); });
     const tally = append(board, 'ul', 'claim-tally-list'); [['against', 'False or misleading'], ['mixed', 'Partly right, or contested'], ['open', 'Not proven or not settled']].forEach(([family, label]) => { const count = groups.get(family) || 0; const row = append(tally, 'li', `is-${family}`); append(row, 'strong', '', String(count)); append(row, 'span', '', label); const marks = append(row, 'span', 'claim-tally-marks'); marks.setAttribute('aria-hidden', 'true'); for (let index = 0; index < count; index += 1) append(marks, 'i'); });
-    claims.forEach(claim => { const [standing, verdict] = claimStanding(claim); const section = addSection(frame.article, publicNarrative(claim.claim), 'content-section claim-case'); section.dataset.claimStanding = standing; const header = append(section, 'div', 'claim-finding'); append(header, 'p', 'card-kicker', `Claimed by ${publicNarrative(claim.claimant, 'claimant not identified')}${claim.claim_time ? `, ${readableDate(claim.claim_time)}` : ''}`); append(header, 'strong', '', verdict); const note = String(claim.evidence_note || ''); if (note && !/^(Preserve|Do not)|locker/i.test(note)) append(header, 'p', 'claim-note', publicNarrative(note.replace(/ in the reviewed window/, ''))); append(header, 'p', '', publicNarrative(claim.what_actually_happened)); const unresolved = append(section, 'div', 'unresolved-box'); append(unresolved, 'h3', '', 'What remains unresolved'); const unresolvedList = append(unresolved, 'ul', 'method-list'); asArray(claim.unresolved_questions).forEach(value => append(unresolvedList, 'li', '', publicNarrative(value))); const reasoning = append(section, 'details', 'ux-disclosure claim-reasoning'); append(reasoning, 'summary', '', 'Why we reached this finding'); const columns = append(reasoning, 'div', 'evidence-columns'); const support = append(columns, 'section', 'evidence-column support-column'); append(support, 'h3', '', 'Evidence supporting the claim'); const supportList = append(support, 'ul', 'method-list'); const supporting = asArray(claim.evidence_supporting_claim); if (supporting.length) supporting.forEach(value => append(supportList, 'li', '', publicNarrative(value))); else append(supportList, 'li', '', 'No supporting evidence is recorded in this case file.'); const contrary = append(columns, 'section', 'evidence-column contrary-column'); append(contrary, 'h3', '', 'Contrary or limiting evidence'); const contraryList = append(contrary, 'ul', 'method-list'); asArray(claim.counterevidence).forEach(value => { const record = /^(?:EV|PRE)-[A-Z0-9-]+$/.test(value); const line = append(contraryList, 'li', '', record ? recordHeadline(context, value) : publicNarrative(value, value)); if (record) line.dataset.recordId = value; }); reasoning.append(EvidenceDrawer.create(context, sourceEnvelope(claim), { relatedRecords: claim.chronology })); }); renderRelatedLinks(frame.article, context); return frame.article;
+    claims.forEach(claim => { const [standing, verdict] = claimStanding(claim); const section = addSection(frame.article, publicNarrative(claim.claim), 'content-section claim-case'); section.dataset.claimStanding = standing; const header = append(section, 'div', 'claim-finding'); sideTag(header, `Claimed by ${publicNarrative(claim.claimant, 'claimant not identified')}${claim.claim_time ? `, ${readableDate(claim.claim_time)}` : ''}`, 'p').classList.add('card-kicker'); append(header, 'strong', '', verdict); const note = String(claim.evidence_note || ''); if (note && !/^(Preserve|Do not)|locker/i.test(note)) append(header, 'p', 'claim-note', publicNarrative(note.replace(/ in the reviewed window/, ''))); append(header, 'p', '', publicNarrative(claim.what_actually_happened)); const unresolved = append(section, 'div', 'unresolved-box'); append(unresolved, 'h3', '', 'What remains unresolved'); const unresolvedList = append(unresolved, 'ul', 'method-list'); asArray(claim.unresolved_questions).forEach(value => append(unresolvedList, 'li', '', publicNarrative(value))); const reasoning = append(section, 'details', 'ux-disclosure claim-reasoning'); append(reasoning, 'summary', '', 'Why we reached this finding'); const columns = append(reasoning, 'div', 'evidence-columns'); const support = append(columns, 'section', 'evidence-column support-column'); append(support, 'h3', '', 'Evidence supporting the claim'); const supportList = append(support, 'ul', 'method-list'); const supporting = asArray(claim.evidence_supporting_claim); if (supporting.length) supporting.forEach(value => append(supportList, 'li', '', publicNarrative(value))); else append(supportList, 'li', '', 'No supporting evidence is recorded in this case file.'); const contrary = append(columns, 'section', 'evidence-column contrary-column'); append(contrary, 'h3', '', 'Contrary or limiting evidence'); const contraryList = append(contrary, 'ul', 'method-list'); asArray(claim.counterevidence).forEach(value => { const record = /^(?:EV|PRE)-[A-Z0-9-]+$/.test(value); const line = append(contraryList, 'li', '', record ? recordHeadline(context, value) : publicNarrative(value, value)); if (record) line.dataset.recordId = value; }); reasoning.append(EvidenceDrawer.create(context, sourceEnvelope(claim), { relatedRecords: claim.chronology })); }); renderRelatedLinks(frame.article, context); return frame.article;
   }
 
   function InformationEnvironmentPage(context) {
@@ -5006,103 +5063,34 @@ function enhanceEconomyVisual(article, context) {
     const notice = createStateNotice(context, { variant: 'dependency-unavailable', title: 'Comparable economic snapshots unavailable', message: 'Atlas cannot render the economic comparison because the current public model does not contain comparable recorded snapshots.', accounting: 'No values are interpolated or invented to fill the missing series.' });
     visualSweepInsertAfterStatus(article, notice); return;
   }
-  const sourceRecords = new Map(asArray(context.model.sources && context.model.sources.records).map(record => [record.source_id, record]));
-  const sourceDate = id => { const record = sourceRecords.get(id) || {}; return String(record.publication_date || record.date || '').slice(0, 10); };
   const sanctionRecords = recordArray(modelData(context.model, 'gate3.economics')).filter(record => /sanction|ofac|secondary[- ]sanction/i.test(JSON.stringify(record))).filter(record => /^2026-/.test(String(record.date || record.event_date || ''))).sort((a, b) => String(a.date || a.event_date).localeCompare(String(b.date || b.event_date)));
   const section = element(context.documentObject, 'section', 'economic-snapshot-dashboard analytical-hero');
   section.dataset.economicViz = 'year-timeline-snapshots'; section.dataset.futureScenario = 'no-new-change-flat'; section.dataset.interpolation = 'recorded-snapshots-only'; section.dataset.sanctionEffect = 'timing-only-no-inferred-values';
-  append(section, 'h2', '', '2026 economic snapshot and pressure timeline');
-  append(section, 'p', 'section-note', 'Each line connects recorded forecast snapshots point-to-point. The label at the left shows the starting forecast; the label at the right shows the latest forecast. The change is in the key above the chart. After the latest forecast snapshot, the dashed segment holds that value flat through December as a simple “what if nothing else changed” reference—not a forecast. Sanction markers show timing only: a sanction date is not treated as a GDP data point unless a published forecast exists for that date.');
-  const palette = ['var(--text-primary)', 'var(--series-1)', 'var(--series-2)', 'var(--series-3)', 'var(--series-4)', 'var(--series-5)', 'var(--series-6)'];
-  const seriesColors = rows.map((row, index) => row.country === 'Iran' ? palette[0] : palette[1 + (index % (palette.length - 1))]);
-  const seriesKey = append(section, 'div', 'economic-series-key'); seriesKey.setAttribute('aria-label', 'Economy series key');
-  rows.forEach((row, index) => {
-    const item = append(seriesKey, 'span', 'economic-series-key-item');
-    const swatch = append(item, 'span', 'economic-series-swatch', ''); swatch.style.setProperty('--economic-series-color', seriesColors[index]); swatch.setAttribute('aria-hidden', 'true');
-    append(item, 'strong', '', row.country);
-    const rawDelta=Number(row.delta); const delta=Number.isFinite(rawDelta) ? rawDelta : Number(row.current) - Number(row.prewar); const deltaText=(delta > 0 ? '+' : '') + delta.toFixed(1) + ' pp';
-    append(item, 'span', 'economic-series-key-value', Number(row.prewar).toFixed(1) + '% → ' + Number(row.current).toFixed(1) + '% · ' + deltaText);
-  });
-  append(section, 'p', 'economic-scroll-cue', 'On smaller screens, scroll horizontally to follow all 12 months. The economy key stays visible above the chart.');
-  const chart = append(section, 'div', 'economic-year-chart'); chart.dataset.economicYear = '2026';
-  const monthRow = append(chart, 'div', 'economic-year-months'); ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].forEach(month => append(monthRow, 'span', '', month));
-  const svg = context.documentObject.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', '0 0 1200 620'); svg.setAttribute('role', 'img');
-  svg.setAttribute('aria-label', '2026 economic forecast snapshots for Iran and Gulf economies, with sanctions dates and a November 3 U.S. midterm election reference line. Dashed future segments hold the latest published forecast flat through December if nothing else changes.');
-  svg.classList.add('economic-year-svg'); chart.append(svg);
-  const ns = 'http://www.w3.org/2000/svg';
-  const make = (name, attrs = {}) => { const node = context.documentObject.createElementNS(ns, name); Object.entries(attrs).forEach(([key, value]) => { if (key === 'style' && node.style) node.style.cssText = String(value); else node.setAttribute(key, String(value)); }); svg.append(node); return node; };
-  const yearStart = Date.parse('2026-01-01T00:00:00Z'); const yearEnd = Date.parse('2026-12-31T00:00:00Z');
-  const evidenceDate = String(context.model.release && context.model.release.current_osint_cutoff || '2026-09-27').slice(0, 10);
-  const left = 300, right = 850, top = 64, bottom = 570, width = right - left, height = bottom - top;
-  const xFor = date => Math.max(0, Math.min(1, (Date.parse(String(date).slice(0, 10) + 'T00:00:00Z') - yearStart) / (yearEnd - yearStart)));
-  const values = rows.flatMap(row => [Number(row.prewar), Number(row.current)]).filter(Number.isFinite);
-  const yMin = Math.floor(Math.min(-10, ...values) - 1); const yMax = Math.ceil(Math.max(6, ...values) + 1);
-  const yFor = value => 1 - (Number(value) - yMin) / (yMax - yMin);
-  [0, .25, .5, .75, 1].forEach(frac => make('line', { x1: left + width * frac, y1: top, x2: left + width * frac, y2: bottom, class: 'economic-grid-line' }));
-  const electionDate = '2026-11-03'; const electionX = left + width * xFor(electionDate);
-  make('line', { x1: electionX, y1: top, x2: electionX, y2: bottom, class: 'economic-election-line' });
-  const electionLabel = make('text', { x: electionX + 6, y: top + 16, class: 'economic-election-label' }); electionLabel.textContent = 'Nov. 3 · U.S. midterm election';
-  const evidenceX = left + width * xFor(evidenceDate);
-  make('line', { x1: evidenceX, y1: top, x2: evidenceX, y2: bottom, class: 'economic-current-line' });
-  const evidenceLabel = make('text', { x: evidenceX - 6, y: bottom - 34, class: 'economic-current-label', 'text-anchor': 'end' }); evidenceLabel.textContent = 'Record ends ' + readableDate(evidenceDate);
-  sanctionRecords.forEach(record => {
-    const date = String(record.date || record.event_date).slice(0, 10); const x = left + width * xFor(date);
-    // Sanctions are ticks along the foot of the chart. Their names are in the list below, where they can be read.
-    const tick = make('line', { x1: x, y1: bottom - 20, x2: x, y2: bottom, class: 'economic-sanction-line' });
-    const name = context.documentObject.createElementNS(ns, 'title'); name.textContent = readableDate(date) + ' · ' + publicNarrative(record.metric || record.topic || record.title, 'Sanctions action'); tick.append(name);
-  });
-  if (sanctionRecords.length) make('text', { x: left + 6, y: bottom - 6, class: 'economic-current-label' }).textContent = sanctionRecords.length + ' sanctions steps';
-  make('line', { x1: left, y1: top + height * yFor(0), x2: right, y2: top + height * yFor(0), class: 'economic-zero-line' });
-  make('text', { x: left + (right - left) * 0.62, y: top + height * yFor(0) + 20, class: 'economic-current-label' }).textContent = 'No growth';
-  const plottedSeries = rows.map((row, index) => {
-    const dates = asArray(row.source_ids).map(sourceDate).filter(date => /^2026-/.test(date)).sort();
-    const explicit = asArray(row.snapshots).map(point => ({ date: String(point.date || '').slice(0, 10), value: Number(point.value) })).filter(point => /^2026-/.test(point.date) && Number.isFinite(point.value)).sort((a, b) => a.date.localeCompare(b.date));
-    const snapshots = explicit.length >= 2 ? explicit : [
-      { date: dates[0] || '2026-01-01', value: Number(row.prewar) },
-      { date: dates[dates.length - 1] || evidenceDate, value: Number(row.current) }
-    ];
-    const points=snapshots.map(point=>({ ...point, x:left + width*xFor(point.date), y:top + height*yFor(point.value) }));
-    return { row, index, snapshots, points, start: points[0], end: points[points.length - 1] };
-  });
-  const distributeLabels = (items, selector, gap = 34) => {
-    const sorted=items.map(item=>({ index:item.index, y:selector(item) })).sort((a,b)=>a.y-b.y);
-    const minY=top+18, maxY=bottom-12;
-    sorted.forEach((item,i)=>{ item.labelY=Math.max(item.y,minY,i?sorted[i-1].labelY+gap:minY); });
-    for(let i=sorted.length-1;i>=0;i--){ const ceiling=maxY-(sorted.length-1-i)*gap; sorted[i].labelY=Math.min(sorted[i].labelY,ceiling); }
-    return new Map(sorted.map(item=>[item.index,item.labelY]));
-  };
-  const startLabelY=distributeLabels(plottedSeries,item=>item.start.y);
-  const endLabelY=distributeLabels(plottedSeries,item=>item.end.y);
-  plottedSeries.forEach(({ row, index, snapshots, points, start, end }) => {
-    const lineClass = row.country === 'Iran' ? 'economic-line iran' : 'economic-line';
-    const seriesStyle = 'stroke:' + seriesColors[index];
-    const path=make('path', { d: points.map((point,pointIndex)=>(pointIndex?'L ':'M ')+point.x+' '+point.y).join(' '), class: lineClass, style: seriesStyle, 'data-economic-series': row.country, 'data-snapshot-count': snapshots.length });
-    path.setAttribute('aria-label', row.country + ': ' + snapshots.length + ' recorded forecast snapshots');
-    make('line', { x1: end.x, y1: end.y, x2: right, y2: end.y, class: lineClass + ' scenario', style: seriesStyle });
-    points.forEach((point,pointIndex)=>make('circle', { cx: point.x, cy: point.y, r: pointIndex===points.length-1 && row.country === 'Iran' ? 6 : 4.5, class: pointIndex===points.length-1 && row.country === 'Iran' ? 'economic-point iran' : 'economic-point', style: 'fill:' + seriesColors[index], 'data-economic-snapshot': row.country }));
-    const startY=startLabelY.get(index), endY=endLabelY.get(index);
-    make('line', { x1: 272, y1: startY, x2: start.x - 7, y2: start.y, class: 'economic-label-leader', style: seriesStyle });
-    const startLabel=make('text', { x: 10, y: startY + 5, class: row.country === 'Iran' ? 'economic-start-label iran' : 'economic-start-label', style: 'fill:' + seriesColors[index] });
-    startLabel.textContent = row.country + ' · ' + Number(row.prewar).toFixed(1) + '%';
-    make('line', { x1: end.x + 7, y1: end.y, x2: 878, y2: endY, class: 'economic-label-leader', style: seriesStyle });
-    const rawDelta=Number(row.delta); const delta=Number.isFinite(rawDelta) ? rawDelta : Number(row.current) - Number(row.prewar); const deltaText=(delta > 0 ? '+' : '') + delta.toFixed(1) + ' pp';
-    const endLabel=make('text', { x: 886, y: endY + 5, class: row.country === 'Iran' ? 'economic-end-label iran' : 'economic-end-label', style: 'fill:' + seriesColors[index] });
-    endLabel.textContent = row.country + ' · ' + Number(row.current).toFixed(1) + '%';
-  });
+  append(section, 'h2', '', 'Iran’s year, month by month');
+  const meaning = append(section, 'p', 'plain-meaning'); append(meaning, 'strong', '', 'What this means'); meaning.append('In every row, down is worse for Iran. Oil sales, buying power and the rial have each lost about half or more. Iran shipped no new oil in September, less than three months after the United States began naming its go-betweens.');
+  const electionDate = '2026-11-03'; const evidenceDate = String(context.model.release && context.model.release.current_osint_cutoff || '2026-09-27').slice(0, 10);
+  const seriesKey = append(section, 'div', 'economic-series-key'); seriesKey.setAttribute('aria-label', 'Growth forecasts before the war and now');
+  rows.forEach(row => { const item = append(seriesKey, 'span', `economic-series-key-item${row.country === 'Iran' ? ' is-iran' : ''}`); sideTag(item, row.country, 'strong'); const delta = Number.isFinite(Number(row.delta)) ? Number(row.delta) : Number(row.current) - Number(row.prewar); append(item, 'span', 'economic-series-key-value', `${Number(row.prewar).toFixed(1)}% → ${Number(row.current).toFixed(1)}%, ${pointsWord(delta)}`); });
+  append(section, 'p', 'economic-scroll-cue', 'On a small screen, scroll horizontally to follow all 12 months.');
+  const chart = append(section, 'div', 'economic-year-chart'); chart.dataset.economicYear = '2026'; chart.tabIndex = 0; chart.setAttribute('role', 'group'); chart.setAttribute('aria-label', 'Iran’s year, month by month');
+  const yearFacts = iranYear(chart, context, { rows, sanctions: sanctionRecords, evidenceDate, electionDate });
   const legend = append(section, 'div', 'economic-chart-legend');
-  append(legend, 'span', 'economic-legend observed', 'Recorded forecast snapshots'); append(legend, 'span', 'economic-legend scenario', 'If nothing else changed'); append(legend, 'span', 'economic-legend sanctions', 'Sanctions timing — not an inferred GDP point'); append(legend, 'span', 'economic-legend election', 'Nov. 3 election reference');
-  const electionNote = append(section, 'p', 'economic-election-note', 'The Nov. 3 line is a calendar reference only. It does not imply that the election causes, ends, or changes the economic trend.'); electionNote.dataset.electionDate = electionDate;
+  [['observed', 'Recorded figure'], ['scenario', 'What if nothing else changed'], ['gap', 'Months with no figure on record'], ['sanctions', 'A sanctions step'], ['election', 'U.S. midterm election']].forEach(([kind, label]) => append(legend, 'span', `economic-legend ${kind}`, label));
+  const electionNote = append(section, 'p', 'economic-election-note', 'The November 3 line is a calendar reference only, and a sanction date is not treated as a GDP data point unless a published forecast exists for that date. The Guide worked out buying power and the value of one million rials from the recorded price rises and exchange rates.'); electionNote.dataset.electionDate = electionDate;
   if (sanctionRecords.length) {
     const markers = append(section, 'details', 'economic-sanction-markers'); append(markers, 'summary', '', 'Sanctions markers (' + sanctionRecords.length + ')');
     const list = append(markers, 'div', 'record-list two-column-list');
     sanctionRecords.forEach(record => addProvenanceCard(list, context, { kicker: readableDate(record.date || record.event_date), title: publicNarrative(record.metric || record.topic, 'Sanctions action'), text: publicNarrative(record.observed_state || record.finding || record.summary), meta: publicNarrative(record.causation_note || record.methodology_note, 'Timing is shown; causal effect is not assumed.'), item: record }));
   }
+  pictureSources(section, context, yearFacts.sources());
+  const why = append(section, 'p', 'year-why'); const whyLink = append(why, 'a', 'inline-route-link', 'See how secondary sanctions work, and why they bite so fast'); whyLink.href = routeHref('hormuz.sanctions');
   const numeric = append(section, 'details', 'economic-numeric-equivalent'); append(numeric, 'summary', '', 'Recorded values and sources');
   append(numeric, 'p', '', publicNarrative(outlook.note, 'These are reported comparison snapshots; no values are inferred between them.'));
   const table = append(numeric, 'table'); const thead = append(table, 'thead'); const hr = append(thead, 'tr');
   ['Economy', 'Earlier snapshot', 'Latest snapshot', 'Change'].forEach(label => { const th = append(hr, 'th', '', label); th.scope = 'col'; });
-  const tbody = append(table, 'tbody'); rows.forEach(row => { const tr = append(tbody, 'tr'); const th = append(tr, 'th', '', row.country); th.scope = 'row'; append(tr, 'td', '', Number(row.prewar).toFixed(1) + '%'); append(tr, 'td', '', Number(row.current).toFixed(1) + '%'); append(tr, 'td', '', (Number(row.delta) > 0 ? '+' : '') + Number(row.delta).toFixed(1) + ' pp'); });
+  const tbody = append(table, 'tbody'); rows.forEach(row => { const tr = append(tbody, 'tr'); const th = append(tr, 'th', '', row.country); th.scope = 'row'; append(tr, 'td', '', Number(row.prewar).toFixed(1) + '%'); append(tr, 'td', '', Number(row.current).toFixed(1) + '%'); append(tr, 'td', '', pointsWord(Number(row.delta))); });
+  append(numeric, 'p', '', 'Iran’s other rows: oil to China averaged 1.4 million barrels a day in 2025, 534,000 on August 1 to 21, and 590,000 in September. Prices rose 66% in the year to July and 86% in the year to November. One dollar cost less than 1.34 million rials in October 2025, 2.69 million on October 3, 2026, and about 3 million on November 30.');
+  iranAndNeighbors(section, context, rows);
   visualSweepInsertAfterStatus(article, section);
 }
 
@@ -5229,7 +5217,7 @@ function applyVisualSweep(article, context) {
     const kinds = new Set(points.map(point => point.properties.kind));
     const states = new Set(points.map(point => point.properties.operationalStatus).filter(Boolean));
     const modes = new Set(routes.map(route => String(route.mode || '').toLowerCase()));
-    const entries = [['military', 'Military or strike'], ['shipping', 'Shipping'], ['facility', 'Facility or loss']].filter(([kind]) => kinds.has(kind))
+    const entries = [['military', 'Strike or military event'], ['shipping', 'Ship or port'], ['facility', 'Base, building or loss'], ['money', 'Bank, trader or go-between'], ['picture', 'Pictures or damage review']].filter(([kind]) => kinds.has(kind) && points.some(point => point.properties.kind === kind && !point.properties.operationalStatus))
       .concat(Object.entries(FACILITY_WORDS).filter(([state]) => states.has(state)).map(([state, label]) => [`state-${state.toLowerCase().replace(/_/g, '-')}`, label]))
       .concat([['maritime', 'Sea route, schematic'], ['pipeline', 'Pipeline, schematic'], ['rail', 'Rail, schematic']].filter(([mode]) => modes.has(mode)))
       .concat(points.length > 1 ? [['count', 'Records that share a place. Select the number to list them']] : []);
@@ -5240,6 +5228,7 @@ function applyVisualSweep(article, context) {
     entries.forEach(([mark, label]) => {
       const item = append(legend, 'span', 'visualization-legend-item');
       const sign = append(item, 'i', `map-key map-key--${mark}`); sign.setAttribute('aria-hidden', 'true');
+      if (ICONS[mark]) sign.append(guideIcon(section.ownerDocument, mark)); else if (/^state-/.test(mark)) sign.append(guideIcon(section.ownerDocument, 'facility'));
       append(item, 'span', '', label);
     });
     routeLines(section, routes);
@@ -5305,7 +5294,7 @@ function applyVisualSweep(article, context) {
       const rows = dated.filter(strike => attackerOnRecord(strike.actor) === name).sort((a, b) => a.event_date.localeCompare(b.event_date));
       if (!rows.length) return;
       const lane = append(chart, 'div', 'story-lane'); lane.dataset.settled = String(!/alleged|not settled|Not established/.test(name));
-      const label = append(lane, 'p', 'story-lane-name', name); append(label, 'strong', '', ` ${rows.length}`);
+      const label = sideTag(lane, name, 'p'); label.classList.add('story-lane-name'); append(label, 'strong', '', ` ${rows.length}`);
       const track = append(lane, 'div', 'story-track'); track.setAttribute('role', 'img');
       track.setAttribute('aria-label', `${name}: ${rows.length} strike records, ${dayName(rows[0].event_date)} to ${dayName(rows[rows.length - 1].event_date)}`);
       const stacked = new Map(); let deepest = 0;
@@ -5357,16 +5346,26 @@ function applyVisualSweep(article, context) {
     return section;
   }
 
+  const ROUTE_WORDS = {
+    'REDSEA-SUEZ-MARITIME': [/Houthi attacks/, 'Open, but dangerous.', 'Houthi attacks and threats have sent some ships another way.', ['Egypt', 'Saudi Arabia', 'Yemen']],
+    'REDSEA-SAUDI-EAST-WEST': [/4 million/, 'Working.', 'About 4 million barrels a day were being sent this way in early October. Full capacity is not confirmed.', ['Saudi Arabia']],
+    'RAIL-CN-IR-APRIN': [/rail corridor/, 'In service.', 'A two-way freight train service has started. No amount is on record.', ['China', 'Iran']], 'RAIL-RU-IR-APRIN': [/scheduled/, 'In service.', 'Scheduled freight trains use it. No amount is on record.', ['Russia', 'Iran']]
+  };
+  const STOP_COUNTRIES = [[/Abqaiq|Yanbu/, 'Saudi Arabia'], [/Suez/, 'Egypt'], [/Bab el/, 'Yemen'], [/Xi'an|Xi’an|Alashankou/, 'China'], [/Zhanaozen/, 'Kazakhstan'], [/Bereket/, 'Turkmenistan'], [/Incheh|Gorgan|Aprin/, 'Iran'], [/Moscow|Astrakhan/, 'Russia']];
+
   // A schematic route is drawn as what it is: named stops in order, with no claim about distance.
   function routeLines(section, routes) {
     const named = routes.map(route => ({ route, stops: routeContextLabels([route]).map(stop => stop.label) })).filter(row => row.stops.length > 1);
     if (!named.length) return;
-    const host = append(section, 'section', 'story-visual story-routes'); append(host, 'h3', '', 'The same routes, stop by stop');
-    append(host, 'p', 'chart-hint', 'Stops are in order. The spacing does not show distance, and no line shows how much is moving.');
+    const host = append(section, 'section', 'story-visual story-routes'); append(host, 'h3', '', 'The ways around, stop by stop');
+    const note = append(host, 'p', 'plain-meaning'); append(note, 'strong', '', 'What this means'); note.append('Saudi Arabia can pump oil to another sea. Iran has railways to China and Russia, but no source says how much they carry.');
     named.forEach(({ route, stops }) => {
-      const row = append(host, 'div', 'story-route'); row.dataset.mode = String(route.mode || '').toLowerCase(); append(row, 'h4', '', publicNarrative(route.name, 'Route'));
-      const list = append(row, 'ol'); stops.forEach(stop => append(list, 'li', '', stop));
+      const mode = String(route.mode || '').toLowerCase(); const [test, state, text, countries] = ROUTE_WORDS[route.id] && ROUTE_WORDS[route.id][0].test(route.note) ? ROUTE_WORDS[route.id] : []; const row = append(host, 'article', 'story-route'); row.dataset.mode = mode; const head = append(row, 'header'); if (ICONS[mode]) append(head, 'i', `map-key map-key--${mode}`).append(guideIcon(section.ownerDocument, mode));
+      append(head, 'h4', '', publicNarrative(route.name, 'Route')); if (countries) { const who = append(head, 'p', 'route-who'); countries.forEach(name => sideTag(who, name)); }
+      if (state) { const say = append(row, 'p', 'route-state'); append(say, 'strong', '', state); say.append(` ${text}`); }
+      const list = append(row, 'ol'); let before = ''; stops.forEach(stop => { const item = append(list, 'li'); const country = (STOP_COUNTRIES.find(([test]) => test.test(stop)) || [])[1]; append(item, 'strong', '', stop); if (country) { const tag = sideTag(item, country); tag.classList.toggle('is-repeat', country === before); before = country; } });
     });
+    append(host, 'p', 'chart-hint', 'Stops are in order. The spacing does not show distance, and no line shows how much is moving.');
   }
 
   // Records that share a place are counted there. The points themselves never move.
@@ -5431,12 +5430,12 @@ function applyVisualSweep(article, context) {
     const chronology = asArray(context.model && context.model.chronology); const known = new Set(chronology.map(row => row.event_id || row.event && row.event.event_id));
     const rows = RUN_UP.filter(row => !row[3] || known.has(row[3])); if (rows.filter(row => row[3]).length < 5) return null;
     const section = storyFrame(host, 'The month before the war, day by day', meaning || 'The war did not come out of nowhere. For a month Iran threatened shipping in the strait, the United States warned it to stop, and talks ran alongside without a deal.', 'runup'); section.dataset.runUp = 'chronological';
-    const head = append(section, 'div', 'runup-heads'); head.setAttribute('aria-hidden', 'true'); ['', 'Iran, at sea', 'United States', 'Talks and inspectors'].forEach(label => append(head, 'span', '', label));
+    const head = append(section, 'div', 'runup-heads'); head.setAttribute('aria-hidden', 'true'); ['', 'Iran, at sea', 'United States', 'Talks and inspectors'].forEach(label => sideTag(head, label));
     const list = append(section, 'ol', 'runup-days'); let before = '';
     rows.forEach(([date, lane, text, id, source, url]) => {
       const row = append(list, 'li', `runup-day is-${lane}`); row.dataset.day = date;
       const time = append(row, 'time', date === before ? 'is-repeat' : '', dayName(date)); time.dateTime = date; before = date;
-      const cell = append(row, 'div', 'runup-event'); append(cell, 'span', 'runup-lane', { iran: 'Iran, at sea', us: 'United States', talks: 'Talks and inspectors', war: 'War' }[lane]); append(cell, 'p', '', text);
+      const cell = append(row, 'div', 'runup-event'); sideTag(cell, { iran: 'Iran, at sea', us: 'United States', talks: 'Talks and inspectors', war: 'War' }[lane]).classList.add('runup-lane'); append(cell, 'p', '', text);
       if (id) { row.dataset.runUpEvent = id; return; }
       row.dataset.outsideRecord = 'true'; const note = append(cell, 'p', 'runup-outside', 'Not yet in the event record. Source: '); const link = append(note, 'a', '', source); link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer';
     });
@@ -5450,7 +5449,7 @@ function applyVisualSweep(article, context) {
     if (!rows.some(row => Number(row.quantity) > 0)) return null;
     const section = storyFrame(host, 'What each side fired, by type', 'The two bars cannot be added or compared. One covers four months of U.S. strikes. The other covers Iran’s first five days. For most U.S. weapons, no source gives the type.', 'fired');
     const side = (title, when, whole, wholeWords, parts) => {
-      const block = append(section, 'section', 'fired-side'); const head = append(block, 'header'); append(head, 'h4', '', title); append(head, 'p', '', when); append(head, 'strong', 'fired-total', wholeWords);
+      const block = append(section, 'section', 'fired-side'); const head = append(block, 'header'); sideTag(head, title, 'h4'); append(head, 'p', '', when); append(head, 'strong', 'fired-total', wholeWords);
       const bar = append(block, 'div', 'fired-bar'); bar.setAttribute('role', 'img'); bar.setAttribute('aria-label', `${title}, ${when}: ${parts.map(part => `${part[0]}, ${part[1]}`).join('; ')}.`);
       const key = append(block, 'ul', 'fired-key');
       parts.forEach(([name, words, amount, look]) => {
@@ -5511,7 +5510,7 @@ function applyVisualSweep(article, context) {
       if (choice.key === 'stopped') append(panel, 'p', '', 'In the September 8 attack on a base in Jordan, officials said 18 of 20 missiles were intercepted. Aircraft were later found damaged.');
       const places = new Map(); choice.rows.forEach(strike => { const place = strikePlace(strike); if (!places.has(place)) places.set(place, []); places.get(place).push(strike); });
       [...places].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])).forEach(([place, rows], index) => {
-        const group = append(panel, 'details', 'outcome-place'); group.open = index === 0; const summary = append(group, 'summary'); append(summary, 'strong', '', place); append(summary, 'span', '', String(rows.length));
+        const group = append(panel, 'details', 'outcome-place'); group.open = index === 0; const summary = append(group, 'summary'); sideTag(summary, place, 'strong'); append(summary, 'span', '', String(rows.length));
         const list = append(group, 'ul'); rows.slice().sort((a, b) => a.event_date.localeCompare(b.event_date)).forEach(strike => {
           const item = append(list, 'li'); append(item, 'time', '', dayName(strike.event_date)).dateTime = strike.event_date; append(item, 'strong', '', publicNarrative(strike.name, 'Strike record')); append(item, 'span', 'outcome-weapon', strikeWeapon(strike));
           append(item, 'p', '', /^[A-Z_]+$/.test(strike.impact_grade || strike.effect || '') ? `${plainLabel(strike.impact_grade || strike.effect)}.` : strikeWords(publicNarrative(strike.effect || strike.impact_grade, 'Effect not stated.')));
@@ -5567,7 +5566,7 @@ function applyVisualSweep(article, context) {
         const row = append(table, 'li', 'loss-type'); row.dataset.lossType = `${family}: ${type}`; append(row, 'p', 'loss-type-name', type); const cells = append(row, 'div', 'loss-type-sides');
         const sides = new Map(); records.forEach(record => { const [side] = sideOf(record); if (!sides.has(side)) sides.set(side, []); sides.get(side).push(record); });
         sides.forEach((rows, side) => {
-          const cell = append(cells, 'div', 'loss-type-side'); append(cell, 'span', '', side); const list = append(cell, 'ul');
+          const cell = append(cells, 'div', 'loss-type-side'); sideTag(cell, side); const list = append(cell, 'ul');
           rows.sort((a, b) => Object.keys(words).indexOf(lossState(a)) - Object.keys(words).indexOf(lossState(b))).forEach(record => {
             const none = record.quantity === null || record.quantity === undefined || record.quantity === ''; const state = lossState(record); const count = none ? '?' : formatNumber(record.quantity);
             const tile = append(append(list, 'li'), 'button', `story-tile is-${state}`, count); tile.type = 'button'; tile.dataset.lossTile = record.loss_id; const name = publicNarrative(record.item || record.ship_name || plainLabel(record.asset_class, 'Loss record')).replace(/\bMq-9\b/, 'MQ-9');
@@ -5575,7 +5574,7 @@ function applyVisualSweep(article, context) {
             tile.addEventListener('click', () => { table.querySelectorAll('.story-tile').forEach(other => other.removeAttribute('aria-current')); tile.setAttribute('aria-current', 'true'); showLoss(group, row, record, name, words[state], side); });
           });
         });
-        if (counted.length || showLaunchers) { const cell = append(cells, 'p', 'loss-estimate'); append(cell, 'strong', '', showLaunchers ? String(launchers.headline) : formatNumber(counted.reduce((sum, name) => sum + Number(parts.get(name)), 0))); append(cell, 'span', '', showLaunchers ? 'Iran, reported neutralized, which is not the same as destroyed' : `Iran, type total${counted.length > 1 || type === 'Trainers' ? `: ${counted.map(name => `${name} ${parts.get(name)}`).join(', ')}` : records.length ? '. The ships recorded one by one may be among them' : ''}`); }
+        if (counted.length || showLaunchers) { const cell = append(cells, 'p', 'loss-estimate'); append(cell, 'strong', '', showLaunchers ? String(launchers.headline) : formatNumber(counted.reduce((sum, name) => sum + Number(parts.get(name)), 0))); sideTag(cell, showLaunchers ? 'Iran, reported neutralized, which is not the same as destroyed' : `Iran, type total${counted.length > 1 || type === 'Trainers' ? `: ${counted.map(name => `${name} ${parts.get(name)}`).join(', ')}` : records.length ? '. The ships recorded one by one may be among them' : ''}`); }
       });
       if (empty.length) append(group, 'p', 'loss-none', `None on record: ${empty.join(', ').toLowerCase()}.`);
     });
@@ -5586,7 +5585,7 @@ function applyVisualSweep(article, context) {
   function showLoss(group, row, record, name, state, side) {
     const old = group.querySelector('.loss-answer'); if (old) old.remove();
     const panel = append(row, 'section', 'loss-answer'); panel.setAttribute('aria-live', 'polite'); append(panel, 'h5', '', name); const facts = append(panel, 'dl');
-    [['Side', side], ['State', state], ['How many', lossQuantityLabel(record).replace(/^Quantity: /, '')], ['Date', isDay(record.event_date) ? dayName(record.event_date) : 'Not stated on this record']].forEach(([term, value]) => { const row = append(facts, 'div'); append(row, 'dt', '', term); append(row, 'dd', '', value); });
+    [['Side', side], ['State', state], ['How many', lossQuantityLabel(record).replace(/^Quantity: /, '')], ['Date', isDay(record.event_date) ? dayName(record.event_date) : 'Not stated on this record']].forEach(([term, value]) => { const row = append(facts, 'div'); append(row, 'dt', '', term); if (term === 'Side') sideTag(row, value, 'dd'); else append(row, 'dd', '', value); });
     const note = publicNarrative(record.note || (/^[A-Z_]+$/.test(record.disposition || '') ? '' : record.disposition), ''); if (note) append(panel, 'p', '', note);
     const actions = append(panel, 'p', 'loss-answer-actions'); const open = append(actions, 'button', 'action', 'Read the full record and its sources'); open.type = 'button';
     open.addEventListener('click', () => openRecord(group.ownerDocument.getElementById(`loss-${String(record.loss_id).replace(/[^A-Za-z0-9_-]/g, '-')}`)));
@@ -5634,12 +5633,12 @@ function applyVisualSweep(article, context) {
         const marks = svgPart(svg, 'g', { class: 'reach-places' }); const shown = new Set([...originCodes, ...[...byPlace.keys()].filter(Boolean)]);
         shown.forEach(code => { const [x, y] = spots.get(code); const rows = byPlace.get(code) || []; const starts = originCodes.includes(code); const reading = !starts && rows.length && rows.every(row => row.place.basis === 'reading'); const group = svgPart(marks, 'g', { class: `reach-place${starts ? ' is-start' : ''}${reading ? ' is-reading' : ''}` });
           if (starts) svgPart(group, 'rect', { x: x - 9, y: y - 9, width: 18, height: 18 }); else svgPart(group, 'circle', { cx: x, cy: y, r: 8 });
-          const right = code === 'SG' || code === 'IN'; const above = ['LB', 'GB', 'ES'].includes(code); const label = svgPart(group, 'text', { x: code === 'US' ? 8 : right || code === 'ES' ? x - 14 : x + 14, y: code === 'US' ? y - 18 : above ? y - 10 : y + 6, 'text-anchor': right || code === 'ES' ? 'end' : 'start' }); label.textContent = `${WOL_PLACES[code][0]}${rows.length ? ` ${rows.length}` : ''}`; });
+          const right = code === 'SG' || code === 'IN'; const above = ['LB', 'GB', 'ES'].includes(code); const flag = flagSource && flagSource.resolve(code.toLowerCase()); if (flag) svgPart(group, 'image', { href: flag.path, x: x - 12, y: y + 11, width: 24, height: 18 }); const label = svgPart(group, 'text', { x: code === 'US' ? 8 : right || code === 'ES' ? x - 14 : x + 14, y: code === 'US' ? y - 18 : above ? y - 10 : y + 6, 'text-anchor': right || code === 'ES' ? 'end' : 'start' }); label.textContent = `${WOL_PLACES[code][0]}${rows.length ? ` ${rows.length}` : ''}`; });
         if (byPlace.has('') || origins.some(node => !placeOf(node.node_id).code)) { const group = svgPart(marks, 'g', { class: 'reach-unknown' }); svgPart(group, 'rect', { x: 95, y: 306, width: 260, height: 62 }); const first = svgPart(group, 'text', { x: 225, y: 331, 'text-anchor': 'middle' }); first.textContent = 'Origin not established'; const second = svgPart(group, 'text', { x: 225, y: 355, 'text-anchor': 'middle', class: 'reach-number' }); second.textContent = `${(byPlace.get('') || []).length} accounts`; }
         const key = append(panel, 'ul', 'story-key'); [['is-start', 'A story started here'], ['', 'Passed on here'], ['is-reading', 'Place worked out by the Guide, not in the record'], ['is-unknown', 'To or from an origin nobody has established']].forEach(([mark, label]) => { const item = append(key, 'li'); append(item, 'i', `reach-key ${mark}`).setAttribute('aria-hidden', 'true'); append(item, 'span', '', label); });
       }
       [...byPlace].sort((a, b) => !a[0] - !b[0] || b[1].length - a[1].length).forEach(([code, rows]) => {
-        const group = append(panel, 'details', 'reach-country'); group.dataset.reachCountry = code || 'none'; const summary = append(group, 'summary'); append(summary, 'strong', '', code ? WOL_PLACES[code] ? WOL_PLACES[code][0] : code : 'Origin not established'); append(summary, 'span', '', String(rows.length)); const list = append(group, 'ul');
+        const group = append(panel, 'details', 'reach-country'); group.dataset.reachCountry = code || 'none'; const summary = append(group, 'summary'); sideTag(summary, code ? WOL_PLACES[code] ? WOL_PLACES[code][0] : code : 'Origin not established', 'strong'); append(summary, 'span', '', String(rows.length)); const list = append(group, 'ul');
         rows.sort((a, b) => name(nodeById.get(a.edge.to_node_id)).localeCompare(name(nodeById.get(b.edge.to_node_id)))).forEach(({ edge, place }) => {
           const item = append(list, 'li'); append(item, 'strong', '', name(nodeById.get(edge.to_node_id))); if (!choice.node) append(item, 'span', '', `passed on ${name(nodeById.get(edge.from_node_id))}`);
           const links = append(item, 'span', 'reach-links'); asArray(edge.public_receipts).slice(0, 3).forEach((receipt, index) => { const href = tools.safeHref(receipt.url || receipt.archive_url); if (!href) return; const link = append(links, 'a', '', receipt.published_at ? readableDate(String(receipt.published_at).slice(0, 10)) : `Post ${index + 1}`); link.href = href; link.target = '_blank'; link.rel = 'noopener noreferrer'; });
@@ -5773,16 +5772,165 @@ function applyVisualSweep(article, context) {
     return section;
   }
 
-  const StoryVisual = Object.freeze({ phaseBands, strikeLanes, facilityBoard, launchTally, launchCounts, outcomes, strikeOutcome, lossTiles, lossKind, runUp, wolReach, handoverStories, handoverBoard, openRecord, storyFrame, monthRuler, dayNumber, dayName, isDay, share });
+  // Figures used in the economy pictures. Each one is tied to its record and is left out if the record no longer says it.
+  const PRESSURE_FACTS = {
+    china2025: ['ECO-UPD-20260821-CHINA-OIL', /1\.4m bpd/], chinaAug: ['ECO-UPD-20260821-CHINA-OIL', /534,000/], chinaSep: ['ECON-IRAN-OIL-EXPORT-ISOLATION-20261006', /590,000/], noCrude: ['ECON-IRAN-OIL-EXPORT-ISOLATION-20261006', /exported no crude in September/],
+    noBreakout: ['ECON-20261128-IRAN-RIAL-BLOCKADE-PRESSURE', /no verified crude breakout/], marchRecord: ['ECO-PKG-002', /record levels/], aprilOpen: ['ECO-PKG-003', /still functioning/], bankChief: ['ECO-PKG-006', /currently zero/],
+    pricesJul: ['ECO-PKG-004', /66%/], foodJul: ['ECO-PKG-004', /128%/], rialNov: ['ECON-20261130-IRAN-RIAL-THREE-MILLION', /three million/], pricesNov: ['ECON-20261130-IRAN-RIAL-THREE-MILLION', /86%/],
+    gulfOil: ['ECON-20261113-IEA-OIL-MARKET-RECOVERY', /26% below prewar/], iraqOil: ['ECON-20261130-IRAQ-BASRA-EXPORT-RECOVERY', /3\.292 million/], iraqPrewar: ['ECON-IRAQ-DINAR-DEVALUATION-20261007', /3\.6 million/], dinar: ['ECON-IRAQ-DINAR-DEVALUATION-20261007', /14\.5%/],
+    lebanon: ['ECO-UPD-20260821-LEBANON', /17\.5%/], flights: ['ECON-IRAN-AVIATION-SECONDARY-SANCTIONS-20260923', /suspension of Iranian flights/]
+  };
+
+  function pressureFacts(context) {
+    const rows = new Map(['ledger.economics', 'gate3.economics'].flatMap(key => recordArray(modelData(context.model, key))).map(row => [row.economic_id || row.id, row])); const ids = new Set();
+    const holds = key => { const [id, words] = PRESSURE_FACTS[key]; const row = rows.get(id); const ok = Boolean(row && words.test(JSON.stringify(row))); if (ok) sourceIdsFrom(row).forEach(source => ids.add(source)); return ok; };
+    const lastDay = from => [...rows.values()].map(row => String(row.date || row.event_date || '').slice(0, 10)).filter(day => /^2026-\d\d-\d\d$/.test(day)).concat(from).sort().pop();
+    return { holds, lastDay, sources: () => [...ids] };
+  }
+
+  const pointsWord = value => `${value > 0 ? '+' : ''}${Number(value).toFixed(1)} points`;
+  const pictureSources = (host, context, ids, label) => { if (ids.length) host.append(EvidenceDrawer.create(context, { source_ids: ids }, {})); return label; };
+
+  // Iran's year on one calendar. Every row is drawn so that down means worse for Iran.
+  function iranYear(chart, context, { rows, sanctions, evidenceDate, electionDate }) {
+    const facts = pressureFacts(context); const svg = svgPart(chart, 'svg', { viewBox: '0 0 1200 1010', role: 'img', class: 'economic-year-svg', 'aria-label': 'Four rows on one 2026 calendar: growth forecasts for Iran and six neighbors, Iranian oil reaching China, what an unchanged Iranian wage still buys, and what one million rials buys in dollars. All four fall for Iran. The same numbers are in the table below.' });
+    const left = 262; const right = 900; const first = dayNumber('2026-01-01'); const last = dayNumber('2026-12-31'); const at = day => left + (Math.min(last, Math.max(first, dayNumber(day))) - first) / (last - first) * (right - left);
+    const line = (x1, y1, x2, y2, name, extra) => svgPart(svg, 'line', { x1, y1, x2, y2, class: name, ...extra }); const words = (x, y, text, name, anchor) => { const node = svgPart(svg, 'text', { x, y, class: name, 'text-anchor': anchor || 'start' }); node.textContent = text; return node; };
+    const top = 62; const foot = 868; const lastDay = facts.lastDay(evidenceDate); const end = at(lastDay);
+    svgPart(svg, 'rect', { x: at('2026-07-10'), y: top - 6, width: end - at('2026-07-10'), height: foot - top + 6, class: 'year-squeeze' });
+    words(at('2026-07-10') + 8, top + 12, 'From July 10: go-betweens named', 'year-note');
+    for (let month = 1; month <= 12; month += 1) { const day = `2026-${String(month).padStart(2, '0')}-01`; line(at(day), top - 6, at(day), foot, 'economic-grid-line'); words(at(day) + 27, 992, monthName(day).slice(0, 3), 'year-month', 'middle'); }
+    const rowOf = (title, y, note) => { words(10, y, title, 'year-title'); if (note) words(10, y + 24, note, 'year-note'); };
+    // Row 1. Growth forecasts, all seven economies.
+    const gTop = 90; const gBottom = 352; const values = rows.flatMap(row => [Number(row.prewar), Number(row.current)]); const low = Math.floor(Math.min(...values) - 1); const high = Math.ceil(Math.max(...values) + 1); const gy = value => gBottom - (value - low) / (high - low) * (gBottom - gTop);
+    rowOf('Growth', 30, 'How much each economy was expected to grow this year'); svgPart(svg, 'rect', { x: left, y: gy(0), width: right - left, height: gBottom - gy(0), class: 'year-below' }); line(left, gy(0), right, gy(0), 'economic-zero-line'); words(left + 6, gBottom - 8, 'Below the line, the economy shrinks', 'year-note');
+    const sources = new Map(asArray(context.model.sources && context.model.sources.records).map(record => [record.source_id, record])); const dated = id => String((sources.get(id) || {}).publication_date || (sources.get(id) || {}).date || '').slice(0, 10);
+    const series = rows.map(row => { const days = asArray(row.source_ids).map(dated).filter(day => /^2026-/.test(day)).sort(); const explicit = asArray(row.snapshots).map(point => ({ date: String(point.date || '').slice(0, 10), value: Number(point.value) })).filter(point => /^2026-/.test(point.date) && Number.isFinite(point.value)).sort((a, b) => a.date.localeCompare(b.date));
+      return { row, iran: row.country === 'Iran', points: explicit.length >= 2 ? explicit : [{ date: days[0] || '2026-01-01', value: Number(row.prewar) }, { date: days[days.length - 1] || evidenceDate, value: Number(row.current) }] }; }).sort((a, b) => a.iran - b.iran);
+    const spread = pick => { const sorted = series.map(item => ({ item, y: gy(pick(item)) })).sort((a, b) => a.y - b.y); sorted.forEach((entry, index) => { entry.y = Math.max(entry.y, 84 + index * 36, index ? sorted[index - 1].y + 36 : 0); }); for (let index = sorted.length - 1; index >= 0; index -= 1) sorted[index].y = Math.min(sorted[index].y, 350 - (sorted.length - 1 - index) * 36); return new Map(sorted.map(entry => [entry.item, entry.y])); };
+    const starts = spread(item => item.points[0].value); const ends = spread(item => item.points[item.points.length - 1].value);
+    const flagAt = (country, x, y) => { const asset = flagSource && sideCodes(country)[0] && flagSource.resolve(sideCodes(country)[0]); if (asset) svgPart(svg, 'image', { href: asset.path, x, y: y - 9, width: 24, height: 18 }); };
+    series.forEach(item => {
+      const { row, iran, points } = item; const look = iran ? ' iran' : ''; const from = points[0]; const to = points[points.length - 1]; const y0 = starts.get(item); const y1 = ends.get(item); const short = row.country === 'United Arab Emirates' ? 'UAE' : row.country;
+      svgPart(svg, 'path', { d: points.map((point, index) => `${index ? 'L' : 'M'}${at(point.date).toFixed(1)} ${gy(point.value).toFixed(1)}`).join(''), class: `economic-line${look}`, 'data-economic-series': row.country, 'data-snapshot-count': points.length });
+      line(at(to.date), gy(to.value), right, gy(to.value), `economic-line${look} scenario`); points.forEach(point => svgPart(svg, 'circle', { cx: at(point.date), cy: gy(point.value), r: iran ? 8 : 5, class: `economic-point${look}`, 'data-economic-snapshot': row.country }));
+      line(200, y0, at(from.date) - 7, gy(from.value), 'economic-label-leader'); line(right, gy(to.value), right + 14, y1, 'economic-label-leader');
+      flagAt(row.country, 10, y0); words(42, y0 + 7, `${short} ${Number(row.prewar).toFixed(1)}%`, `economic-start-label${look}`); flagAt(row.country, right + 20, y1); words(right + 52, y1 + 7, `${short} ${Number(row.current).toFixed(1)}%`, `economic-end-label${look}`);
+    });
+    // Rows 2 to 4. Iran alone.
+    const plot = (title, note, yTop, yBottom, max, points, latest, detail, start) => {
+      const y = value => yBottom - value / max * (yBottom - yTop); rowOf(title, yTop + 18, note[0]); note.slice(1).forEach((text, index) => words(10, yTop + 66 + index * 24, text, 'year-note')); line(left, yBottom, right, yBottom, 'economic-zero-line'); line(left, yTop - 16, right + 290, yTop - 16, 'economic-grid-line');
+      if (!points.length) { words(left + 8, yBottom - 12, 'Not on record', 'year-note'); return; }
+      if (start) { line(left, y(start.value), at(points[0].date), y(points[0].value), 'year-gap'); svgPart(svg, 'circle', { cx: left, cy: y(start.value), r: 7, class: 'year-open' }); words(left + 14, y(start.value) - 8, start.label, 'year-note'); }
+      svgPart(svg, 'path', { d: points.map((point, index) => `${index ? 'L' : 'M'}${at(point.date).toFixed(1)} ${y(point.value).toFixed(1)}`).join(''), class: 'year-line' }); const to = points[points.length - 1]; line(at(to.date), y(to.value), right, y(to.value), 'year-line is-ahead');
+      points.forEach(point => { svgPart(svg, 'circle', { cx: at(point.date), cy: y(point.value), r: 8, class: 'economic-point iran' }); if (point.label) words(at(point.date) + (point.dx || 0), y(point.value) + (point.dy || -16), point.label, 'year-value', point.anchor || 'middle'); });
+      words(right + 20, yTop + 42, latest, 'year-latest'); detail.forEach((text, index) => words(right + 20, yTop + 68 + index * 22, text, 'year-note'));
+    };
+    const has = facts.holds;
+    plot('Oil to China', ['Barrels a day'], 408, 520, 1500000, [has('chinaAug') && { date: '2026-08-21', value: 534000, label: '534,000', anchor: 'end', dx: -12, dy: 6 }, has('chinaSep') && { date: '2026-09-30', value: 590000, label: '590,000' }].filter(Boolean), 'Less than half', has('noCrude') ? ['of last year. This was oil', 'already at sea: Iran shipped', 'no new crude in September'] : ['of last year'], has('china2025') && { value: 1400000, label: '2025 average: 1.4 million a day' });
+    plot('Buying power', ['What the same pay buys', 'against a year before'], 570, 682, 100, [has('pricesJul') && { date: '2026-07-31', value: 60.2, label: '60%', dx: 6 }, has('pricesNov') && { date: '2026-11-30', value: 53.8, label: '54%' }].filter(Boolean), 'About half', has('pricesNov') ? ['of the same shopping. Prices', 'rose 86% in a year'] : [], { value: 100, label: 'A year before: 100%' });
+    plot('Iran’s money', ['What one million rials', 'buys in U.S. money'], 732, 844, 80, [{ date: '2026-10-03', value: 37.2, label: '37 cents' }, has('rialNov') && { date: '2026-11-30', value: 33.3, label: '33 cents' }].filter(Boolean), 'Less than half', ['of a year ago. One dollar now', 'costs about 3 million rials', 'at the unofficial rate'], { value: 74.4, label: 'October 2025: more than 74 cents' });
+    // What was done to Iran, on the same calendar.
+    words(10, 896, 'Sanctions steps', 'year-note'); words(10, 938, 'U.S. Navy blockade', 'year-note');
+    const steps = new Map(); [...sanctions, ...asArray((modelData(context.model, 'analysis.sanctions_network') || {}).wartime_actions)].forEach(record => { const day = String(record.date || record.event_date).slice(0, 10); if (!steps.has(day)) steps.set(day, record); });
+    steps.forEach((record, day) => { const tick = line(at(day), 876, at(day), 904, 'economic-sanction-line'); svgPart(tick, 'title').textContent = `${readableDate(day)}: ${publicNarrative(record.metric || record.topic || record.title, 'Sanctions action')}`; });
+    words(right + 20, 896, `On ${steps.size} different days`, 'year-note'); [['2026-04-13', 'Begins April 13'], ['2026-07-14', 'Resumes July 14']].forEach(([day, text]) => { line(at(day), 918, at(day), 946, 'year-blockade'); words(at(day) + 8, 938, text, 'year-note'); });
+    const vote = at(electionDate); line(vote, top + 20, vote, 950, 'economic-election-line'); words(vote - 6, 968, 'Nov. 3, U.S. midterm election', 'economic-election-label', 'end'); line(end, top - 6, end, 950, 'economic-current-line'); words(end - 6, 50, `Last record: ${readableDate(lastDay)}`, 'economic-current-label', 'end');
+    return facts;
+  }
+
+  // The same war, the same shut strait. Each bar is measured against that country's own starting point.
+  function iranAndNeighbors(host, context, rows) {
+    const facts = pressureFacts(context); const has = facts.holds; const section = storyFrame(host, 'The neighbors were hit too. Iran is the one that is not recovering', 'Oil sellers across the Gulf lost trade when the strait closed. Taken together, the others are selling again. Iran is not, and its money and prices are in far worse shape than any other figure on record here.', 'neighbors');
+    const block = (title, icon, note, entries) => {
+      const shown = entries.filter(entry => entry[4] !== false); if (!shown.length) return; const part = append(section, 'section', 'neighbor-part'); const head = append(part, 'h4'); head.append(guideIcon(host.ownerDocument, icon)); append(head, 'span', '', title); append(part, 'p', 'chart-hint', note); const list = append(part, 'ul');
+      shown.forEach(([name, amount, text, when]) => { const row = append(list, 'li', /^Iran$/.test(name) ? 'is-iran' : ''); sideTag(row, name, 'span', /^Gulf/.test(name) ? [] : undefined); const track = append(row, 'span', 'neighbor-track'); track.setAttribute('aria-hidden', 'true'); append(track, 'i').style.width = `${amount}%`; const say = append(row, 'span', 'neighbor-say'); append(say, 'strong', '', text); append(say, 'small', '', when); });
+    };
+    block('Oil still leaving the country', 'oil', 'A full bar is what each one shipped before the war. Three trackers made these counts, so compare each bar with its own full length.', [
+      ['Iran', 0, 'None', 'New crude shipped in September. No confirmed escape by November 28', has('noCrude') && has('noBreakout')], ['Gulf sellers, without Oman', 74, '74%', 'October, International Energy Agency', has('gulfOil')], ['Iraq', 91, 'At most 91%', 'November, against more than 3.6 million barrels a day', has('iraqOil') && has('iraqPrewar')]]);
+    block('What the country’s money is still worth in dollars', 'money', 'A full bar is its value before the fall.', [['Iran', 49, 'Less than half', 'Lost in one year, and still falling', has('rialNov')], ['Iraq', 85.5, '85.5%', 'One official step down in October', has('dinar')]]);
+    block('How much prices rose in a year', 'basket', 'A full bar means that prices doubled. No figure for the Gulf monarchies is on record here.', [['Iran', 86, '86%', 'November, Iran’s central bank', has('pricesNov')], ['Lebanon', 17.5, 'About 17.5%', 'World Bank forecast for 2026', has('lebanon')]]);
+    const worst = Math.max(...rows.map(row => Math.abs(Number(row.delta)))); block('How far growth forecasts were cut', 'growth', 'This is the one measure where Iran is not the worst hit. Qatar, Kuwait and Bahrain live on exports through the strait, so their forecasts fell further.', rows.slice().sort((a, b) => a.delta - b.delta).map(row => [row.country, row.delta < 0 ? Math.abs(row.delta) / worst * 100 : 0, row.delta < 0 ? `Cut by ${Math.abs(row.delta).toFixed(1)} points` : `Raised by ${Number(row.delta).toFixed(1)} points`, `From ${Number(row.prewar).toFixed(1)}% to ${Number(row.current).toFixed(1)}%`]));
+    pictureSources(section, context, [...new Set([...facts.sources(), ...rows.flatMap(row => asArray(row.source_ids))])]); return section;
+  }
+
+  // Direct sanctions against secondary sanctions, drawn as the roads Iran's money and goods can take.
+  const DETOURS = [
+    ['bank', 'U.S. banks and companies', 'shut', 'shut', 'Shut since 1979', null], ['exchange', 'Exchange houses', 'open', 'hit', 'Named July 10', '2026-07-10'], ['shield', 'Ship insurance and payment firms', 'open', 'hit', 'Named July 29', '2026-07-29'], ['crypto', 'Crypto exchanges', 'open', 'hit', 'Named August 7', '2026-08-07'],
+    ['bank', 'A bank in the Emirates', 'open', 'hit', 'Cutoff from U.S. banks proposed August 28', '2026-08-28'], ['plane', 'Airlines and their helpers', 'open', 'hit', 'Named September 8. The Emirates then stopped Iranian flights', '2026-09-08'], ['bank', 'VTB, a Russian bank', 'open', 'hit', 'Named September 14', '2026-09-14'], ['basket', 'Swaps and local money', 'open', 'open', 'Still possible', null]
+  ];
+
+  function sanctionsAtWork(host, context) {
+    const network = modelData(context.model, 'analysis.sanctions_network') || {}; const actions = asArray(network.wartime_actions); const acted = new Map(actions.map(action => [action.date, action])); const facts = pressureFacts(context); const has = facts.holds;
+    const section = storyFrame(host, 'How 47 years of sanctions differ from five months of these', 'For 47 years the United States mostly shut its own door, and Iran went around it. Secondary sanctions go after the people who helped Iran go around. They tell a foreign bank, insurer or airline: deal with Iran, or keep your access to the U.S. dollar. Most need the dollar to do business.', 'sanctions'); section.id = 'how-sanctions-work';
+    const board = append(section, 'div', 'detours'); const heads = append(board, 'div', 'detour-heads'); [['', ''], ['Direct sanctions', 'America stops its own companies'], ['Secondary sanctions', 'America makes everyone else choose']].forEach(([title, note]) => { const head = append(heads, 'p'); append(head, 'strong', '', title); append(head, 'span', '', note); });
+    const list = append(board, 'ul'); const say = { open: 'Open', shut: 'Shut', hit: 'Under threat' };
+    DETOURS.filter(row => !row[5] || acted.has(row[5])).forEach(([icon, name, before, now, when]) => {
+      const row = append(list, 'li'); const label = append(row, 'p', 'detour-name'); label.append(guideIcon(host.ownerDocument, icon)); append(label, 'strong', '', name);
+      [[before, before === 'open' ? 'A way around' : 'Shut'], [now, when]].forEach(([state, text], index) => { const road = append(row, 'div', `detour is-${state}`); road.dataset.era = index ? 'Secondary' : 'Direct'; append(road, 'i').setAttribute('aria-hidden', 'true'); append(road, 'strong', '', say[state]); append(road, 'span', '', text); });
+    });
+    append(section, 'p', 'chart-hint', '“Under threat” means named or punished. It does not prove that every payment stopped. The law behind secondary sanctions is older than this war. What changed in 2026 is how many helpers were named, and how fast.');
+    append(section, 'h4', '', 'The same thing on a calendar'); const years = append(section, 'div', 'year-boxes'); years.setAttribute('role', 'img'); years.setAttribute('aria-label', 'One box for each year from 1979 to 2026. The last box, 2026, is marked.'); for (let year = 1979; year <= 2026; year += 1) append(years, 'i', year === 2026 ? 'is-now' : '').title = String(year);
+    const ends = append(section, 'p', 'year-ends'); append(ends, 'span', '', '1979: the first U.S. sanctions'); append(ends, 'strong', '', '2026');
+    if (has('china2025')) append(section, 'p', 'year-point', 'After 46 of those years Iran was still selling China about 1.4 million barrels of oil a day.');
+    const start = dayNumber('2026-07-10'); const steps = append(section, 'ol', 'pressure-steps');
+    [['2026-04-30', 'Before the push', 'The blockade was 17 days old. Chinese refiners were still buying, and Iran’s banks and shops were still working under severe strain.', has('marchRecord') && has('aprilOpen')], ['2026-07-10', 'The first go-betweens are named', 'Exchange houses and front companies that moved Iran’s money.', acted.has('2026-07-10')], ['2026-08-20', 'Oil exports are zero', 'Said by the head of Iran’s own central bank.', has('bankChief')],
+      ['2026-09-30', 'A whole month with no crude shipped', 'The first in ship-tracking records that start in 2013.', has('noCrude')], ['2026-10-05', 'Foreign banks are warned directly', 'They can be cut off from U.S. banking.', acted.has('2026-10-05')], ['2026-11-30', 'One dollar costs about 3 million rials', 'More than twice the price of a year earlier. Prices in shops are up 86%.', has('rialNov') && has('pricesNov')]].filter(row => row[3]).forEach(([day, title, text]) => {
+      const count = Math.round(dayNumber(day) - start); const item = append(steps, 'li', count < 0 ? 'is-before' : ''); append(item, 'strong', 'pressure-day', count < 0 ? 'Before' : count ? `Day ${count}` : 'Start'); append(item, 'time', '', dayName(day)).dateTime = day; append(item, 'h5', '', title); append(item, 'p', '', text);
+    });
+    const care = append(section, 'aside', 'scope-note'); append(care, 'strong', '', 'What this does not prove'); append(care, 'p', '', 'Sanctions did not do this alone. The U.S. Navy also blockaded Iran’s ports from April 13, and again from July 14, and the war damaged the country. The record does not say how much each one did.');
+    pictureSources(section, context, [...facts.sources()]); section.append(EvidenceDrawer.create(context, { source_ids: [...new Set(actions.flatMap(action => asArray(action.source_ids)))] }, { localSources: localSourceMap(network) })); return section;
+  }
+
+  const StoryVisual = Object.freeze({ phaseBands, strikeLanes, facilityBoard, launchTally, launchCounts, outcomes, strikeOutcome, lossTiles, lossKind, runUp, wolReach, handoverStories, handoverBoard, openRecord, storyFrame, sanctionsAtWork, iranAndNeighbors, monthRuler, dayNumber, dayName, isDay, share });
+
+  // Where each country's name stands: inside the country, or beside a small one on its open side.
+  const COUNTRY_ANCHORS = {
+    Afghanistan: [66, 33.8], Bahrain: [50.55, 26.05, 'e'], Bangladesh: [90.2, 24], China: [98, 35.5], Djibouti: [42.6, 11.7, 'e'], Egypt: [29.6, 26.6], Eritrea: [38.2, 15.6], Iran: [54.3, 32.6], Iraq: [43.2, 33], Israel: [34.9, 31.6, 'w'],
+    Jordan: [36.7, 31], Kazakhstan: [67, 48], Kuwait: [47.7, 29.3, 'e'], Lebanon: [35.7, 33.9, 'w'], Nigeria: [8, 9.5], Oman: [56.6, 20.8], Pakistan: [67.5, 28.6], Qatar: [51.2, 25.3, 'e'], Russia: [45, 53], 'Saudi Arabia': [44.6, 24],
+    Somalia: [45.5, 4.500], Sudan: [30, 16], Syria: [38.6, 35.1], Turkey: [33.5, 39], Turkmenistan: [59, 39.4], 'United Arab Emirates': [54.3, 23.6], Yemen: [47.5, 15.7]
+  };
+  const countryAnchor = name => (COUNTRY_ANCHORS[name === 'Türkiye' ? 'Turkey' : name] || [null]).slice(0, 2);
+
+  function placeLabels(context, geography, contextLabels, involved) {
+    const documentObject = context.documentObject; const seen = new Set(); const rows = [];
+    const add = (label, lon, lat, priority, kind, side) => {
+      if (!label || seen.has(label) || !Number.isFinite(lat) || !Number.isFinite(lon) || rows.length >= 80) return; seen.add(label);
+      const node = element(documentObject, 'span', `guide-map-label guide-map-label--${kind}`); node.dataset.labelPriority = String(priority);
+      if (kind === 'country') sideCodes(label).slice(0, 1).forEach(code => { const flag = flagImage(documentObject, code); if (flag) node.append(flag); });
+      append(node, 'span', '', label); rows.push({ node, lon, lat, priority, kind, side });
+    };
+    const named = new Set(asArray(geography && geography.features).filter(feature => feature.properties.layer === 'regional_50m').map(feature => String(feature.properties.name)));
+    const main = new Set(['Iran', 'Iraq', 'Saudi Arabia', ...asArray(involved)]);
+    Object.entries(COUNTRY_ANCHORS).filter(([name]) => named.has(name)).sort((a, b) => main.has(b[0]) - main.has(a[0])).forEach(([name, [lon, lat, side]]) => add(name, lon, lat, main.has(name) ? involved ? 0 : 1 : 2, 'country', side));
+    asArray(geography && geography.metadata && geography.metadata.labels).forEach(row => {
+      const country = row.kind === 'country'; const own = country && COUNTRY_ANCHORS[String(row.label).split(' / ')[0]];
+      add(String(row.label || '').trim(), own ? own[0] : Number(row.lon), own ? own[1] : Number(row.lat), row.kind === 'water' ? involved ? 3 : 0 : 1, row.kind || 'place', own && own[2]);
+    });
+    asArray(contextLabels).forEach(row => add(String(row && row.label || '').trim(), Number(row && row.lon), Number(row && row.lat), Number(row && row.priority || 0), row && row.kind || 'place'));
+    return rows;
+  }
+
+  // Draws every marker once: one round badge, one icon. A base shows its state by color, with the same building icon on top.
+  function markerImages(map, documentObject, tone) {
+    const ink = { military: 'met', shipping: 'accent-blue', maritime: 'accent-blue', pipeline: 'series-3' };
+    ['military', 'shipping', 'facility', 'money', 'picture', 'maritime', 'pipeline', 'rail', 'state'].forEach(name => {
+      if (map.hasImage(name)) return;
+      const canvas = documentObject.createElement('canvas'); canvas.width = 56; canvas.height = 56; const ctx = canvas.getContext('2d'); ctx.scale(2, 2);
+      if (name !== 'state') { ctx.fillStyle = tone(ink[name] || 'text-secondary'); ctx.strokeStyle = tone('map-land'); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(14, 14, 12, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
+      ctx.translate(6.5, 6.5); ctx.scale(.625, .625); ctx.fillStyle = name === 'state' ? '#0c2830' : tone('surface-1'); ctx.fill(new (documentObject.defaultView || root).Path2D(ICONS[name === 'state' ? 'facility' : name]), 'evenodd');
+      map.addImage(name, ctx.getImageData(0, 0, 56, 56), { pixelRatio: 2 });
+    });
+  }
 
   // Shows as many place names as fit without covering each other. The most important go first.
   function placeNames(map, names, points) {
     const zoom = map.getZoom(); const { clientWidth: width = 0, clientHeight: height = 0 } = map.getContainer() || {};
     const budget = zoom < 3.2 ? (width <= 480 ? 4 : 7) : zoom < 5.2 ? (width <= 480 ? 9 : 18) : names.length;
     // The strait is what most of these maps are about, so its name is placed before any other.
-    const rank = row => /Strait of Hormuz/.test(row.node.textContent) ? -1 : row.priority;
+    const rank = row => row.priority < 3 && /Strait of Hormuz/.test(row.node.textContent) ? -1 : row.priority;
     const taken = []; const named = []; let count = 0;
-    const dots = points.map(point => map.project(point.geometry.coordinates)).map(at => [at.x - 8, at.y - 8, at.x + 8, at.y + 8]); taken.push(...countPlaces(map, points));
+    const dots = points.map(point => map.project(point.geometry.coordinates)).map(at => [at.x - 13, at.y - 13, at.x + 13, at.y + 13]); taken.push(...countPlaces(map, points));
     const hits = (box, others) => others.some(other => box[0] < other[2] && box[2] > other[0] && box[1] < other[3] && box[3] > other[1]);
     names.slice().sort((a, b) => rank(a) - rank(b)).forEach(row => {
       const eligible = (row.priority <= 2 || zoom >= 5.2) && (row.priority <= 0 || count < budget);
@@ -5792,10 +5940,11 @@ function applyVisualSweep(article, context) {
       if (row.node.hidden) return;
       const at = map.project(row.marker.getLngLat()); const w = row.node.offsetWidth / 2 + 3; const h = row.node.offsetHeight / 2 + 2;
       // A name may step aside a little to leave a marker or another name clear.
-      const places = [[0, 0], [0, -h - 6], [0, h + 6], [w + 8, 0], [-w - 8, 0], [0, -2 * h - 16], [0, 2 * h + 16], [w + 26, 0], [-w - 26, 0], [w, -h - 16], [-w, -h - 16], [w, h + 16], [-w, h + 16], [w + 40, -h - 24], [-w - 40, -h - 24]]
+      // A country's name never leaves its country: it stays on the anchor, or stands beside a small state on its open side.
+      const places = (row.kind === 'country' ? row.side ? [[row.side === 'e' ? w + 5 : -w - 5, 0], [row.side === 'e' ? w + 5 : -w - 5, h], [row.side === 'e' ? w + 5 : -w - 5, -h]] : [[0, 0], [0, -h - 6], [0, h + 6], [0, -2 * h], [0, 2 * h]] : [[0, 0], [0, -h - 6], [0, h + 6], [w + 8, 0], [-w - 8, 0], [0, -2 * h - 16], [0, 2 * h + 16], [w + 26, 0], [-w - 26, 0], [w, -h - 16], [-w, -h - 16], [w, h + 16], [-w, h + 16], [w + 40, -h - 24], [-w - 40, -h - 24]])
         .map(([dx, dy]) => ({ dx, dy, box: [at.x + dx - w, at.y + dy - h, at.x + dx + w, at.y + dy + h] }))
         .filter(({ box }) => box[0] >= 0 && box[1] >= 0 && box[2] <= width && box[3] <= height && !hits(box, taken));
-      const place = places.find(({ box }) => !hits(box, dots)) || places[0];
+      const place = places.find(({ box }) => !hits(box, dots)) || (row.kind === 'country' ? null : places[0]);
       row.node.hidden = !place;
       if (!place) return;
       row.marker.setOffset([place.dx, place.dy]);
@@ -5827,7 +5976,7 @@ function applyVisualSweep(article, context) {
   }
 
   function appendTextEquivalent(section, context, records, routes, ia, relatedRecords, imagery, recordTitle) {
-    const equivalent = append(section, 'details');
+    const equivalent = append(section, 'details', 'visualization-text-equivalent');
     equivalent.dataset.phase5MapEquivalent = 'locations';
     equivalent.dataset.phase6MapEquivalent = 'geography';
     const mapped = [];
@@ -5835,7 +5984,7 @@ function applyVisualSweep(article, context) {
       const point = ia.MapView.pointFromRecord(record, context.services.locationResolver, asArray(relatedRecords));
       if (point && Number.isFinite(Number(point.lat)) && Number.isFinite(Number(point.lon))) mapped.push({ record, point });
     });
-    append(equivalent, 'summary', '', `Text equivalent for this map (${mapped.length} locations)`);
+    append(equivalent, 'summary', '', `Text equivalent for this map (${mapped.length || !asArray(routes).length ? `${mapped.length} locations` : `${asArray(routes).length} routes`})`);
     const list = append(equivalent, 'ul');
     mapped.forEach(item => append(list, 'li', '', `${String(item.point.label || recordTitle(item.record))} · ${String(item.point.precision || 'recorded location')} · ${recordTitle(item.record)}`));
     asArray(routes).forEach(route => {
@@ -5872,7 +6021,7 @@ function applyVisualSweep(article, context) {
     return [date, kind, place && /^[A-Z0-9-]+$/.test(title) ? place : named].filter(Boolean).join(' · ');
   }
 
-  const VisualAid = Object.freeze({ appendChartEquivalent, appendTextEquivalent, imageryControlLabel, isDay, isMonth, monthName, dayName, shown, calendar, createLegend, placeNames });
+  const VisualAid = Object.freeze({ appendChartEquivalent, appendTextEquivalent, imageryControlLabel, isDay, isMonth, monthName, dayName, shown, calendar, createLegend, placeNames, placeLabels, countryAnchor, markerImages, sideTag });
 
   function foldText(value) {
     return String(value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '');

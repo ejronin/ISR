@@ -231,7 +231,7 @@
     return new capability.maplibregl.Map({
       container, maxZoom, style: waterStyle(),
       attributionControl: false, scrollZoom: false, dragRotate: false, touchPitch: false, pitchWithRotate: false, renderWorldCopies: false,
-      fadeDuration: reducedMotion(context.windowObject || root) ? 0 : 180
+      maxBounds: [[-90, -5], [110, 65]], fadeDuration: reducedMotion(context.windowObject || root) ? 0 : 180
     });
   }
 
@@ -455,7 +455,7 @@
     return 'military';
   }
 
-  function pointsGeoJSON(records, ia, context, relatedRecords, excludedRecords) {
+  function pointsGeoJSON(records, ia, context, relatedRecords, excludedRecords, kind) {
     const features = [];
     asArray(records).forEach((record, index) => {
       if (excludedRecords && excludedRecords.has(record)) return;
@@ -468,7 +468,7 @@
         properties: {
           recordIndex: index,
           title: recordTitle(record),
-          kind: pointKind(record),
+          kind: kind || pointKind(record),
           operationalStatus: String(record && record._visualOperationalStatus || '')
         }
       });
@@ -515,56 +515,10 @@
     return { type: 'FeatureCollection', features };
   }
 
-  function geometryCenter(feature) {
-    const coordinates = [];
-    const walk = value => {
-      if (!Array.isArray(value)) return;
-      if (value.length >= 2 && Number.isFinite(Number(value[0])) && Number.isFinite(Number(value[1]))) {
-        coordinates.push([Number(value[0]), Number(value[1])]);
-        return;
-      }
-      value.forEach(walk);
-    };
-    walk(feature && feature.geometry && feature.geometry.coordinates);
-    if (!coordinates.length) return null;
-    const lons = coordinates.map(value => value[0]);
-    const lats = coordinates.map(value => value[1]);
-    return [(Math.min(...lons) + Math.max(...lons)) / 2, (Math.min(...lats) + Math.max(...lats)) / 2];
-  }
-
-  function addProgressiveLabels(map, maplibregl, documentObject, geography, contextLabels, points) {
-    const candidates = [];
-    const seen = new Set();
-    asArray(geography && geography.features)
-      .filter(feature => feature && feature.properties && feature.properties.layer === 'regional_50m')
-      .forEach(feature => {
-        const label = String(feature.properties.name || '').trim();
-        if (!label || seen.has(label)) return;
-        const center = geometryCenter(feature);
-        if (!center) return;
-        seen.add(label);
-        candidates.push({ label, lon: center[0], lat: center[1], priority: 2, kind: 'country' });
-      });
-    asArray(geography && geography.metadata && geography.metadata.labels).forEach(row => {
-      const label = String(row && row.label || '').trim();
-      const lat = Number(row && row.lat); const lon = Number(row && row.lon);
-      if (!label || seen.has(label) || !Number.isFinite(lat) || !Number.isFinite(lon)) return;
-      seen.add(label);
-      candidates.push({ label, lat, lon, priority: row.kind === 'water' ? 0 : Number(row.priority ?? 1), kind: row.kind || 'place' });
-    });
-    asArray(contextLabels).forEach(row => {
-      const label = String(row && row.label || '').trim();
-      const lat = Number(row && row.lat); const lon = Number(row && row.lon);
-      if (!label || seen.has(label) || !Number.isFinite(lat) || !Number.isFinite(lon)) return;
-      seen.add(label);
-      candidates.push({ label, lat, lon, priority: Number(row.priority || 0), kind: row.kind || 'place' });
-    });
-    const markers = candidates.slice(0, 80).map(row => {
-      const node = element(documentObject, 'span', `guide-map-label guide-map-label--${row.kind}`, row.label);
-      node.dataset.labelPriority = String(row.priority);
-      const marker = new maplibregl.Marker({ element: node, anchor: 'center' }).setLngLat([row.lon, row.lat]).addTo(map);
-      return { marker, node, priority: row.priority };
-    });
+  function addProgressiveLabels(map, maplibregl, context, geography, contextLabels, points, involved) {
+    const markers = aid().placeLabels(context, geography, contextLabels, involved).map(row => ({
+      ...row, marker: new maplibregl.Marker({ element: row.node, anchor: 'center' }).setLngLat([row.lon, row.lat]).addTo(map)
+    }));
     const update = () => aid().placeNames(map, markers, asArray(points));
     update();
     map.on('move', update);
@@ -572,36 +526,7 @@
     return markers;
   }
 
-  function addMarkerImages(map, documentObject) {
-    const definitions = {
-      military: { shape: 'diamond', fill: tone('met') },
-      shipping: { shape: 'circle', fill: tone('accent-blue') },
-      facility: { shape: 'square', fill: tone('border-strong') }
-    };
-    Object.entries(definitions).forEach(([name, definition]) => {
-      if (map.hasImage(name)) return;
-      const canvas = documentObject.createElement('canvas');
-      canvas.width = 56; canvas.height = 56;
-      const ctx = canvas.getContext('2d');
-      ctx.scale(2, 2);
-      ctx.clearRect(0, 0, 28, 28);
-      ctx.fillStyle = definition.fill;
-      ctx.strokeStyle = tone('map-water');
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      if (definition.shape === 'circle') ctx.arc(14, 14, 7, 0, Math.PI * 2);
-      else if (definition.shape === 'diamond') { ctx.moveTo(14, 5); ctx.lineTo(23, 14); ctx.lineTo(14, 23); ctx.lineTo(5, 14); ctx.closePath(); }
-      else { ctx.rect(6, 6, 16, 16); }
-      ctx.fill(); ctx.stroke();
-      map.addImage(name, ctx.getImageData(0, 0, 56, 56), { pixelRatio: 2 });
-    });
-  }
-
   function addReferenceLayers(map, geography) {
-    // Past the edge of the reference drawing the map is blank ground, never open sea.
-    const [[west, south], [east, north]] = featureCoordinateBounds(asArray(geography && geography.features)) || [[-180, -85], [180, 85]];
-    const ring = (w, s, e, n) => [[w, s], [e, s], [e, n], [w, n], [w, s]];
-    map.addSource('guide-reference-edge', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [ring(-180, -85, 180, 85), ring(west, south, east, north)] } } });
     const add = (type, paint) => [['context', 'western_context_110m', 0, 3.8], ['regional', 'regional_50m', 0, 6.2], ['hormuz', 'hormuz_10m', 5, 24]]
       .forEach(([scale, layerName, minzoom, maxzoom]) => map.addLayer({
         id: `guide-${type === 'fill' ? 'land' : 'boundary'}-${scale}`, type, source: 'guide-reference', minzoom, maxzoom,
@@ -609,7 +534,6 @@
       }));
     add('fill', { 'fill-color': tone('map-land'), 'fill-opacity': 1 });
     add('line', { 'line-color': tone('border-strong'), 'line-width': 0.7, 'line-opacity': 0.62 });
-    map.addLayer({ id: 'guide-reference-edge', type: 'fill', source: 'guide-reference-edge', paint: { 'fill-color': tone('canvas') } });
   }
 
   function addRouteLayers(map) {
@@ -641,14 +565,7 @@
     });
     map.addLayer({
       id: 'guide-route-flow', type: 'symbol', source: 'guide-routes',
-      layout: {
-        'symbol-placement': 'line-center',
-        'text-field': ['match', ['get', 'mode'], 'maritime', '›', 'pipeline', '◆', 'rail', 'Ⅱ', ''],
-        'text-size': 18,
-        'text-allow-overlap': false,
-        'text-rotation-alignment': 'map'
-      },
-      paint: { 'text-color': tone('text-primary'), 'text-halo-color': tone('map-water'), 'text-halo-width': 1.2 }
+      layout: { 'symbol-placement': 'line-center', 'icon-image': ['get', 'mode'], 'icon-rotation-alignment': 'viewport', 'icon-allow-overlap': true }
     });
   }
 
@@ -658,25 +575,10 @@
       type: 'circle',
       source: 'guide-points',
       filter: ['!=', ['get', 'operationalStatus'], ''],
+      layout: { 'circle-sort-key': ['match', ['get', 'operationalStatus'], 'RED', 1, 0] },
       paint: {
-        'circle-radius': ['match', ['get', 'operationalStatus'],
-          'RED', 7,
-          'YELLOW', 12,
-          'BLUE', 9,
-          'GREEN', 9,
-          'PRESUMED_OPERABLE', 9,
-          'PREWAR_DRAWDOWN', 9,
-          9
-        ],
-        'circle-color': ['match', ['get', 'operationalStatus'],
-          'RED', '#d94b4b',
-          'YELLOW', '#e3bf4f',
-          'BLUE', '#4f9ed8',
-          'GREEN', '#56a86c',
-          'PRESUMED_OPERABLE', '#6bb5a9',
-          'PREWAR_DRAWDOWN', '#9c78d3',
-          '#7d8993'
-        ],
+        'circle-radius': ['match', ['get', 'operationalStatus'], 'RED', 10, 'YELLOW', 12, 11],
+        'circle-color': ['match', ['get', 'operationalStatus'], ...['RED', 'YELLOW', 'BLUE', 'GREEN', 'PRESUMED_OPERABLE', 'PREWAR_DRAWDOWN'].flatMap(state => [state, tone(`state-${state.toLowerCase().replace('_', '-')}`)]), tone('border-strong')],
         'circle-stroke-color': tone('map-water'),
         'circle-stroke-width': 2,
         'circle-opacity': 0.96
@@ -685,11 +587,11 @@
     map.addLayer({
       id: 'guide-point-ring', type: 'circle', source: 'guide-points',
       filter: ['==', ['get', 'recordIndex'], -1],
-      paint: { 'circle-radius': 14, 'circle-color': tone('note'), 'circle-stroke-color': tone('text-primary'), 'circle-stroke-width': 2.5, 'circle-opacity': 1 }
+      paint: { 'circle-radius': 17, 'circle-color': tone('note'), 'circle-stroke-color': tone('text-primary'), 'circle-stroke-width': 2.5, 'circle-opacity': 1 }
     });
     map.addLayer({
       id: 'guide-points', type: 'symbol', source: 'guide-points',
-      layout: { 'icon-image': ['get', 'kind'], 'icon-size': 0.72, 'icon-allow-overlap': false }
+      layout: { 'icon-image': ['case', ['!=', ['get', 'operationalStatus'], ''], 'state', ['get', 'kind']], 'icon-allow-overlap': false }
     });
   }
 
@@ -830,11 +732,11 @@
     nav.setAttribute('aria-label', 'Map scope');
     const labels = { theater: 'Whole region', gulf: 'The Gulf', hormuz: 'Hormuz' };
     const buttons = new Map();
-    const activate = mode => {
+    const activate = (mode, still) => {
       buttons.forEach((button, key) => button.setAttribute('aria-pressed', String(key === mode)));
       const bounds = mode === 'theater' ? theaterBounds : CAMERA_PRESETS[mode];
       if (!bounds) return;
-      map.fitBounds(bounds, { padding: mode === 'hormuz' ? 36 : 48, duration: reducedMotion(windowObject) ? 0 : 520 });
+      map.fitBounds(bounds, { padding: mode === 'hormuz' ? 36 : 48, duration: still || reducedMotion(windowObject) ? 0 : 520 });
     };
     requested.forEach(mode => {
       if (!labels[mode]) return;
@@ -844,6 +746,7 @@
       button.addEventListener('click', () => activate(mode));
       buttons.set(mode, button);
     });
+    activate(requested[0], true);
   }
 
   function renderFallback(section, context, options, ia, error) {
@@ -903,7 +806,7 @@
       return true;
     };
     section.dataset.mapSelectableRecords = String(recordIndexByKey.size);
-    const points = pointsGeoJSON(records, ia, context, relatedRecords, overlayRecords);
+    const points = pointsGeoJSON(records, ia, context, relatedRecords, overlayRecords, options && (options.pointKind || options.imagery && 'picture'));
     const routeData = routesGeoJSON(routes, ia);
     aid().createLegend(section, asArray(routes), points.features);
     const geography = root.ATLAS_REFERENCE_GEOGRAPHY;
@@ -956,10 +859,11 @@
           map.addSource('guide-routes', { type: 'geojson', data: routeData.collection });
           map.addSource('guide-points', { type: 'geojson', data: points });
           addReferenceLayers(map, geography);
+          aid().markerImages(map, documentObject, tone);
           if (routeData.collection.features.length) addRouteLayers(map);
           if (imagery.length) addImageryLayers(map, imagery);
-          if (points.features.length) { addMarkerImages(map, documentObject); addPointLayers(map); }
-          section._atlasMapLibreLabels = addProgressiveLabels(map, capability.maplibregl, documentObject, geography, options && options.contextLabels, points.features);
+          if (points.features.length) addPointLayers(map);
+          section._atlasMapLibreLabels = addProgressiveLabels(map, capability.maplibregl, context, geography, options && options.contextLabels, points.features);
 
           map.fitBounds(theaterBounds, { padding: 48, duration: 0 });
           createCameraControls(section, map, theaterBounds, context.windowObject || root, options && options.cameraModes);
@@ -1085,8 +989,8 @@
       const fromRow = byName.get(normalizedGeographyName(relationship && relationship.from));
       const toRow = byName.get(normalizedGeographyName(relationship && relationship.to));
       if (!fromRow || !toRow) return;
-      const from = geometryCenter(fromRow.feature);
-      const to = geometryCenter(toRow.feature);
+      const from = aid().countryAnchor(fromRow.region.name);
+      const to = aid().countryAnchor(toRow.region.name);
       if (!from || !to) return;
       const recordIndex = accepted.length;
       accepted.push(relationship);
@@ -1234,6 +1138,7 @@
             });
           }
 
+          addProgressiveLabels(map, capability.maplibregl, context, geography, [], [], resolved.map(row => String(row.region.name)));
           const bounds = featureCoordinateBounds(resolved.map(row => row.feature));
           if (bounds) {
             section.dataset.mapBounds = JSON.stringify([[bounds[0][1], bounds[0][0]], [bounds[1][1], bounds[1][0]]]);

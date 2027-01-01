@@ -73,3 +73,13 @@ The one place the Guide sneers. The owner asked for "a sarcastic joke backed by 
 A joke uses only what its cited incident records, and mocks the claim or the count, never a person's body, family, faith or origin. A new winner needs a line in `AWARD_JABS` with the incident it rests on; without one the award shows the count alone. Its trophy is a line in `AWARD_PROPS` and a picture in the `AWARD_ART` block. To model a prop, add it to `prototypes/site-r3/trophy/trophy.py`, render it with Blender, and let `pack.py` write the block. The release has a fixed file list, so the pictures live inside `js/public-ia.js`.
 
 The flies, and the trophy that spins when pressed, are the only decorative motion on the site. They stop when the device asks for less motion.
+
+## Maps, icons, flags, money and sides
+
+One way to do each of these, everywhere. Extend the shared part instead of drawing a new one.
+
+- **Maps.** Every map uses the same land, the same label type and the same opening logic (the first marked view button is the view you see). Country names come from `COUNTRY_ANCHORS` in `js/public-ia.js`, with the flag before the name. A name stays in its country, or beside a small one on its open side. If it does not fit, it is hidden, never moved into a neighbor.
+- **Icons.** `ICONS` is the only icon set. Markers, keys, route strips and charts draw from it. A marker is one round badge with one icon. A base keeps the building icon and shows its state by color.
+- **Sides.** `sideTag` names a side: flag, then name. Use it in every ledger and column. Civilian shipping has the ship icon. A side the record does not classify has no flag, and a group of states has no single flag.
+- **Money and oil.** `readableUnits` writes "$104.28 a barrel", "$80 million" and "534,000 barrels a day" at display time. Forecast changes are "points". The data is not changed, and words inside quotation marks stay as they were said.
+- **Iran's economy.** Down always means worse for Iran. Each bar is measured against that country's own starting point. Say where Iran is not the worst hit (growth forecasts), and say that the record does not split the effect of sanctions from the blockade and the war. Figures in `PRESSURE_FACTS` are drawn only while the cited record still contains them.

@@ -4710,7 +4710,7 @@ a:hover { color: inherit; text-decoration-thickness: 2px; }
 .map-key.map-key--pipeline { border-top: 4px dashed var(--series-3); }
 .map-key.map-key--rail { border-top: 4px dotted var(--text-secondary); }
 [class*="map-key--state-"] { width: 1rem; height: 1rem; border-radius: 50%; }
-.map-key--state-red { background: #d94b4b; } .map-key--state-yellow { background: #e3bf4f; } .map-key--state-blue { background: #4f9ed8; } .map-key--state-green { background: #56a86c; } .map-key--state-presumed-operable { background: #6bb5a9; } .map-key--state-prewar-drawdown { background: #9c78d3; }
+
 .map-caveat, .map-mode-boundary { color: var(--text-secondary); font-size: 1rem; }
 .visualization-layer-controls, .visualization-toggle { font-size: 1rem; }
 .visualization-toggle { min-height: 2.75rem; }
@@ -5141,3 +5141,56 @@ a:hover { color: inherit; text-decoration-thickness: 2px; }
 .public-page .plain-number-list { gap: var(--space-4); } .public-page .plain-number-list > li::before { border: 2px solid var(--border-strong); border-radius: 0; background: var(--canvas); color: var(--text-primary); font-weight: 600; } .public-page .plain-number-list > li > span { font-size: 1rem; line-height: 1.5; }
 .public-page .record-meta, .public-page .record-card > .record-status { color: var(--text-secondary); font-size: .9375rem; }
 .public-page select { min-height: 2.75rem; font-size: 1rem; }
+
+/* One look for maps, icons, sides and the economy pictures. */
+:root { --state-red: #d94b4b; --state-yellow: #e3bf4f; --state-blue: #4f9ed8; --state-green: #56a86c; --state-presumed-operable: #6bb5a9; --state-prewar-drawdown: #9c78d3; }
+.guide-icon { flex: none; width: 1.25em; height: 1.25em; fill: currentColor; vertical-align: -.25em; }
+.side-tag { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; } .side-tag .actor-flag { flex: none; margin: 0; } p.side-tag, h4.side-tag { display: flex; }
+.public-page .actor-flag { width: 24px; height: 18px; object-fit: cover; }
+.guide-map-label { font-family: var(--gothic); }
+.guide-map-label--country { display: inline-flex; align-items: center; gap: .35rem; max-width: 10.5rem; } .guide-map-label--country[hidden] { display: none; }
+.guide-map-label .actor-flag { flex: none; width: 20px; height: 15px; margin: 0; object-fit: cover; }
+.map-key:is(.map-key--military, .map-key--shipping, .map-key--facility, .map-key--money, .map-key--picture, .map-key--maritime, .map-key--pipeline, .map-key--rail, [class*="map-key--state-"]) { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border: 0; border-radius: 50%; background: var(--text-secondary); color: var(--surface-1); transform: none; }
+.map-key .guide-icon { width: 1rem; height: 1rem; vertical-align: 0; }
+.map-key.map-key--military { background: var(--met); } .map-key:is(.map-key--shipping, .map-key--maritime) { background: var(--accent-blue); } .map-key.map-key--pipeline { background: var(--series-3); }
+.map-key[class*="map-key--state-"] { color: #0c2830; }
+.map-key.map-key--state-red { background: var(--state-red); } .map-key.map-key--state-yellow { background: var(--state-yellow); } .map-key.map-key--state-blue { background: var(--state-blue); } .map-key.map-key--state-green { background: var(--state-green); } .map-key.map-key--state-presumed-operable { background: var(--state-presumed-operable); } .map-key.map-key--state-prewar-drawdown { background: var(--state-prewar-drawdown); }
+.story-route > header { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem; } .story-route p { margin: 0; } .route-who { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin-left: auto !important; } .route-state { max-width: 46rem; }
+.story-route li strong { display: block; font-weight: 600; } .story-route li .side-tag { margin-top: .25rem; color: var(--text-secondary); font-size: .9375rem; } .story-route li .side-tag.is-repeat { display: none; }
+
+.year-squeeze { fill: var(--record-wash); } .year-below { fill: var(--surface-3); opacity: .45; } .year-title { fill: var(--text-primary); font: 700 22px var(--gothic); } .year-note, .year-month { fill: var(--text-secondary); font: 400 16.5px var(--gothic); } .year-month { font-size: 18px; }
+.year-value { fill: var(--text-primary); font: 700 20px var(--gothic); paint-order: stroke; stroke: var(--canvas); stroke-width: 5px; } .year-latest { fill: var(--text-primary); font: 700 28px var(--gothic); }
+.year-gap { stroke: var(--border-strong); stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; } .year-open { fill: var(--canvas); stroke: var(--text-primary); stroke-width: 3; } .year-blockade { stroke: var(--text-primary); stroke-width: 5; }
+.economic-line { stroke: var(--border-strong); stroke-width: 2; } .economic-line.iran { stroke: var(--text-primary); stroke-width: 5; } .economic-line.iran.scenario { stroke-width: 3; } .economic-point { fill: var(--border-strong); stroke: var(--canvas); } .economic-point.iran { fill: var(--text-primary); }
+.economic-label-leader { stroke: var(--border-strong); } .economic-start-label, .economic-end-label { fill: var(--text-primary); } .economic-legend.gap::before { height: 0; border-top: 2px dotted var(--border-strong); background: none; }
+.economic-series-key .side-tag { display: inline-flex; } @media (min-width: 48rem) { .economic-series-key { display: none; } }
+.year-why { margin-block: var(--space-4); }
+.neighbor-part { display: grid; gap: .4rem; padding-top: var(--space-4); border-top: 1px solid var(--border-subtle); } .neighbor-part > * { margin: 0; } .neighbor-part h4 { display: flex; align-items: center; gap: .6rem; }
+.neighbor-part li { display: grid; grid-template-columns: 15rem minmax(6rem, 1fr) minmax(0, 22rem); align-items: center; gap: .25rem 1.25rem; padding-block: .45rem; } .neighbor-part li.is-iran { font-weight: 700; }
+.neighbor-track { height: 1.5rem; border: 1px solid var(--border-strong); } .neighbor-track i { display: block; height: 100%; background: var(--border-strong); } .is-iran .neighbor-track { border: 2px solid var(--text-primary); } .is-iran .neighbor-track i { background: var(--met); }
+.neighbor-say strong { display: block; } .neighbor-say small { color: var(--text-secondary); font-size: .9375rem; font-weight: 400; }
+.detour-heads, .detours li { display: grid; grid-template-columns: 15rem repeat(2, minmax(0, 1fr)); gap: .25rem 2rem; align-items: center; } .detour-heads { padding-bottom: .5rem; border-bottom: 3px solid var(--text-primary); } .detour-heads p { margin: 0; } .detour-heads strong { display: block; font-size: 1.25rem; } .detour-heads span { color: var(--text-secondary); }
+.detours li { padding-block: .7rem; border-bottom: 1px solid var(--border-subtle); } .detour-name { display: flex; align-items: center; gap: .6rem; margin: 0; }
+.detour { display: grid; grid-template-columns: minmax(3rem, 1fr) 7rem; gap: .1rem .9rem; align-items: center; } .detour span { grid-column: 1 / -1; color: var(--text-secondary); font-size: .9375rem; }
+.detour i { position: relative; display: block; height: 0; border-top: 6px solid var(--accent-blue); } .detour i::after { content: ""; position: absolute; top: -12px; right: -2px; border: 9px solid transparent; border-right: 0; border-left: 13px solid var(--accent-blue); }
+.detour:is(.is-hit, .is-shut) i::after { top: -19px; right: 50%; width: 8px; height: 32px; border: 0; background: var(--text-primary); } .detour.is-shut i { border-top-color: transparent; background: linear-gradient(90deg, var(--accent-blue) 50%, transparent 50%) 0 -6px / 100% 6px no-repeat border-box; }
+.detour.is-hit i { border-top-style: dashed; }
+.year-boxes { display: flex; gap: 2px; } .year-boxes i { flex: 1 1 0; height: 2.25rem; background: var(--accent-blue); opacity: .55; } .year-boxes i.is-now { background: var(--note); opacity: 1; outline: 2px solid var(--text-primary); } .year-ends { display: flex; justify-content: space-between; color: var(--text-secondary); } .year-ends strong { color: var(--text-primary); } .year-point { font-size: 1.25rem; }
+.pressure-steps { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 6px solid var(--text-primary); } .pressure-steps li { position: relative; display: grid; align-content: start; gap: .2rem; padding: 1rem .9rem 0 0; } .pressure-steps li::before { content: ""; position: absolute; top: -14px; left: 0; width: 1.1rem; height: 1.1rem; border: 4px solid var(--text-primary); border-radius: 50%; background: var(--note); box-sizing: content-box; } .pressure-steps li.is-before::before { background: var(--canvas); }
+.pressure-day { font-size: 1.75rem; line-height: 1.1; } .pressure-steps time { color: var(--text-secondary); } .pressure-steps :is(h5, p) { margin: 0; } .pressure-steps h5 { font-size: 1.0625rem; }
+@media (max-width: 64rem) { .pressure-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 2rem; } .pressure-steps li { border-top: 0; } }
+@media (max-width: 47.99rem) {
+  .route-who { margin-left: 0 !important; } .neighbor-part li { grid-template-columns: minmax(0, 1fr); } .economic-year-svg { min-width: 62rem; }
+  .detour-heads { display: none; } .detours li { grid-template-columns: minmax(0, 1fr); } .detour::before { content: attr(data-era); grid-column: 1 / -1; font-weight: 600; }
+  .pressure-steps { grid-template-columns: minmax(0, 1fr); border-top: 0; border-left: 6px solid var(--text-primary); margin-left: .6rem; row-gap: 0; } .pressure-steps li { padding: 0 0 1.5rem 1.6rem; } .pressure-steps li::before { top: .2rem; left: -1.05rem; }
+  .year-boxes { gap: 1px; }
+}
+.detour.is-shut i { background: none; } .detour.is-shut i::before { content: ""; position: absolute; top: -6px; left: 0; width: 50%; height: 6px; background: var(--accent-blue); }
+.loss-estimate .side-tag { align-items: flex-start; flex-wrap: nowrap; } .loss-estimate .actor-flag { margin-top: .2rem; }
+.drift-who { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; color: var(--text-secondary); }
+.market-futures-row { display: grid; grid-template-columns: minmax(12rem, 18rem) minmax(0, 1fr); align-items: center; gap: .5rem 1.25rem; padding-block: .4rem; } .market-futures-meter { appearance: none; width: 100%; height: 1.25rem; border: 1px solid var(--border-strong); background: none; }
+.market-futures-meter::-webkit-meter-inner-element { display: block; height: 100%; } .market-futures-meter::-webkit-meter-bar { height: 100%; border: 0; border-radius: 0; background: none; } .market-futures-meter::-webkit-meter-optimum-value, .market-futures-meter::-webkit-meter-suboptimum-value, .market-futures-meter::-webkit-meter-even-less-good-value { border-radius: 0; background: var(--accent-blue); } .market-futures-meter::-moz-meter-bar { border-radius: 0; background: var(--accent-blue); }
+@media (max-width: 47.99rem) { .market-futures-row { grid-template-columns: minmax(0, 1fr); } }
+.card-kicker.side-tag { flex-wrap: nowrap; align-items: flex-start; } .card-kicker.side-tag .actor-flag { margin-top: .15rem; }
+.economic-sanction-line { stroke: var(--accent-blue); } .economic-legend.sanctions::before { border-color: var(--accent-blue); background: var(--accent-blue); }
+.year-line { fill: none; stroke: var(--text-primary); stroke-width: 5; } .year-line.is-ahead { stroke-width: 3; stroke-dasharray: 10 8; opacity: .58; }

@@ -657,7 +657,7 @@ async function route(cdp, hash, key) {
     assert(economyVisual.snapshotPoints >= economyVisual.economies * 2, 'economy chart lost recorded start/end snapshot points');
     assert.equal(economyVisual.seriesKeyItems, economyVisual.economies, 'economy series key does not identify every plotted economy');
     assert.match(economyVisual.seriesKeyText, /→/, 'economy key does not show start-to-current direction');
-    assert.match(economyVisual.seriesKeyText, /pp/, 'economy key does not show the forecast change');
+    assert.match(economyVisual.seriesKeyText, /points/, 'economy key does not show the forecast change');
     assert.equal(economyVisual.tableRows, economyVisual.economies);
     assert.equal(economyVisual.scenarioLines, economyVisual.economies, 'economy no-change scenario is missing a future segment for one or more economies');
     assert(economyVisual.sanctions >= 1, 'economy timeline has no accepted sanctions markers');

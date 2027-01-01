@@ -654,6 +654,15 @@
     return null;
   }
 
+  // The flag of the state that a speaker belongs to, or nothing when the record does not say.
+  const actorFlags = new Map();
+  function actorFlag(context, record) {
+    const actorText = cleanPublicText(record && record.actor); const service = context.services.actorIdentity;
+    const key = `${actorText}|${sourceIdsFrom(record).join()}`; if (!actorFlags.has(key)) actorFlags.set(key, ledgerActorMatch(actorText, context, record));
+    const matched = actorFlags.get(key); if (!matched || !service || typeof service.create !== 'function') return null;
+    const flag = service.create(context.documentObject, matched.actor_id || matched.canonical_name).querySelector('.actor-flag'); if (flag) flag.dataset.side = cleanPublicText(matched.parent_state || matched.canonical_name); return flag;
+  }
+
   function appendLedgerActorKicker(host, context, record, includeDate = true) {
     const documentObject = host.ownerDocument;
     const kicker = append(host, 'p', 'card-kicker reader-actor-kicker');
@@ -747,6 +756,8 @@
       const words = append(summary, 'span', 'drift-story-words'); append(words, 'strong', '', cleanPublicText(row.chain.public_title || row.chain.title || row.chain.reader_title || row.statements[0].claim));
       const off = row.statements.filter(item => item.step > 0).length; const on = row.statements.filter(item => item.step === 0).length; const open = row.statements.length - on - off;
       append(words, 'span', '', [on && `${on} match${on === 1 ? 'es' : ''} the evidence`, off && `${off} depart${off === 1 ? 's' : ''} from it`, open && `${open} not settled`].filter(Boolean).join(', '));
+      const who = append(words, 'span', 'drift-who'); const shown = new Set();
+      row.statements.forEach(item => { const flag = item.record.actor_role !== 'CORRECTOR' && actorFlag(context, item.record); if (flag && !shown.has(flag.getAttribute('src'))) { if (!shown.size) append(who, 'span', '', 'Said by'); shown.add(flag.getAttribute('src')); const side = append(who, 'span', 'side-tag'); side.append(flag); append(side, 'span', '', flag.dataset.side); } }); if (!shown.size) who.remove();
       driftTrace(summary, row.statements);
       let filled = false; const fill = () => {
         if (filled) return; filled = true;
@@ -755,7 +766,7 @@
         row.statements.forEach(item => {
           const step = append(steps, 'li', `drift-step is-${item.step === null ? 'open' : item.step === 0 ? 'true' : 'off'}`);
           const date = append(step, 'p', 'drift-when'); if (item.when && item.when.exact) append(date, 'time', '', story.dayName(item.when.day)).dateTime = item.when.day; else append(date, 'span', '', item.when ? 'Day not recorded' : 'No date'); append(date, 'strong', '', item.finding.label);
-          const said = append(step, 'div', 'drift-said'); append(said, 'span', 'drift-tag', item.record.actor_role === 'CORRECTOR' ? 'Correction' : 'Said'); append(said, 'p', '', item.claim); append(said, 'small', '', item.actor);
+          const said = append(step, 'div', 'drift-said'); append(said, 'span', 'drift-tag', item.record.actor_role === 'CORRECTOR' ? 'Correction' : 'Said'); append(said, 'p', '', item.claim); const speaker = append(said, 'small', 'side-tag'); const flag = actorFlag(context, item.record); if (flag) speaker.append(flag); append(speaker, 'span', '', item.actor);
           const shows = append(step, 'div', 'drift-shows'); append(shows, 'span', 'drift-tag', 'Evidence'); const facts = howWeKnow(item.record, item.finding).filter(value => value.toLowerCase() !== item.claim.toLowerCase()).slice(0, 2);
           if (facts.length) facts.forEach(value => append(shows, 'p', '', value)); else append(shows, 'p', '', 'The record gives a finding and no further explanation.');
           addDeferredEvidence(shows, context, [item.record], 'Sources');

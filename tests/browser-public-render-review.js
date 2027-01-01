@@ -482,7 +482,7 @@ async function captureElement(cdp, selector, filename, maxHeight = 1400) {
             })) };
           })()`);
           assert.equal(parity.count, 7, 'forecast revisions must contain seven accepted economies');
-          assert(parity.revisions.every(r => r.labelled && r.text?.includes('%') && r.delta?.includes(' pp')), 'every forecast revision needs sources, units and accessible text');
+          assert(parity.revisions.every(r => r.labelled && r.text?.includes('%') && r.delta?.includes(' points')), 'every forecast revision needs sources, units and accessible text');
         }
         if (focus.label === 'economy-forecast-revisions') {
           const sourceLayout = await cdp.eval(`(() => {

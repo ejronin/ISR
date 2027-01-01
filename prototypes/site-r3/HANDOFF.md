@@ -149,3 +149,20 @@ Review page with pictures: https://claude.ai/artifact/TXhm5U5rwMeAe4tvbEchr3
 - On phones the day buttons in the timeline are narrower than 24 pixels. The date fields beside them do the same job.
 - Campaigns & Strikes repeats seven element identifiers, as the merged site does.
 - Chromium only. No screen reader, Firefox, Safari or real readers.
+
+## One style everywhere, and clearer sanctions pictures
+
+The owner approved the previous round and asked for this in words: "all maps use the same type and the iconography, text and label spacing, national flags, currency, clear identification of sides in record ledgers", better charts for the economy page, and a picture of how secondary sanctions work compared with 47 years of direct ones. The rules are in `docs/ART_DIRECTION.md` under "Maps, icons, flags, money and sides".
+
+| Part | Was | Now |
+| --- | --- | --- |
+| Country names on maps | A second typeface, placed from the middle of a bounding box, some in the wrong country | One label type with flags, placed by hand once in `COUNTRY_ANCHORS`. Hidden when they do not fit |
+| Actor and diplomacy maps | No names at all | The same names and flags as every other map |
+| Map markers | Squares, diamonds and letters | One icon set, shared by maps, keys, routes and charts |
+| Sides in ledgers | Text only in losses, launches, strikes, claim checks and the Web of Lies | Flag and name |
+| "USD 104.28/bbl", "534k bpd" | Mixed notations | "$104.28 a barrel", "534,000 barrels a day", at display time only |
+| 2026 economic snapshot | Seven similar lines | "Iran's year, month by month": growth, oil to China, buying power and the rial on one calendar, with sanctions steps and the blockade under them, then Iran against its neighbors one measure at a time |
+| Economic exposure and transport alternatives | Unnamed lines | "Ways around the strait": flags at each stop and one plain sentence on whether the route works |
+| Secondary sanctions | Legal definitions | "How 47 years of sanctions differ from five months of these", with its limits stated |
+
+Exceptions to know: on growth forecasts alone Qatar, Kuwait and Bahrain were hit harder than Iran, and the page says so. The record does not separate the effect of sanctions from the naval blockade and the war, and the page says so. The economy page now also reads `analysis.sanctions_network`, which the sanctions page already used. No record, schema or release rule was changed.

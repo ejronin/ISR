@@ -539,7 +539,7 @@
     const summary=section(article,'Current campaign results','Recent fighting changed infrastructure and geography, while several attribution and operating-status questions remain open.');
     addClass(summary,'guide-summary-strip');
     const g=add(summary,'div','orientation-grid');
-    card(g,'Saudi East-West pipeline','The Sep. 11 attack damaged three pumping stations. The line has since restarted and is carrying material bypass volume: Saudi Arabia said 5.8 million barrels had been pumped by Oct. 6, while Reuters reported roughly 4 million bpd was being rerouted toward Yanbu. Full 7 million bpd capacity is not established.','Damaged, operating');
+    card(g,'Saudi East-West pipeline','The Sep. 11 attack damaged three pumping stations. The line has since restarted and is carrying material bypass volume: Saudi Arabia said 5.8 million barrels had been pumped by Oct. 6, while Reuters reported roughly 4 million barrels a day were being rerouted toward Yanbu. Full 7 million bpd capacity is not established.','Damaged, operating');
     card(g,'Bab el-Mandeb coast','Saudi-backed Yemeni forces remain on the offensive around Dhubab and the hills east of the coastal plain, but Reuters reported that the earlier claim of reaching Mocha was premature. The Houthis dispute the government gains and retain long-range strike capability, including the Oct. 7 attack on Aden airport and missiles Saudi Arabia said it intercepted toward Riyadh and Khamis Mushait.','Counteroffensive, contested');
     card(g,'Threat activity is not damage','Saudi alerts and Houthi launch claims establish threat activity. Additional successful impacts require separate damage evidence.','Limit of the evidence');
     const pressureNote=add(summary,'aside','scope-note');
@@ -861,7 +861,7 @@
       const after = add(graph, 'span', 'forecast-revision-point forecast-revision-point-after');
       after.style.left = percent(row.current);
       const values = add(line, 'span', 'forecast-revision-values', signed(row.prewar) + '% → ' + signed(row.current) + '%');
-      add(line, 'span', 'forecast-revision-delta', signed(row.delta) + ' pp');
+      add(line, 'span', 'forecast-revision-delta', signed(row.delta) + ' points');
       country.tabIndex = 0;
       evidence(line, context, row, 'Forecast sources');
     }
@@ -881,8 +881,8 @@
     'military.imagery': [[/^Locations with imagery/, 'Each marker is a place with pictures or a damage review. A place without a marker may still have been hit.']],
     'hormuz.overview': [[/^Hormuz and connected conflict locations$/, 'The strait is the narrow way out of the Gulf for much of the world’s oil. The markers show incidents and decisions tied to it.']],
     'hormuz.shipping': [[/^Shipping pressure and strategic bypass/, 'When ships cannot safely use the strait or the Red Sea, oil and goods need another way out. The lines sketch those other ways. They are not live ship tracks.'], [/^Reported traffic observations by date$/, 'On the days reported here, only a handful of ships were seen getting through. The counts were made in different ways, so they do not form a trend.']],
-    'hormuz.economy': [[/^Reported futures settlements/, 'This is the price agreed on world markets for a barrel of oil. A high price helps a seller only if it can get its oil out, and Iran’s central bank chief says Iran cannot.'], [/^2026 growth forecast revisions$/, 'Before the war, all seven of these economies were expected to grow in 2026. By July, five of them were expected to shrink, Iran included.'], [/^2026 economic snapshot/, 'The war turned expected growth into expected decline for most of the region. A line that falls below zero means the economy was expected to get smaller.'], [/^Economic exposure and transport/, 'If the strait is blocked, these are the other ways to move oil and goods. The lines are sketches and do not show how much is moving.'], [/^2026 growth forecasts$/, 'The longer the bar, the more the outlook changed. Oman is the only one of the seven whose outlook improved.']],
-    'hormuz.sanctions': [[/^Where named financial/, 'The sanctions reach beyond Iran. These markers show the countries where the named banks, traders and go-betweens are based.'], [/^Which routes were pressured/, 'These are the ways Iran moves money and goods, and the pressure put on each. Pressure makes a route riskier to use. It does not prove the route has closed.']],
+    'hormuz.economy': [[/^Reported futures settlements/, 'This is the price agreed on world markets for a barrel of oil. A high price helps a seller only if it can get its oil out, and Iran’s central bank chief says Iran cannot.'], [/^2026 growth forecast revisions$/, 'Before the war, all seven of these economies were expected to grow in 2026. By July, five of them were expected to shrink, Iran included.'], [/^Ways around the strait$/, 'If the strait is blocked, these are the other ways to move oil and goods. The lines are sketches and do not show how much is moving.'], [/^2026 growth forecasts$/, 'The longer the bar, the more the outlook changed. Oman is the only one of the seven whose outlook improved.']],
+    'hormuz.sanctions': [[/^Where the named banks/, 'The sanctions reach beyond Iran. These markers show the countries where the named banks, traders and go-betweens are based.'], [/^Which routes came under pressure/, 'These are the ways Iran moves money and goods, and the pressure put on each. Pressure makes a route riskier to use. It does not prove the route has closed.']],
     'talks.overview': [[/^Diplomatic track status$/, 'Several sets of talks exist. Read the status first, because a signed paper did not always hold.'], [/^States participating/, 'Shaded countries took part in at least one set of talks. Taking part does not mean they signed anything.']],
     'talks.mou': [[/^Agreement balance by term$/, 'This shows which side got more of what it wanted on each point of the June deal. It is the Guide’s judgment, not a measurement.']],
     'talks.regional': [[/^Regional diplomatic participation$/, 'A line joins two countries only where the record shows an agreement, a mediator or a proposal between them.']],
@@ -981,7 +981,7 @@
       const w=Number(latest?future.wti_futures_usd_bbl:future.wti_futures_settlement_usd_bbl);
       if(Number.isFinite(b)&&Number.isFinite(w)&&b>=0&&w>=0){
         const when=latest?'November 9, 08:30 UTC':'November 2 closing settlement';
-        const c=card(g,'Crude futures · '+when,'ICE Brent USD '+b.toFixed(2)+'/barrel; U.S. WTI USD '+w.toFixed(2)+'/barrel.','Futures, U.S. dollars a barrel');
+        const c=card(g,'Crude futures · '+when,'Brent, the world price, was $'+b.toFixed(2)+' a barrel. WTI, the U.S. price, was $'+w.toFixed(2)+' a barrel.','Futures, U.S. dollars a barrel');
         evidence(c,context,future);
         const chart=add(s,'section','market-futures-session-comparison');
         chart.dataset.marketSettlementScope='same-day-benchmarks-only';
@@ -989,7 +989,7 @@
         const ymax=Math.ceil(Math.max(b,w)/25)*25;
         [['ICE Brent',b],['U.S. WTI',w]].forEach(pair=>{
           const row=add(chart,'div','market-futures-row');
-          add(row,'span','market-futures-label',pair[0]+' · USD '+pair[1].toFixed(2)+'/bbl');
+          add(row,'span','market-futures-label',pair[0]+', $'+pair[1].toFixed(2)+' a barrel');
           const meter=add(row,'meter','market-futures-meter');
           meter.min=0;meter.max=ymax;meter.value=pair[1];
           meter.setAttribute('aria-label',pair[0]+' in U.S. dollars per barrel');
@@ -998,7 +998,7 @@
     }
     const o=card(g,'Gulf crude-flow shock','Kpler reported Gulf crude flows at a seven-day average of approximately 8.5 million barrels/day in the week before October 19, down from more than 20 million in the previous week. This provider-specific regional reading is not Iran-only production. Oil futures and EIA physical Brent spot are separate price series.','October 19');evidence(o,context,er.find(r=>r.economic_id==='ECON-GULF-CRUDE-KPLER-7DAY-20261019'));
     const f=card(g,'Tanker freight pressure','The Baltic Exchange Gulf of Oman-to-China VLCC Worldscale assessment was about 776 on October 16, down from 841 the prior week while still near record highs. Worldscale is a freight rate index, not dollars per barrel or the Brent price series.','October 16, Worldscale');evidence(f,context,er.find(r=>r.economic_id==='ECON-VLCC-GULF-OMAN-CHINA-WORLD-SCALE-20261016'));
-    card(g,'Saudi East-West pipeline','The line has restarted and is carrying material bypass volume. Saudi Arabia said 5.8 million barrels had been pumped by Oct. 6, and Reuters reported roughly 4 million bpd was being rerouted toward Yanbu; full rated capacity is not yet established.','Damaged, operating');
+    card(g,'Saudi East-West pipeline','The line has restarted and is carrying material bypass volume. Saudi Arabia said 5.8 million barrels had been pumped by Oct. 6, and Reuters reported roughly 4 million barrels a day were being rerouted toward Yanbu; full rated capacity is not yet established.','Damaged, operating');
     const productionPolicy=er.find(r=>r.economic_id==='ECON-OPEC-DECEMBER-2026-REQUIRED-PRODUCTION-TARGET');
     if(productionPolicy){const c=card(g,'OPEC+: December target policy','Seven OPEC+ states decided November 1 to maintain their September required production targets for December. The target schedule remains at September levels.','November 1, targets, not output');evidence(c,context,productionPolicy);}
     const fleet=er.find(r=>r.economic_id==='ECON-OFAC-IRAN-SHADOW-FLEET-20261021');
