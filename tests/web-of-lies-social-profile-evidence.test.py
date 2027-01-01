@@ -53,6 +53,12 @@ assert len(role_failures["FAKE_ANALYST"]["claimed_role_receipts"]) >= 1
 assert role_failures["YELLOW_JOURNALISM"]["incident_count"] == 36
 assert len(role_failures["YELLOW_JOURNALISM"]["claimed_role_receipts"]) >= 1
 
+# Owner-directed accounts sit below the six-incident gate, so the derived
+# registry must give them neither an award nor a role-failure title.
+for source_id in ("WOL-SRC-EUGENE-CHINEMEREM-UGURU", "WOL-SRC-ZAHARADEEN-SULEIMAN"):
+    assert not profiles[source_id].get("source_awards")
+    assert not profiles[source_id].get("role_failure_appellations")
+
 valenti = profiles["WOL-SRC-VALENTI-VIDEOS"]
 assert valenti["country_region"] == "United States"
 assert set(valenti["behavior_classes"]) == {"MONETIZED_INFLUENCER", "NEWS_GRIFT"}

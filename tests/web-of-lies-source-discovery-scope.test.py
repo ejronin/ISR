@@ -152,7 +152,7 @@ for source_id, expected_incidents in owner_directed.items():
     assert {item["incident_id"] for item in own} == expected_incidents
     assert len(own) < 6
     for item in own:
-        assert item["public_receipts"][0]["url"].startswith("https://www.facebook.com/")
+        assert item["public_receipts"][0]["url"].startswith(row["platform_accounts"][0]["url"] + "/posts/")
         assert len(item["public_receipts"]) >= 2
         assert item["evidentiary_support_review"]["supporting_evidence_found"] is False
     assert not any(
