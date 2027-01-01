@@ -60,7 +60,7 @@ assert valenti["revenue_model"] == ["PATREON"]
 assert valenti["classification_basis_receipts"]
 assert valenti["revenue_basis_receipts"]
 assert [a["award_code"] for a in valenti["source_awards"]] == ["BULLSHITTER"]
-assert valenti["source_awards"][0]["documented_incident_count"] == 24
+assert valenti["source_awards"][0]["documented_incident_count"] == 25
 assert {row["role_code"] for row in valenti["claimed_roles"]} == {"HISTORIAN"}
 valenti_role_failures = {
     row["appellation_code"]: row
@@ -118,7 +118,7 @@ valenti_events = [
     for row in incidents.values()
     if row["source_id"] == "WOL-SRC-VALENTI-VIDEOS"
 ]
-assert len(valenti_events) == 24
+assert len(valenti_events) == 25
 for row in valenti_events:
     row["role_failure_tags"] = [
         tag for tag in row.get("role_failure_tags", [])
@@ -172,7 +172,7 @@ assert synthetic_fake_historian["incident_count"] == 3
 
 # Isolation invariant: removing role-only historian evidence erases only the
 # professional-role appellation. It must not alter the independently earned
-# Bullshitter award or the 24-event Iran-war source-behavior corpus.
+# Bullshitter award or the 25-event Iran-war source-behavior corpus.
 without_historian = copy.deepcopy(assembled)
 without_historian_valenti = next(
     row for row in without_historian["source_profiles"]

@@ -132,6 +132,34 @@ zard = profiles["WOL-SRC-ZARDSI"]["scope_qualification"]
 assert any(r["evidence_type"] in {"AMPLIFICATION_CHAIN", "AMPLIFICATION_NETWORK"} for r in zard["qualification_receipts"])
 assert all("coordination" not in r.get("evidence_value", "").lower() for r in zard["qualification_receipts"])
 
+# Owner-directed Facebook accounts: recorded by their own publications, with no
+# reach claim, no award and no invented propagation edge.
+owner_directed = {
+    "WOL-SRC-EUGENE-CHINEMEREM-UGURU": {
+        "WOL-BS-UGURU-UAE-APOLOGY-20261221",
+        "WOL-BS-UGURU-SUICIDE-DEATHS-MISSILES-20261226",
+    },
+    "WOL-SRC-ZAHARADEEN-SULEIMAN": {
+        "WOL-BS-SULEIMAN-KUWAIT-PATRIOT-DESTROYED-20261222",
+    },
+}
+for source_id, expected_incidents in owner_directed.items():
+    row = profiles[source_id]
+    assert "scope_qualification" not in row
+    assert "directed its inclusion" in row["identity_context"]
+    assert row["country_region"] is None
+    own = [item for item in incidents if item["source_id"] == source_id]
+    assert {item["incident_id"] for item in own} == expected_incidents
+    assert len(own) < 6
+    for item in own:
+        assert item["public_receipts"][0]["url"].startswith("https://www.facebook.com/")
+        assert len(item["public_receipts"]) >= 2
+        assert item["evidentiary_support_review"]["supporting_evidence_found"] is False
+    assert not any(
+        source_id in (edge.get("amplifier_id"), edge.get("amplifier_source_id"), edge.get("bullshitter_source_id"))
+        for edge in DOSSIER.get("amplification_observations") or []
+    )
+
 print(
     "web-of-lies source discovery scope: PASS "
     "conflict=IRAN_WAR_2026 retained_material_discoveries=3 "

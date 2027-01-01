@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "artifact_role": "WEB_OF_LIES_SOURCE_DOSSIER_INPUT",
   "authority": "WEB_OF_LIES_INFORMATION_FORENSICS",
-  "as_of": "2026-09-26T14:34:00-04:00",
+  "as_of": "2026-12-31T22:55:00-05:00",
   "basis_paths": [
     "data/influence-networks.json",
     "data/influence_networks_v2_7.json",
@@ -2033,6 +2033,70 @@
           ]
         }
       ]
+    },
+    {
+      "source_id": "WOL-SRC-EUGENE-CHINEMEREM-UGURU",
+      "display_name": "Eugene Chinemerem Uguru",
+      "source_entity_type": "ACCOUNT",
+      "country_region": null,
+      "primary_platform": "FACEBOOK",
+      "behavior_classes": [
+        "UNKNOWN"
+      ],
+      "authenticity_class": "UNKNOWN",
+      "revenue_model": [
+        "UNKNOWN_REVENUE_MODEL"
+      ],
+      "classification_basis_event_ids": [],
+      "revenue_basis_event_ids": [],
+      "stable_identity_id": "WOL-ID-EUGENE-CHINEMEREM-UGURU",
+      "identity_confidence": "HIGH",
+      "aliases": [
+        "Eugene Chinemerem Uguru"
+      ],
+      "platform_accounts": [
+        {
+          "account_id": "WOL-ACCT-EUGENE-CHINEMEREM-UGURU-FACEBOOK",
+          "platform": "FACEBOOK",
+          "handle": "eugene.chinemerem.uguru",
+          "url": "https://www.facebook.com/eugene.chinemerem.uguru",
+          "display_name": "Eugene Chinemerem Uguru",
+          "account_state": "USER_SUPPLIED_PUBLIC_SEED"
+        }
+      ],
+      "identity_context": "Public Facebook account supplied by the project owner, who directed its inclusion. The page showed about 7.5K followers on December 31, 2026. That number shows reach only and says nothing about whether a post is true. Country, affiliation and motive are not established and are not inferred."
+    },
+    {
+      "source_id": "WOL-SRC-ZAHARADEEN-SULEIMAN",
+      "display_name": "Zaharadeen Suleiman",
+      "source_entity_type": "ACCOUNT",
+      "country_region": null,
+      "primary_platform": "FACEBOOK",
+      "behavior_classes": [
+        "UNKNOWN"
+      ],
+      "authenticity_class": "UNKNOWN",
+      "revenue_model": [
+        "UNKNOWN_REVENUE_MODEL"
+      ],
+      "classification_basis_event_ids": [],
+      "revenue_basis_event_ids": [],
+      "stable_identity_id": "WOL-ID-ZAHARADEEN-SULEIMAN",
+      "identity_confidence": "HIGH",
+      "aliases": [
+        "Zaharadeen Suleiman"
+      ],
+      "platform_accounts": [
+        {
+          "account_id": "WOL-ACCT-ZAHARADEEN-SULEIMAN-FACEBOOK",
+          "platform": "FACEBOOK",
+          "handle": "zaharadeen.suleiman.631558",
+          "url": "https://www.facebook.com/zaharadeen.suleiman.631558",
+          "display_name": "Zaharadeen Suleiman",
+          "account_state": "USER_SUPPLIED_PUBLIC_SEED"
+        }
+      ],
+      "identity_context": "Public Facebook account supplied by the project owner, who directed its inclusion. The page showed about 2.2K followers on December 31, 2026. That number shows reach only and says nothing about whether a post is true. Country, affiliation and motive are not established and are not inferred."
     }
   ],
   "source_relationships": [
@@ -8811,6 +8875,227 @@
         "SENSATIONALIZED_PRESENTATION"
       ],
       "public_bullshit_summary": "He turned missile limits and an end to proxy support into 'no missiles, no rockets, no allies,' declared negotiations effectively over while further talks were scheduled, and counted Afghanistan as a current U.S. base location years after all U.S. forces left."
+    },
+    {
+      "incident_id": "WOL-BS-UGURU-UAE-APOLOGY-20261221",
+      "source_id": "WOL-SRC-EUGENE-CHINEMEREM-UGURU",
+      "event_type": "UNSUPPORTED_FACTUAL_ASSERTION",
+      "assertion_kind": "MEDIA_PRESENTATION",
+      "published_at": "2026-12-21",
+      "first_observed_at": "2026-12-31",
+      "statement_identity": "Eugene Chinemerem Uguru stated that the UAE had published an official apology to Iran and promised to pay damages.",
+      "source_information_event_id": "UGURU-FB-UAE-APOLOGY-20261221",
+      "public_receipts": [
+        {
+          "receipt_id": "WOL-BS-RCPT-UGURU-UAE-APOLOGY-FB",
+          "surface": "FACEBOOK",
+          "url": "https://www.facebook.com/eugene.chinemerem.uguru/posts/pfbid02cqBX1qNVUcKdCPfeJggBhLEWM1LDF4zadRo5uXAkQ33j5mV6Qq4KHLMrKr3xB42Pl",
+          "archive_url": null,
+          "published_at": "2026-12-21",
+          "captured_at": "2026-12-31T22:55:00-05:00",
+          "provenance_status": "ORIGINAL_URL",
+          "deletion_status": "AVAILABLE",
+          "text_excerpt": "The UAE has published an official apology to Iran"
+        },
+        {
+          "receipt_id": "WOL-BS-RCPT-UGURU-UAE-APOLOGY-RFERL",
+          "surface": "WEBSITE",
+          "url": "https://www.rferl.org/a/iran-uae-attack-tehran-us-war/33924960.html",
+          "archive_url": null,
+          "published_at": "2026-12-21",
+          "captured_at": "2026-12-31T22:55:00-05:00",
+          "provenance_status": "ORIGINAL_URL",
+          "deletion_status": "AVAILABLE",
+          "text_excerpt": "RFE/RL reported that the UAE had not commented on the former commander's remarks."
+        },
+        {
+          "receipt_id": "WOL-BS-RCPT-UGURU-UAE-APOLOGY-DEFPOST",
+          "surface": "WEBSITE",
+          "url": "https://thedefensepost.com/2026/12/22/iran-uae-security-council/",
+          "archive_url": null,
+          "published_at": "2026-12-22",
+          "captured_at": "2026-12-31T22:55:00-05:00",
+          "provenance_status": "ORIGINAL_URL",
+          "deletion_status": "AVAILABLE",
+          "text_excerpt": "The Defense Post reported that Iran demanded compensation and that the Emirati government had not publicly confirmed the operations."
+        }
+      ],
+      "evidentiary_support_review": {
+        "status": "NO_SUPPORT_FOUND_AFTER_DOCUMENTED_SEARCH",
+        "search_scope": "Original post, RFE/RL and The Defense Post reporting on the dispute, and public web searches for an Emirati apology or compensation offer through December 31, 2026.",
+        "checked_at": "2026-12-31T22:55:00-05:00",
+        "claimant_basis_status": "NONE_PROVIDED",
+        "claimant_basis_note": "The post names no source.",
+        "search_notes": "Iran demanded compensation. No Emirati apology or offer to pay was found.",
+        "supporting_evidence_found": false
+      },
+      "downstream_note": "Keep Iran's demand separate from the claimed Emirati apology.",
+      "review_target": "INFORMATION_CLAIMS_AND_FORENSIC_ADJUDICATION",
+      "review_reason": "The statement is a separate factual claim that may be reviewed upstream.",
+      "public_bullshit_summary": "Iran demanded compensation after a former Emirati commander's interview. Reporting that day and the next said the UAE had not commented. No apology or offer to pay was found."
+    },
+    {
+      "incident_id": "WOL-BS-UGURU-SUICIDE-DEATHS-MISSILES-20261226",
+      "source_id": "WOL-SRC-EUGENE-CHINEMEREM-UGURU",
+      "event_type": "UNSUPPORTED_FACTUAL_ASSERTION",
+      "assertion_kind": "MEDIA_PRESENTATION",
+      "published_at": "2026-12-26",
+      "first_observed_at": "2026-12-31",
+      "statement_identity": "Eugene Chinemerem Uguru stated that U.S. service members reported as suicides had been killed by Iranian missiles and that the truth was being hidden.",
+      "source_information_event_id": "UGURU-FB-SUICIDE-MISSILES-20261226",
+      "public_receipts": [
+        {
+          "receipt_id": "WOL-BS-RCPT-UGURU-SUICIDE-FB",
+          "surface": "FACEBOOK",
+          "url": "https://www.facebook.com/eugene.chinemerem.uguru/posts/pfbid05M5g3UzDUtuTEFBdeDjUkc1ajNf5oQ31AZxD723vG81BjupxLohr1ZsdNaZ7jTafl",
+          "archive_url": null,
+          "published_at": "2026-12-26",
+          "captured_at": "2026-12-31T22:55:00-05:00",
+          "provenance_status": "ORIGINAL_URL",
+          "deletion_status": "AVAILABLE",
+          "text_excerpt": "They were killed by Iranian missiles. They are hiding the truth"
+        },
+        {
+          "receipt_id": "WOL-BS-RCPT-UGURU-SUICIDE-MILITARYCOM",
+          "surface": "WEBSITE",
+          "url": "https://www.military.com/pentagon-updates-protocols-tracking-iran-war-related-deaths-of-us-service-members",
+          "archive_url": null,
+          "published_at": "2026-10-12",
+          "captured_at": "2026-12-31T22:55:00-05:00",
+          "provenance_status": "ORIGINAL_URL",
+          "deletion_status": "AVAILABLE",
+          "text_excerpt": "Military.com reported the Pentagon's revised death count, including a Navy suicide, and its changes to how deaths are tracked."
+        },
+        {
+          "receipt_id": "WOL-BS-RCPT-UGURU-SUICIDE-MEDIAITE",
+          "surface": "WEBSITE",
+          "url": "https://www.mediaite.com/media/news/pentagon-raises-number-of-troop-deaths-in-iran-after-hegseth-slams-claim-that-number-is-higher-than-theyve-reported-as-a-lie/",
+          "archive_url": null,
+          "published_at": "2026-10-10",
+          "captured_at": "2026-12-31T22:55:00-05:00",
+          "provenance_status": "ORIGINAL_URL",
+          "deletion_status": "AVAILABLE",
+          "text_excerpt": "Mediaite reported that the Pentagon raised its count by adding two noncombat deaths."
+        }
+      ],
+      "evidentiary_support_review": {
+        "status": "NO_SUPPORT_FOUND_AFTER_DOCUMENTED_SEARCH",
+        "search_scope": "Original post, Military.com and Mediaite reporting on the revised death count, and public web searches for evidence of missile deaths recorded as suicides through December 31, 2026.",
+        "checked_at": "2026-12-31T22:55:00-05:00",
+        "claimant_basis_status": "NONE_PROVIDED",
+        "claimant_basis_note": "The post names no source and no death.",
+        "search_notes": "The Pentagon did correct an undercount. Nothing found shows a missile death recorded as a suicide.",
+        "supporting_evidence_found": false
+      },
+      "downstream_note": "The documented undercount is real and is not part of this finding.",
+      "review_target": "INFORMATION_CLAIMS_AND_FORENSIC_ADJUDICATION",
+      "review_reason": "The statement is a separate factual claim that may be reviewed upstream.",
+      "public_bullshit_summary": "The Pentagon did undercount deaths and later raised its total. Nothing found shows that any death reported as a suicide was caused by an Iranian missile."
+    },
+    {
+      "incident_id": "WOL-BS-SULEIMAN-KUWAIT-PATRIOT-DESTROYED-20261222",
+      "source_id": "WOL-SRC-ZAHARADEEN-SULEIMAN",
+      "event_type": "UNSUPPORTED_FACTUAL_ASSERTION",
+      "assertion_kind": "MEDIA_PRESENTATION",
+      "published_at": "2026-12-22",
+      "first_observed_at": "2026-12-31",
+      "statement_identity": "Zaharadeen Suleiman stated that a newly installed American Patriot system in Kuwait had been destroyed a few hours after it was installed.",
+      "source_information_event_id": "SULEIMAN-FB-KUWAIT-PATRIOT-20261222",
+      "public_receipts": [
+        {
+          "receipt_id": "WOL-BS-RCPT-SULEIMAN-PATRIOT-FB",
+          "surface": "FACEBOOK",
+          "url": "https://www.facebook.com/zaharadeen.suleiman.631558/posts/pfbid0LH7kFQPucXGHkRESPXUnVbpchaXdk25tRoK9oX5sU7dp7SuMKGFn6HxRbofbXPk9l",
+          "archive_url": null,
+          "published_at": "2026-12-22",
+          "captured_at": "2026-12-31T22:55:00-05:00",
+          "provenance_status": "ORIGINAL_URL",
+          "deletion_status": "AVAILABLE",
+          "text_excerpt": "destroyed just few hours after instalment"
+        },
+        {
+          "receipt_id": "WOL-BS-RCPT-SULEIMAN-PATRIOT-NATIONAL",
+          "surface": "WEBSITE",
+          "url": "https://www.thenationalnews.com/news/2026/12/22/kuwait-attack-iran-drones/",
+          "archive_url": null,
+          "published_at": "2026-12-22",
+          "captured_at": "2026-12-31T22:55:00-05:00",
+          "provenance_status": "ORIGINAL_URL",
+          "deletion_status": "AVAILABLE",
+          "text_excerpt": "The National reported the IRGC's claim that it struck a U.S. Patriot site at Ali Al Salem. Kuwait gave no details on damage."
+        }
+      ],
+      "evidentiary_support_review": {
+        "status": "NO_SUPPORT_FOUND_AFTER_DOCUMENTED_SEARCH",
+        "search_scope": "Original post, The National's report on the December 22 attack, and public web searches for the system's installation, condition or loss through December 31, 2026.",
+        "checked_at": "2026-12-31T22:55:00-05:00",
+        "claimant_basis_status": "NONE_PROVIDED",
+        "claimant_basis_note": "The post names no source.",
+        "search_notes": "Iran's Revolutionary Guards said they struck a Patriot site. No independent report found confirms it was destroyed or had just been installed.",
+        "supporting_evidence_found": false
+      },
+      "downstream_note": "Keep the Guards' claimed strike separate from the claimed destruction and the claimed new installation.",
+      "review_target": "INFORMATION_CLAIMS_AND_FORENSIC_ADJUDICATION",
+      "review_reason": "The statement is a separate factual claim that may be reviewed upstream.",
+      "public_bullshit_summary": "Iran's Revolutionary Guards said they struck a Patriot site. No independent report found says it was destroyed, or that it had been installed hours earlier."
+    },
+    {
+      "incident_id": "WOL-BS-VALENTI-TRUMP-THREATENS-NUKE-IRAN-20261228",
+      "source_id": "WOL-SRC-VALENTI-VIDEOS",
+      "event_type": "UNSUPPORTED_FACTUAL_ASSERTION",
+      "assertion_kind": "MEDIA_PRESENTATION",
+      "published_at": "2026-12-28",
+      "first_observed_at": "2026-12-31",
+      "statement_identity": "Publisher headline stated that Trump threatened to nuke Iran.",
+      "source_information_event_id": "VALENTI-FB-4673157012925343",
+      "public_receipts": [
+        {
+          "receipt_id": "WOL-BS-RCPT-VALENTI-NUKE-IRAN-20261228-FB",
+          "surface": "FACEBOOK",
+          "url": "https://www.facebook.com/reel/4673157012925343/",
+          "archive_url": null,
+          "published_at": "2026-12-28",
+          "captured_at": "2026-12-31T22:55:00-05:00",
+          "provenance_status": "ORIGINAL_URL",
+          "deletion_status": "AVAILABLE",
+          "text_excerpt": "Trump threatens to invade Mexico, and nuke Iran"
+        },
+        {
+          "receipt_id": "WOL-BS-RCPT-VALENTI-NUKE-IRAN-20261228-AJ",
+          "surface": "WEBSITE",
+          "url": "https://www.aljazeera.com/news/2026/12/28/five-key-takeaways-from-donald-trumps-speech-about-the-us-strikes-in-cuba",
+          "archive_url": null,
+          "published_at": "2026-12-28",
+          "captured_at": "2026-12-31T22:55:00-05:00",
+          "provenance_status": "ORIGINAL_URL",
+          "deletion_status": "AVAILABLE",
+          "text_excerpt": "Al Jazeera reported that Trump said the United States was looking at striking another Iranian site."
+        },
+        {
+          "receipt_id": "WOL-BS-RCPT-VALENTI-NUKE-IRAN-20261228-CSPAN",
+          "surface": "WEBSITE",
+          "url": "https://archive.org/details/CSPAN_20261228_144900_President_Trump_Holds_Press_Conference_on_Cuba_Strikes",
+          "archive_url": null,
+          "published_at": "2026-12-28",
+          "captured_at": "2026-12-31T22:55:00-05:00",
+          "provenance_status": "ORIGINAL_URL",
+          "deletion_status": "AVAILABLE",
+          "text_excerpt": "C-SPAN captions record Trump saying Iran will never have a nuclear weapon."
+        }
+      ],
+      "evidentiary_support_review": {
+        "status": "NO_SUPPORT_FOUND_AFTER_DOCUMENTED_SEARCH",
+        "search_scope": "Publisher headline, Al Jazeera's report, part of the C-SPAN captions of the December 28 press conference, and public web searches through December 31, 2026. The video's spoken content was not reviewed.",
+        "checked_at": "2026-12-31T22:55:00-05:00",
+        "claimant_basis_status": "NONE_PROVIDED",
+        "claimant_basis_note": "The headline gives no basis for a nuclear-weapon threat.",
+        "search_notes": "Trump discussed striking a suspected Iranian nuclear site. No threat to use a nuclear weapon was found.",
+        "supporting_evidence_found": false
+      },
+      "downstream_note": "Score only the nuclear-weapon threat. The headline's Mexico statement is not scored here.",
+      "review_target": "INFORMATION_CLAIMS_AND_FORENSIC_ADJUDICATION",
+      "review_reason": "The statement is a separate factual claim that may be reviewed upstream.",
+      "public_bullshit_summary": "Trump talked about striking a suspected nuclear site in Iran. No threat to use a nuclear weapon on Iran was found. The video's headline turned one into the other."
     }
   ],
   "amplification_observations": [
