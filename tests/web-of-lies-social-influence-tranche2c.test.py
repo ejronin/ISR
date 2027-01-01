@@ -530,6 +530,7 @@ valenti_incident_ids = {
     "WOL-BS-VALENTI-US-MILITARY-OUT-OF-AMMO-20260804",
     "WOL-BS-VALENTI-TRUMP-ADMITS-OUT-OF-AMMO-20260806",
     "WOL-BS-VALENTI-31M-SOLDIERS-20260917",
+    "WOL-BS-VALENTI-TRUMP-THREATENS-NUKE-IRAN-20261228",
 }
 assert valenti_incident_ids <= set(behavior_incidents)
 valenti_all_incident_ids = {
@@ -548,7 +549,7 @@ assert {row["narrative_chain_id"] for row in ammo_chain} == {
 }
 
 assert valenti_all_incident_ids == valenti_incident_ids
-assert len(valenti_all_incident_ids) == 24
+assert len(valenti_all_incident_ids) == 25
 for incident_id in valenti_incident_ids:
     incident = behavior_incidents[incident_id]
     assert incident["source_id"] == "WOL-SRC-VALENTI-VIDEOS"
@@ -574,7 +575,7 @@ assert set(valenti_award["qualifying_incident_ids"]) == {
     "WOL-BS-VALENTI-US-RUNS-OUT-OF-AMMO-20260720",
     "WOL-BS-VALENTI-SAUDI-NUCLEAR-WEAPONS-20260722",
 }
-assert valenti_award["documented_incident_count"] == 24
+assert valenti_award["documented_incident_count"] == 25
 assert set(valenti_award["documented_incident_ids"]) == valenti_all_incident_ids
 
 # The Bullshitter award is independent from legacy direct_verdict / Hall class
