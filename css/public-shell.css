@@ -1330,6 +1330,15 @@ a:hover { color: var(--text-primary); }
   background: var(--surface-1);
 }
 .wol-awardee-evidence-heading h3 { margin: 0; }
+.wol-on-record-account {
+  display: grid;
+  gap: .75rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line-soft);
+}
+.wol-on-record-account > h3,
+.wol-on-record-account > p { margin: 0; }
 .wol-earned-titles,
 .wol-award-evidence-list {
   display: grid;

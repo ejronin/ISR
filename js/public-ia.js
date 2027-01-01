@@ -4186,12 +4186,12 @@
       return section;
     };
 
-    const appendAwardIncidentCard = (parent, profile, incident) => {
+    const appendAwardIncidentCard = (parent, profile, incident, { tagged = true } = {}) => {
       const card = append(parent, 'details', 'record-card wol-award-evidence-card');
       const summary = append(card, 'summary', 'wol-award-evidence-summary');
       append(summary, 'span', 'card-kicker', incident.published_at || incident.first_observed_at || 'Date not recorded');
       append(summary, 'strong', '', incidentClaimText(incident));
-      appendIncidentTags(summary, incidentLabelTags(profile, incident.incident_id || incident.event_id));
+      if (tagged) appendIncidentTags(summary, incidentLabelTags(profile, incident.incident_id || incident.event_id));
       const body = append(card, 'div', 'wol-award-evidence-body');
 
       const claim = append(body, 'section', 'wol-evidence-explainer wol-evidence-claim');
@@ -4213,6 +4213,7 @@
         review.search_scope,
         'We compared the published claim with the contemporaneous record and the public sources preserved below.'
       ));
+      if (incident.first_observed_at && incident.published_at && incident.first_observed_at !== incident.published_at) append(checked, 'small', '', `First seen by us: ${plainLabel(incident.first_observed_at)}`);
       if (review.checked_at) append(checked, 'small', '', `Checked: ${plainLabel(review.checked_at)}`);
       append(checked, 'span', 'wol-evidence-sources-label', 'Sources used');
       appendReceipts(checked, incident.public_receipts, 'No public source link is available for this publication.');
@@ -4720,6 +4721,29 @@
       appendAwardEvidenceBlocks(awardeeDetailHost, nodeId);
     };
     renderAwardeeSelection(selectedNodeId);
+
+    // Accounts with checked claims but no award. They carry no title and no rank.
+    const claimDate = incident => String(incident.published_at || incident.first_observed_at || '');
+    const onRecord = (actorDossierNode ? [] : profiles)
+      .map(profile => ({
+        profile,
+        rows: incidents
+          .filter(incident => incident.source_id === profile.source_id)
+          .sort((a, b) => claimDate(b).localeCompare(claimDate(a)))
+      }))
+      .filter(({ profile, rows }) => rows.length && !asArray(profile.source_awards).some(award => award.award_code === 'BULLSHITTER'))
+      .sort((a, b) => claimDate(b.rows[0]).localeCompare(claimDate(a.rows[0])));
+    if (onRecord.length) {
+      const recordSection = addSection(frame.article, 'On record, no award', 'content-section wol-on-record');
+      append(recordSection, 'p', 'section-note', 'These accounts published claims as fact that we checked and found no support for. Repeating a claim someone else started is still a choice to publish it. None has the six checked claims an award takes, so none has a title. Open a claim to see the post and the sources.');
+      onRecord.forEach(({ profile, rows }) => {
+        const group = append(recordSection, 'section', 'wol-on-record-account');
+        group.dataset.sourceId = profile.source_id;
+        append(group, 'h3', '', publicNarrative(profile.display_name, 'Unknown source'));
+        append(group, 'p', 'section-note', `${plainLabel(profile.primary_platform, 'Platform not recorded')} · ${rows.length} checked claim${rows.length === 1 ? '' : 's'}`);
+        rows.forEach(incident => appendAwardIncidentCard(group, profile, incident, { tagged: false }));
+      });
+    }
 
     const lineageSection = addSection(frame.article, 'Claim trails', 'content-section wol-lineages');
     append(lineageSection, 'p', 'section-note', 'Open a claim trail to follow the publications and connections behind that story.');
