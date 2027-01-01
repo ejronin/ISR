@@ -166,3 +166,7 @@ The owner approved the previous round and asked for this in words: "all maps use
 | Secondary sanctions | Legal definitions | "How 47 years of sanctions differ from five months of these", with its limits stated |
 
 Exceptions to know: on growth forecasts alone Qatar, Kuwait and Bahrain were hit harder than Iran, and the page says so. The record does not separate the effect of sanctions from the naval blockade and the war, and the page says so. The economy page now also reads `analysis.sanctions_network`, which the sanctions page already used. No record, schema or release rule was changed.
+
+## Accounts on record without an award
+
+The owner asked for Eugene Chinemerem Uguru and Zaharadeen Suleiman to be named. The Web of Lies page listed only award holders and their amplifiers, so an account with fewer than six checked claims was in the data but not on the page. `WebOfLiesPage` in `js/public-ia.js` now has an "On record, no award" section. It lists every such account by the same rule, newest claim first, with no title, tag or rank. Six accounts already in the record were hidden for the same reason and now show too: Iran Military Update, Brian Krassenstein, Ed Krassenstein, INN Iran National News, USA ARMY NEWS and Times of Iran News. `tests/browser-public-ia-smoke.js` checks the section.
