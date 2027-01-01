@@ -257,14 +257,14 @@ async function loadDirectRoute(cdp, route) {
         const onRecord = await cdp.eval(`(() => [...document.querySelectorAll('.wol-on-record-account')].map(node => ({
           id: node.dataset.sourceId,
           cards: node.querySelectorAll('.wol-award-evidence-card').length,
-          receipts: node.querySelectorAll('.wol-receipt-list a').length,
+          receipts: [...node.querySelectorAll('.wol-award-evidence-card')].map(card => card.querySelectorAll('.wol-receipt-list a').length),
           titles: node.querySelectorAll('.wol-earned-title, .wol-incident-tag').length
         })))()`);
         for (const [id, cards] of [['WOL-SRC-EUGENE-CHINEMEREM-UGURU', 2], ['WOL-SRC-ZAHARADEEN-SULEIMAN', 1]]) {
           const account = onRecord.find(row => row.id === id);
           assert(account, `${id} is not shown among accounts on record`);
           assert.equal(account.cards, cards, `${id} must show each checked claim`);
-          assert(account.receipts >= cards * 2, `${id} must link the post and the contrary reporting`);
+          assert(account.receipts.every(count => count >= 2), `${id} must link the post and the contrary reporting on every claim`);
           assert.equal(account.titles, 0, `${id} has no award and must not show a title`);
         }
         assert(onRecord.every(row => row.titles === 0), 'an account without the award must not carry its tag');
